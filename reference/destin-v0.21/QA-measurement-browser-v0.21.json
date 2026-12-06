@@ -1,0 +1,14 @@
+[
+  {
+    "brand": "aloha",
+    "mode": "standalone inline preview; synthetic click; external requests blocked",
+    "checks": 4,
+    "passed": true
+  },
+  {
+    "brand": "rent-boats",
+    "mode": "standalone inline preview; synthetic click; external requests blocked",
+    "checks": 4,
+    "passed": true
+  }
+]

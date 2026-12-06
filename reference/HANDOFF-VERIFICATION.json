@@ -1,0 +1,23 @@
+{
+  "baseline_original_files_byte_identical": 422,
+  "brand_counts": {
+    "aloha": {
+      "source_pages": 25,
+      "og_images": 25,
+      "logo_variants": 18,
+      "brand_files": 27,
+      "social_files": 6
+    },
+    "rent-boats": {
+      "source_pages": 27,
+      "og_images": 27,
+      "logo_variants": 18,
+      "brand_files": 27,
+      "social_files": 6
+    }
+  },
+  "modern_marine_screenshots": 8,
+  "start_here_links_checked": 43,
+  "missing_links": [],
+  "scope": "Packaging validation only; not a new full-stack implementation or release QA."
+}

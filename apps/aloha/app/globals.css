@@ -1,0 +1,140 @@
+/* Aloha Pontoon Rentals — "Luxury Coastal" identity.
+ * Deep emerald, ivory, muted champagne; Fraunces display serif + Manrope text (both SIL OFL, self-hosted). */
+:root {
+  --emerald: #123b39;
+  --emerald-2: #0d2c2a;
+  --teal: #20665e;
+  --champagne: #c9a96e;
+  --champagne-deep: #74561f;
+  --paper: #f6f1e7;
+  --sand: #ede4d3;
+  --ink: #123b39;
+  --muted: #4a625d;
+  --line: #d9cfbd;
+
+  --bg: var(--paper);
+  --surface: #fffaf1;
+  --panel: #ece5d6;
+  --text: #17302d;
+  --text-muted: var(--muted);
+  --heading: var(--emerald);
+  --eyebrow: var(--champagne-deep);
+  --link: var(--teal);
+  --line-strong: #b9ad97;
+  --focus: #1f6f8b;
+  --accent: var(--champagne);
+  --accent-strong: var(--champagne-deep);
+  --accent-soft: #efe4cc;
+  --dark: var(--emerald);
+  --dark-eyebrow: #e3c995;
+  --shadow-color: rgb(18 59 57 / 0.45);
+  --input-bg: #fffdf8;
+  --error: #a3261c;
+  --error-bg: #fbece9;
+  --ok: #2c6e4f;
+  --ok-bg: #e7f2ea;
+
+  --heading-font: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --body-font: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --wordmark-font: var(--body-font);
+  --h1-weight: 500;
+  --h2-weight: 500;
+  --h1-track: -0.025em;
+
+  --btn-bg: var(--emerald);
+  --btn-fg: #fbf7ee;
+  --ghost-fg: var(--emerald);
+  --ghost-border: rgb(18 59 57 / 0.45);
+  --ghost-hover: rgb(18 59 57 / 0.06);
+  --btn-light-bg: #fbf7ee;
+  --btn-light-fg: var(--emerald);
+  --radius-btn: 999px;
+  --radius-card: 18px;
+  --radius-media: 14px;
+
+  --header-bg: rgb(246 241 231 / 0.92);
+  --header-fg: var(--emerald);
+  --header-line: rgb(18 59 57 / 0.1);
+  --header-line-strong: rgb(18 59 57 / 0.35);
+  --nav-hover: rgb(18 59 57 / 0.07);
+  --nav-hover-menu: var(--sand);
+  --menu-bg: #fffaf1;
+  --menu-fg: var(--emerald);
+  --footer-bg: var(--emerald-2);
+  --footer-fg: #efe7d7;
+  --footer-head: #e3c995;
+  --footer-line: rgb(239 231 215 / 0.18);
+  --band-bg: var(--emerald);
+  --band-fg: #fbf7ee;
+  --band-eyebrow: #e3c995;
+  --dine-bg: #e9dfca;
+  --sticky-bg: rgb(246 241 231 / 0.95);
+  --envbar-bg: #2b2418;
+  --map-fg: #fbf7ee;
+
+  --placeholder-bg: #2d5a55;
+  --placeholder-line: #f5ecd9;
+  --ph-aloha: linear-gradient(150deg, #1d4e4a 0%, #3f7f75 55%, #b9d3c2 100%);
+  --ph-crab: linear-gradient(160deg, #2e7a78 0%, #7cbcb0 55%, #e8dcc0 100%);
+  --ph-harbor: linear-gradient(150deg, #123b39 0%, #2a5d58 60%, #6f9688 100%);
+  --ph-dining: linear-gradient(150deg, #3a2f22 0%, #8a6a33 55%, #e3c995 100%);
+  --ph-double: var(--ph-aloha);
+  --ph-fishing: var(--ph-harbor);
+  --ph-rent: var(--ph-harbor);
+
+  --display: clamp(2.6rem, 6.2vw, 5.6rem);
+}
+
+::selection { background: #e3c995; color: var(--emerald); }
+
+/* Header */
+.site-header .brand { color: var(--emerald); }
+.wordmark b { font-weight: 800; letter-spacing: 0.14em; }
+
+/* Home hero: editorial split with an arched window */
+.hero-a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; padding-top: clamp(28px, 6vw, 80px); }
+.hero-a__copy { animation: rise 0.8s var(--ease) both; }
+.hero-a h1 { font-size: clamp(2.7rem, 6.4vw, 5.8rem); line-height: 0.98; font-weight: 450; }
+.hero-a__tag { font-family: var(--heading-font); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.8rem); color: var(--champagne-deep); margin: -4px 0 12px; }
+.hero-a__visual { position: relative; animation: rise 1s 0.1s var(--ease) both; }
+.hero-a__media { --media-ratio: 4 / 5; border-radius: 999px 999px 18px 18px / 46% 46% 18px 18px; box-shadow: 0 40px 80px -50px rgb(18 59 57 / 0.7); }
+.hero-a__label {
+  position: absolute; left: -18px; bottom: 36px; background: var(--surface); padding: 16px 22px; border-radius: 14px;
+  box-shadow: 0 20px 40px -24px rgb(18 59 57 / 0.55); display: grid; gap: 2px; border: 1px solid var(--line);
+}
+.hero-a__label small { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne-deep); font-weight: 800; }
+.hero-a__label b { font-family: var(--heading-font); font-weight: 500; font-size: 1.3rem; color: var(--emerald); }
+@media (max-width: 900px) {
+  .hero-a { grid-template-columns: 1fr; }
+  .hero-a__media { --media-ratio: 5 / 4; border-radius: 220px 220px 18px 18px / 120px 120px 18px 18px; }
+  .hero-a__label { left: 12px; bottom: 14px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-a { grid-template-columns: 1.1fr 0.9fr; }
+  .hero-a__media { --media-ratio: 4 / 3; }
+}
+
+.ribbon {
+  margin-top: clamp(32px, 5vw, 64px); background: var(--emerald); color: #efe7d7; display: flex; justify-content: center;
+  flex-wrap: wrap; gap: 8px clamp(20px, 5vw, 64px); padding: 16px var(--gutter);
+  font-family: var(--heading-font); font-style: italic; font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+.ribbon span + span::before { content: '✦'; font-style: normal; color: var(--champagne); margin-right: clamp(20px, 5vw, 64px); font-size: 0.7em; vertical-align: middle; }
+.ribbon span { white-space: nowrap; }
+.quick { margin-top: 28px; position: relative; z-index: 2; }
+
+/* Cards, tiles: softer, warmer */
+.tile { background: var(--surface); }
+.tile__kicker { font-family: var(--heading-font); font-style: italic; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 1.6rem; color: var(--champagne-deep); }
+.card__title { font-weight: 500; }
+.local { background: linear-gradient(135deg, #ebe2cf, #f4ecdc); border: 1px solid var(--line); }
+.local h2 { font-weight: 500; }
+.feature { background: var(--emerald); }
+.feature h2 { font-weight: 450; font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.editorial__media { border-radius: 18px 180px 18px 18px; }
+.page-hero__media { border-radius: 999px 999px 16px 16px / 40% 40% 16px 16px; --media-ratio: 5 / 4; }
+.steps .step__num { font-family: var(--heading-font); font-size: 2.6rem; letter-spacing: 0; color: var(--champagne-deep); font-weight: 400; text-transform: none; margin-bottom: 8px; }
+.faq summary { font-family: var(--heading-font); font-weight: 500; font-size: 1.2rem; }
+.booking { border-top: 4px solid var(--champagne); }
+.cta-band { background: radial-gradient(120% 140% at 100% 0%, #20665e 0%, #123b39 60%); }
+.notfound h1 { font-weight: 450; }

@@ -1,0 +1,70 @@
+# Architecture
+
+## Overview
+```
+reference/            read-only copy of the supplied v0.21 package, design study and handoff docs
+packages/core         framework-free TypeScript: types, seed content, catalog, config, routes, redirects,
+                      booking adapter, planner rules, analytics contract, SEO + JSON-LD, search, zod schemas,
+                      admin override definitions, media slots, release gate
+packages/db           PostgreSQL access (pg), SQL migrations, scrypt passwords, TOTP, AES-GCM secrets at rest,
+                      sessions, RBAC matrix, audit log, draft/publish workflow, inquiries, rate limiting,
+                      mail adapter (SMTP / local sink), media storage pipeline (sharp), backup/restore
+packages/ui           shared React server/client components, page factory (createSite), route-handler factories,
+                      CSP proxy, base CSS
+apps/aloha            thin Next.js app: brand id, fonts, brand CSS, route files that call the factories
+apps/rent-boats       same, Modern Marine CSS
+apps/admin            private Next.js admin (server actions, RBAC on every action)
+e2e/                  Playwright specs; scripts/ release gate + inventory generators; deploy/ examples
+```
+
+## Rendering & routing
+- One optional catch-all route per public app (`app/[[...slug]]/page.tsx`) renders pages from the **route manifest**
+  in `packages/core/src/content/*.ts`. The same manifest drives navigation, metadata, canonicals, robots,
+  JSON-LD, the search index, the sitemap and the redirect map — a single source of truth.
+- Pages are server-rendered per request (required for CSP nonces and for live admin overrides). Client JavaScript is
+  limited to progressive enhancements (nav disclosure, filters, compare toggles, planner live validation, lightbox,
+  contact form fetch, checklist, consent, click instrumentation). Core journeys work without JavaScript:
+  navigation (`<details>`), planner (GET form evaluated on the server), contact form (POST + 303 redirect), search
+  (server-side), FAQ (`<details>`).
+- `trailingSlash: true`; `.html` files from v0.21 308-redirect to clean routes. Unknown paths return a real 404.
+
+## Content model
+Every business fact is a `Fact<T>` with `status: approved | published-unverified | conflict | unknown` and a source.
+Unknown values are never displayed as facts (e.g. fishing capacity → "Confirm with operator"). Admin overrides are
+validated with zod on save **and** on read; invalid values are ignored. Draft values are visible only in Next.js
+draft mode, enabled by a short-lived HMAC-signed link from the admin.
+
+## Booking
+`packages/core/src/booking.ts` — FareHarbor remains authoritative. Only three registered, operator-published
+FareHarbor URLs can ever be linked (override URLs must match the registry exactly; no user parameters are appended).
+`BOOKING_LINKS=disabled` replaces all handoffs with contact options. No checkout, inventory or payment logic exists
+in this codebase, and no purchase event is ever emitted.
+
+## Data & security
+- PostgreSQL schema in `packages/db/migrations/` (users, sessions, content_overrides + history, media_assets,
+  media_slot_assignments, inquiries, mail_outbox, audit_log, rate_limits, signoffs).
+- Admin auth: scrypt (N=2^15) password hashes, lockout after 5 failures, per-IP login rate limit, session tokens
+  stored as SHA-256 hashes, `HttpOnly; SameSite=Strict` (+`Secure`, `__Host-` prefix in production), 8 h expiry,
+  mandatory TOTP MFA (secret encrypted with AES-256-GCM), session rotation after MFA, RBAC (owner/editor/viewer)
+  checked on the server for every page and action, redacted audit log. No public registration; owners are created
+  with a CLI that never uses default passwords.
+- Public enquiry endpoint: same-origin check, content-type and size limits, honeypot + minimum fill time, keyed-hash
+  rate limiting (raw IPs never stored), zod validation, PII excluded from logs/analytics/URLs; success is reported
+  only after the database insert. Notification emails contain no personal data — staff read enquiries in the admin.
+- Media: magic-byte sniffing, size/dimension limits, decode validation, originals stored privately (0600), only
+  rights-approved assets are served, variants are EXIF-stripped AVIF/WebP/JPEG at 480/960/1600 px, slot
+  assignment enforces brand and eligible owner (no cross-brand or competitor imagery).
+- Headers: nonce-based CSP with `strict-dynamic` (no inline scripts), `frame-ancestors 'none'`, nosniff,
+  Referrer-Policy, Permissions-Policy, COOP, HSTS (production), `X-Robots-Tag: noindex` until indexing is approved.
+
+## Analytics & consent
+`packages/core/src/analytics.ts` defines an allow-list of non-personal events and a PII scrubber. GA4 loads only if
+`NEXT_PUBLIC_GA4_ID` is set **and** the visitor opts in (Consent Mode v2 defaults to denied). Without GA4 no banner is
+shown and the preferences dialog states that no analytics run. In non-production builds events are kept in
+`window.__destinEvents` (memory only) so tests can verify instrumentation offline.
+
+## Why these choices
+- Next.js 16 App Router + React 19 (current stable per `next@16.5.0` bundled docs), TypeScript 5.9 (typescript-eslint
+  does not yet support TS 7), pnpm workspaces — simplest maintainable split between two brands with shared code.
+- Fonts are SIL OFL families self-hosted via `@fontsource-variable/*` (no third-party font requests).
+- No CMS vendor: a small admin over PostgreSQL covers the required editable fields with workflow and audit.

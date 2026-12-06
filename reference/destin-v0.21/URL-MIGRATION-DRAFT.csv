@@ -1,0 +1,54 @@
+brand,source_file,candidate_url,indexation,legacy_url,status
+aloha,404.html,https://alohapontoonrentals.com/404/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+aloha,about.html,https://alohapontoonrentals.com/about/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,accessibility.html,https://alohapontoonrentals.com/accessibility/,pending legal approval,,candidate only; verify legacy inventory and host routing
+aloha,arrival.html,https://alohapontoonrentals.com/arrival/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,boat-and-dine.html,https://alohapontoonrentals.com/boat-and-dine/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,compare.html,https://alohapontoonrentals.com/compare/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,components.html,https://alohapontoonrentals.com/components/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+aloha,contact.html,https://alohapontoonrentals.com/contact/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,cookies.html,https://alohapontoonrentals.com/cookies/,pending legal approval,,candidate only; verify legacy inventory and host routing
+aloha,crab-island.html,https://alohapontoonrentals.com/crab-island/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,faq.html,https://alohapontoonrentals.com/faq/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,fleet.html,https://alohapontoonrentals.com/fleet/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,gallery.html,https://alohapontoonrentals.com/gallery/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+aloha,guide.html,https://alohapontoonrentals.com/guide/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,index.html,https://alohapontoonrentals.com/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,operator-disclosure.html,https://alohapontoonrentals.com/operator-disclosure/,pending legal approval,,candidate only; verify legacy inventory and host routing
+aloha,plan.html,https://alohapontoonrentals.com/plan/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+aloha,policies.html,https://alohapontoonrentals.com/policies/,pending legal approval,,candidate only; verify legacy inventory and host routing
+aloha,pontoon.html,https://alohapontoonrentals.com/pontoon/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,privacy.html,https://alohapontoonrentals.com/privacy/,pending legal approval,,candidate only; verify legacy inventory and host routing
+aloha,rates.html,https://alohapontoonrentals.com/rates/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,reviews.html,https://alohapontoonrentals.com/reviews/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+aloha,safety.html,https://alohapontoonrentals.com/safety/,candidate after approval,,candidate only; verify legacy inventory and host routing
+aloha,search.html,https://alohapontoonrentals.com/search/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+aloha,website-terms.html,https://alohapontoonrentals.com/website-terms/,pending legal approval,,candidate only; verify legacy inventory and host routing
+rent-boats,404.html,https://rentboatsdestinfl.com/404/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+rent-boats,about.html,https://rentboatsdestinfl.com/about/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,accessibility.html,https://rentboatsdestinfl.com/accessibility/,pending legal approval,,candidate only; verify legacy inventory and host routing
+rent-boats,arrival.html,https://rentboatsdestinfl.com/arrival/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,boat-and-dine.html,https://rentboatsdestinfl.com/boat-and-dine/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,compare.html,https://rentboatsdestinfl.com/compare/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,components.html,https://rentboatsdestinfl.com/components/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+rent-boats,contact.html,https://rentboatsdestinfl.com/contact/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,cookies.html,https://rentboatsdestinfl.com/cookies/,pending legal approval,,candidate only; verify legacy inventory and host routing
+rent-boats,crab-island.html,https://rentboatsdestinfl.com/crab-island/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,double-decker.html,https://rentboatsdestinfl.com/double-decker/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,faq.html,https://rentboatsdestinfl.com/faq/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,fishing.html,https://rentboatsdestinfl.com/fishing/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,fleet.html,https://rentboatsdestinfl.com/fleet/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,gallery.html,https://rentboatsdestinfl.com/gallery/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+rent-boats,guide.html,https://rentboatsdestinfl.com/guide/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,index.html,https://rentboatsdestinfl.com/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,operator-disclosure.html,https://rentboatsdestinfl.com/operator-disclosure/,pending legal approval,,candidate only; verify legacy inventory and host routing
+rent-boats,plan.html,https://rentboatsdestinfl.com/plan/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+rent-boats,policies.html,https://rentboatsdestinfl.com/policies/,pending legal approval,,candidate only; verify legacy inventory and host routing
+rent-boats,pontoon.html,https://rentboatsdestinfl.com/pontoon/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,privacy.html,https://rentboatsdestinfl.com/privacy/,pending legal approval,,candidate only; verify legacy inventory and host routing
+rent-boats,rates.html,https://rentboatsdestinfl.com/rates/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,reviews.html,https://rentboatsdestinfl.com/reviews/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+rent-boats,safety.html,https://rentboatsdestinfl.com/safety/,candidate after approval,,candidate only; verify legacy inventory and host routing
+rent-boats,search.html,https://rentboatsdestinfl.com/search/,exclude review/internal or content missing,,candidate only; verify legacy inventory and host routing
+rent-boats,website-terms.html,https://rentboatsdestinfl.com/website-terms/,pending legal approval,,candidate only; verify legacy inventory and host routing
+rent-boats,fleet.html,https://rentboatsdestinfl.com/fleet/,candidate after approval,https://rentboatsdestinfl.com/boatrentals/,proposed 301 target only; confirm content match and traffic before deployment

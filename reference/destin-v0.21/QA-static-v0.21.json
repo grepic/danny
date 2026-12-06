@@ -1,0 +1,10 @@
+{
+  "pages": 52,
+  "og_images": 52,
+  "breadcrumb_labels_corrected": 10,
+  "metadata_issues": [],
+  "review_brand_switch": "passed",
+  "measurement_classifier_assertions": 18,
+  "measurement_browser_assertions": 8,
+  "notes": "No actual booking, hosted Chromium, original photo or production analytics testing"
+}

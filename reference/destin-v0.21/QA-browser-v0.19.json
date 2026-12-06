@@ -1,0 +1,1621 @@
+[
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "404",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "about",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "accessibility",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "arrival",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "boat-and-dine",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "compare",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "components",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "contact",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "cookies",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "crab-island",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "faq",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "fleet",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "gallery",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "guide",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "index",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "operator-disclosure",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "plan",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "policies",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "pontoon",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "privacy",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "rates",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "reviews",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "safety",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "search",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "website-terms",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "404",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "about",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "accessibility",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "arrival",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "boat-and-dine",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "compare",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "components",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "contact",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "cookies",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "crab-island",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "faq",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "fleet",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "gallery",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "guide",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "index",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "operator-disclosure",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "plan",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "policies",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "pontoon",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "privacy",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "rates",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "reviews",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "safety",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "search",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "website-terms",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "404",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "about",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "accessibility",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "arrival",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "boat-and-dine",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "compare",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "components",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "contact",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "cookies",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "crab-island",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "faq",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "fleet",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "gallery",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "guide",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "index",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "operator-disclosure",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "plan",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "policies",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "pontoon",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "privacy",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "rates",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "reviews",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "safety",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "search",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "aloha",
+    "route": "website-terms",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "interaction",
+    "brand": "aloha",
+    "name": "local contact draft",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "brand": "aloha",
+    "name": "pontoon capacity 13 rejected, 12 advances",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "brand": "aloha",
+    "name": "no-JS contact disabled; no named PII",
+    "pass": true
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "404",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "about",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "accessibility",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "arrival",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "boat-and-dine",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "compare",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "components",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "contact",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "cookies",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "crab-island",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "double-decker",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "faq",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "fishing",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "fleet",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "gallery",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "guide",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "index",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "operator-disclosure",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "plan",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "policies",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "pontoon",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "privacy",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "rates",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "reviews",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "safety",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "search",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "website-terms",
+    "size": "390x844",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "404",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "about",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "accessibility",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "arrival",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "boat-and-dine",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "compare",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "components",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "contact",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "cookies",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "crab-island",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "double-decker",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "faq",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "fishing",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "fleet",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "gallery",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "guide",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "index",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "operator-disclosure",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "plan",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "policies",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "pontoon",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "privacy",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "rates",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "reviews",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "safety",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "search",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "website-terms",
+    "size": "844x390",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "404",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "about",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "accessibility",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "arrival",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "boat-and-dine",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "compare",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "components",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "contact",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "cookies",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "crab-island",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "double-decker",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "faq",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "fishing",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "fleet",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "gallery",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "guide",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "index",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "operator-disclosure",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "plan",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "policies",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "pontoon",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "privacy",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "rates",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "reviews",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "safety",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "search",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "render",
+    "brand": "rent-boats",
+    "route": "website-terms",
+    "size": "1440x900",
+    "h1": 1,
+    "overflow": false,
+    "badImages": 0,
+    "errors": []
+  },
+  {
+    "type": "interaction",
+    "brand": "rent-boats",
+    "name": "local contact draft",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "brand": "rent-boats",
+    "name": "pontoon capacity 13 rejected, 12 advances",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "brand": "rent-boats",
+    "name": "double-decker limit + fishing unknown blocked",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "brand": "rent-boats",
+    "name": "no-JS contact disabled; no named PII",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "brand": "aloha",
+    "name": "homepage journey opens internal preview route",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "brand": "rent-boats",
+    "name": "homepage journey opens internal preview route",
+    "pass": true
+  },
+  {
+    "type": "interaction",
+    "name": "combined review brand and page switching",
+    "pass": true
+  }
+]

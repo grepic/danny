@@ -1,0 +1,54 @@
+brand,v0.21_source_file,new_route,page_kind,indexing_policy,production_canonical,legacy_redirect,features,status
+aloha,index.html,/,home,candidate,https://alohapontoonrentals.com/,/index.html,hero; quick planner (GET); service cards; dining referral; steps; local info; sticky CTA,implemented; content approval pending
+aloha,fleet.html,/fleet/,fleet,candidate,https://alohapontoonrentals.com/fleet/,/fleet.html,filter/search/sort (progressive); save; empty state,implemented; content approval pending
+aloha,pontoon.html,/pontoon/,service,candidate,https://alohapontoonrentals.com/pontoon/,/pontoon.html,facts with verification status; booking panel (FareHarbor handoff); gallery lightbox; share; save; planner CTA,implemented; content approval pending
+aloha,rates.html,/rates/,rates,candidate,https://alohapontoonrentals.com/rates/,/rates.html,operator rate links; booking FAQ; cost-split calculator,implemented; content approval pending
+aloha,compare.html,/compare/,compare,candidate,https://alohapontoonrentals.com/compare/,/compare.html,column toggles; empty state; booking handoff,implemented; content approval pending
+aloha,plan.html,/plan/,plan,utility,(none — noindex),/plan.html,"planner: Destin-time date rules, published-capacity checks, quote split, gated handoff; works without JS",implemented; content approval pending
+aloha,crab-island.html,/crab-island/,article,candidate,https://alohapontoonrentals.com/crab-island/,/crab-island.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,guide.html,/guide/,guide,candidate,https://alohapontoonrentals.com/guide/,/guide.html,cards; persistent checklist,implemented; content approval pending
+aloha,arrival.html,/arrival/,article,candidate,https://alohapontoonrentals.com/arrival/,/arrival.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,safety.html,/safety/,article,candidate,https://alohapontoonrentals.com/safety/,/safety.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,about.html,/about/,article,candidate,https://alohapontoonrentals.com/about/,/about.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,gallery.html,/gallery/,gallery,candidate,https://alohapontoonrentals.com/gallery/,/gallery.html,approved media gallery + lightbox; honest empty state,implemented; content approval pending
+aloha,reviews.html,/reviews/,article,candidate,https://alohapontoonrentals.com/reviews/,/reviews.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,boat-and-dine.html,/boat-and-dine/,article,candidate,https://alohapontoonrentals.com/boat-and-dine/,/boat-and-dine.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,faq.html,/faq/,article,candidate,https://alohapontoonrentals.com/faq/,/faq.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,contact.html,/contact/,contact,candidate,https://alohapontoonrentals.com/contact/,/contact.html,contact details; server-validated enquiry form (JS + no-JS); on-request map,implemented; content approval pending
+aloha,policies.html,/policies/,article,legal-pending,https://alohapontoonrentals.com/policies/,/policies.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+aloha,search.html,/search/,search,utility,(none — noindex),/search.html,server-side search with snippets and empty state,implemented; content approval pending
+aloha,components.html,/components/,components,private,(none — noindex),/components.html,private design system (404 in production),implemented; content approval pending
+aloha,privacy.html,/privacy/,legal,legal-pending,https://alohapontoonrentals.com/privacy/,/privacy.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+aloha,cookies.html,/cookies/,legal,legal-pending,https://alohapontoonrentals.com/cookies/,/cookies.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+aloha,website-terms.html,/website-terms/,legal,legal-pending,https://alohapontoonrentals.com/website-terms/,/website-terms.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+aloha,accessibility.html,/accessibility/,legal,legal-pending,https://alohapontoonrentals.com/accessibility/,/accessibility.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+aloha,operator-disclosure.html,/operator-disclosure/,legal,legal-pending,https://alohapontoonrentals.com/operator-disclosure/,/operator-disclosure.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+aloha,404.html,(any unknown path),not-found,utility,(none — 404 status),/404.html → /,helpful 404 with navigation,implemented
+rent-boats,index.html,/,home,candidate,https://rentboatsdestinfl.com/,/index.html,hero; quick planner (GET); service cards; dining referral; steps; local info; sticky CTA,implemented; content approval pending
+rent-boats,fleet.html,/fleet/,fleet,candidate,https://rentboatsdestinfl.com/fleet/,/fleet.html,filter/search/sort (progressive); save; empty state,implemented; content approval pending
+rent-boats,pontoon.html,/pontoon/,service,candidate,https://rentboatsdestinfl.com/pontoon/,/pontoon.html,facts with verification status; booking panel (FareHarbor handoff); gallery lightbox; share; save; planner CTA,implemented; content approval pending
+rent-boats,double-decker.html,/double-decker/,service,candidate,https://rentboatsdestinfl.com/double-decker/,/double-decker.html,facts with verification status; booking panel (FareHarbor handoff); gallery lightbox; share; save; planner CTA,implemented; content approval pending
+rent-boats,fishing.html,/fishing/,service,candidate,https://rentboatsdestinfl.com/fishing/,/fishing.html,facts with verification status; booking panel (FareHarbor handoff); gallery lightbox; share; save; planner CTA,implemented; content approval pending
+rent-boats,rates.html,/rates/,rates,candidate,https://rentboatsdestinfl.com/rates/,/rates.html,operator rate links; booking FAQ; cost-split calculator,implemented; content approval pending
+rent-boats,compare.html,/compare/,compare,candidate,https://rentboatsdestinfl.com/compare/,/compare.html,column toggles; empty state; booking handoff,implemented; content approval pending
+rent-boats,plan.html,/plan/,plan,utility,(none — noindex),/plan.html,"planner: Destin-time date rules, published-capacity checks, quote split, gated handoff; works without JS",implemented; content approval pending
+rent-boats,crab-island.html,/crab-island/,article,candidate,https://rentboatsdestinfl.com/crab-island/,/crab-island.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,guide.html,/guide/,guide,candidate,https://rentboatsdestinfl.com/guide/,/guide.html,cards; persistent checklist,implemented; content approval pending
+rent-boats,arrival.html,/arrival/,article,candidate,https://rentboatsdestinfl.com/arrival/,/arrival.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,safety.html,/safety/,article,candidate,https://rentboatsdestinfl.com/safety/,/safety.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,about.html,/about/,article,candidate,https://rentboatsdestinfl.com/about/,/about.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,gallery.html,/gallery/,gallery,candidate,https://rentboatsdestinfl.com/gallery/,/gallery.html,approved media gallery + lightbox; honest empty state,implemented; content approval pending
+rent-boats,reviews.html,/reviews/,article,candidate,https://rentboatsdestinfl.com/reviews/,/reviews.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,boat-and-dine.html,/boat-and-dine/,article,candidate,https://rentboatsdestinfl.com/boat-and-dine/,/boat-and-dine.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,faq.html,/faq/,article,candidate,https://rentboatsdestinfl.com/faq/,/faq.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,contact.html,/contact/,contact,candidate,https://rentboatsdestinfl.com/contact/,/contact.html,contact details; server-validated enquiry form (JS + no-JS); on-request map,implemented; content approval pending
+rent-boats,policies.html,/policies/,article,legal-pending,https://rentboatsdestinfl.com/policies/,/policies.html,content sections; FAQ accordions; resources; on-request map,implemented; content approval pending
+rent-boats,search.html,/search/,search,utility,(none — noindex),/search.html,server-side search with snippets and empty state,implemented; content approval pending
+rent-boats,components.html,/components/,components,private,(none — noindex),/components.html,private design system (404 in production),implemented; content approval pending
+rent-boats,privacy.html,/privacy/,legal,legal-pending,https://rentboatsdestinfl.com/privacy/,/privacy.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+rent-boats,cookies.html,/cookies/,legal,legal-pending,https://rentboatsdestinfl.com/cookies/,/cookies.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+rent-boats,website-terms.html,/website-terms/,legal,legal-pending,https://rentboatsdestinfl.com/website-terms/,/website-terms.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+rent-boats,accessibility.html,/accessibility/,legal,legal-pending,https://rentboatsdestinfl.com/accessibility/,/accessibility.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+rent-boats,operator-disclosure.html,/operator-disclosure/,legal,legal-pending,https://rentboatsdestinfl.com/operator-disclosure/,/operator-disclosure.html,legal draft with legal nav; noindex until approved,implemented; content approval pending
+rent-boats,404.html,(any unknown path),not-found,utility,(none — 404 status),/404.html → /,helpful 404 with navigation,implemented
+rent-boats,(live site) /boatrentals/,/fleet/,redirect,-,-,/boatrentals → /fleet/,legacy URL referenced in v0.21 source,candidate — verify with Search Console

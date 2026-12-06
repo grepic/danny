@@ -1,0 +1,13 @@
+# Destin v0.18 – Authentic media intake & static asset review
+
+Only Aloha and Rent Boats; Marina Cafe redesign paused. This is NOT a production release. The v0.17 standalone design previews are retained unchanged and labeled v0.17; the separate static source directories have the v0.18 favicon and media assignment corrections. All 52 pages remain noindex. No original photograph bytes were obtained: direct HTTPS DNS failed. No AI or other rental company photos are included.
+
+Open MEDIA-REVIEW.html from the extracted ZIP to review actual logos, icon variants, 52 existing social cards and the media assignment register. MEDIA-SLOTS.csv / JSON lists 81 positions, not 81 distinct photos. No new social photo cards were created because no approved photos are available.
+
+## When original images arrive
+1. Save original photos locally; confirm actual operator/subject, capture date when known, photographer, usage rights and customer permission where required. `approved-photos.template.json` intentionally contains an empty array.
+2. Copy the template and add one record per exact slot in MEDIA-SLOTS.json. Example fields (do not mark true without verification): `slot`, `file` (relative to manifest), `owner` (exact eligible company), `source_url` (HTTPS), `photographer`, `permission_reference`, `alt`, `approved_for_web`, `subject_verified`, `real_photograph`, optional `approved_for_social`. Approval flags are declarations by the reviewer, not automated photo authentication.
+3. Run `python prepare_media.py approved-photos.json --output /path/to/new-build` with Pillow and beautifulsoup4 installed. It validates metadata, owner/slot match, dimensions and decodability, writes responsive WebP files (up to 2400px), srcset, intrinsic dimensions, ALT and approved gallery credits, and optionally an OG photo composite for the primary approved image per page. Original photos remain untouched. WebP only; AVIF and final crops remain a later optimization. Output is a separate static review copy; standalone HTML previews are deliberately excluded from the imported build and need regeneration after approval. No network download, automatic license detection or publication.
+4. Review every crop, credit, caption, social card, remaining placeholders and page loading. Actual images are not verified by software. Replace source-gallery pending descriptions when their content has been approved. Do not remove noindex or deploy until release gates pass.
+
+QA-v0.18.json contains 52 page structural checks, 52 OG dimensions, icons and 81 slots, plus 3 synthetic import tests. Synthetic test fixture was deleted and never distributed. No actual browser/production performance or real-photo testing in this phase.

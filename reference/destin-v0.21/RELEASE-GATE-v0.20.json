@@ -1,0 +1,75 @@
+{
+  "release_ready": false,
+  "checks": [
+    {
+      "id": "routes_and_local_http",
+      "status": "passed",
+      "evidence": "52 authenticated page status checks; public requests rejected; local only"
+    },
+    {
+      "id": "asset_http",
+      "status": "passed",
+      "evidence": "77 distinct referenced assets; OG image dimensions verified"
+    },
+    {
+      "id": "security_http",
+      "status": "passed",
+      "evidence": "20 extra HTTP checks, including robots, 404, gzip and POST rejection"
+    },
+    {
+      "id": "hosted_browser",
+      "status": "blocked",
+      "evidence": "Chromium ERR_BLOCKED_BY_ADMINISTRATOR for local HTTP; no runtime CSP validation"
+    },
+    {
+      "id": "production_domain_tls",
+      "status": "pending",
+      "evidence": "Aloha HTTPS unverified; no public staging TLS"
+    },
+    {
+      "id": "legacy_urls_redirects",
+      "status": "pending",
+      "evidence": "Confirm complete URL inventory and proposed 301 mapping"
+    },
+    {
+      "id": "canonical_and_sitemap",
+      "status": "pending",
+      "evidence": "28 candidate URLs, all unapproved; no canonical tags active"
+    },
+    {
+      "id": "authentic_photos_and_rights",
+      "status": "blocked",
+      "evidence": "Zero authentic photos integrated; 81 graphic placeholders"
+    },
+    {
+      "id": "owner_content_legal_prices",
+      "status": "pending",
+      "evidence": "Owner approval; factual and legal reconciliation"
+    },
+    {
+      "id": "production_booking_and_form",
+      "status": "pending",
+      "evidence": "FareHarbor / safe real contact, no live submission"
+    },
+    {
+      "id": "tracking_consent",
+      "status": "pending",
+      "evidence": "GA4, Google Ads, consent and successful booking conversion"
+    },
+    {
+      "id": "local_profiles",
+      "status": "pending",
+      "evidence": "GBP eligibility, NAP, hours and owner verification"
+    },
+    {
+      "id": "cross_browser_accessibility_performance",
+      "status": "pending",
+      "evidence": "Safari Firefox devices WCAG and CWV"
+    },
+    {
+      "id": "approval_and_rollback",
+      "status": "pending",
+      "evidence": "Authenticated staging review, owner approval, production backup and rollback"
+    }
+  ]
+}

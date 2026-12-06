@@ -1,0 +1,39 @@
+import nodemailer from 'nodemailer';
+import { query } from './client.ts';
+
+export type MailMode = 'smtp' | 'sink' | 'none';
+
+export function mailMode(): MailMode {
+  if (process.env.SMTP_URL) return 'smtp';
+  // The sink is never allowed in production: it would report success without delivery.
+  if (process.env.MAIL_MODE === 'sink' && process.env.DEPLOY_ENV !== 'production') return 'sink';
+  return 'none';
+}
+
+/**
+ * Deliver an internal notification. Returns 'sent' only after the SMTP server accepted it.
+ * In sink mode the message is captured in mail_outbox for local testing — nothing leaves the machine.
+ */
+export async function deliverInternal(recipient: string, subject: string, body: string): Promise<'sent' | 'sink' | 'failed'> {
+  const mode = mailMode();
+  if (mode === 'sink') {
+    await query('INSERT INTO mail_outbox (mode, recipient, subject, body, status) VALUES ($1,$2,$3,$4,$5)', ['sink', recipient, subject, body, 'captured']);
+    return 'sink';
+  }
+  if (mode === 'smtp') {
+    try {
+      const t = nodemailer.createTransport(process.env.SMTP_URL!);
+      await t.sendMail({ from: process.env.MAIL_FROM || 'no-reply@localhost', to: recipient, subject, text: body });
+      await query('INSERT INTO mail_outbox (mode, recipient, subject, body, status) VALUES ($1,$2,$3,$4,$5)', ['smtp', recipient, subject, '[body omitted]', 'sent']);
+      return 'sent';
+    } catch (e) {
+      await query('INSERT INTO mail_outbox (mode, recipient, subject, body, status, error) VALUES ($1,$2,$3,$4,$5,$6)', ['smtp', recipient, subject, '[body omitted]', 'failed', (e as Error).message.slice(0, 300)]);
+      return 'failed';
+    }
+  }
+  return 'failed';
+}
+
+export async function listOutbox(limit = 50): Promise<{ id: string; created_at: Date; mode: string; recipient: string; subject: string; body: string; status: string }[]> {
+  return (await query('SELECT id, created_at, mode, recipient, subject, body, status FROM mail_outbox ORDER BY created_at DESC LIMIT $1', [limit])).rows as never;
+}

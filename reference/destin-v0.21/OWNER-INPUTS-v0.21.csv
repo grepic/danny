@@ -1,0 +1,17 @@
+item,brand,required_input,blocking,verification
+01,Aloha,Original company photos and videos with permission,yes,Actual vessel location date and rights per file
+02,Rent Boats,Original company photos and authorized photos for the exact advertised partner service,yes,No unrelated companies or locations
+03,Aloha,Approved logo and identity assets,yes,Owner approval
+04,Rent Boats,Approved logo and identity assets,yes,Owner approval
+05,Both,Legal company names and DBAs,yes,Official records and owner approval
+06,Both,Exact current dock street address and map pin,yes,Resolve 194 vs 404 Harbor and partner-specific launch points
+07,Both,Hours seasonal hours phone email and staffed signage,yes,Owner admin profile and operation check
+08,Rent Boats,Relationship to Double Fun and Black Diamond,yes,Booking merchant and media use rights
+09,Both,Actual fleet pricing capacity fees and terms,yes,Compare approved rate sheet and FareHarbor
+10,Both,Approved privacy terms cancellation weather refund accessibility statements,yes,Legal and operational approval
+11,Both,GBP profile manager and existing profile identifiers,yes,Eligibility and ownership before profile edits
+12,Both,Domain DNS SSL hosting and legacy URL inventory,yes,Backup and verified migration map
+13,Both,GA4 GSC Ads and FareHarbor access,yes,No credentials in source files; authorized roles
+14,Both,Authorized booking test procedure and consent approval,yes,Real purchase event deduplication and consent checks
+15,Both,Contact form delivery provider and recipient,yes,Server validation antispam consent and delivery confirmation
+16,Both,Final private preview approval and rollback plan,yes,Owner signoff and browser QA

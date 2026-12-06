@@ -1,0 +1,68 @@
+{
+  "static_checks": {
+    "aloha": {
+      "pages": 25,
+      "unique_titles": 25,
+      "unique_descriptions": 25,
+      "og_graphics": 25,
+      "photo_slots": 31
+    },
+    "rent-boats": {
+      "pages": 27,
+      "unique_titles": 27,
+      "unique_descriptions": 27,
+      "og_graphics": 27,
+      "photo_slots": 50
+    }
+  },
+  "photo_slots": 81,
+  "approved_photos": 0,
+  "changed_assignments": [
+    "aloha/safety.html: operator boat rather than Crab Island",
+    "aloha/about.html: harbor rather than Crab Island",
+    "aloha/policies.html: operator boat rather than Crab Island",
+    "aloha/contact.html: actual dock rather than general rental",
+    "aloha/arrival.html: harbor rather than Crab Island",
+    "rent-boats/safety.html: operator boat rather than Crab Island",
+    "rent-boats/about.html: harbor rather than Crab Island",
+    "rent-boats/policies.html: operator boat rather than Crab Island",
+    "rent-boats/contact.html: actual dock rather than general rental",
+    "rent-boats/arrival.html: harbor rather than Crab Island"
+  ],
+  "issues": [],
+  "actual_external_download": "DNS failure",
+  "standalone_preview": "v0.17 unchanged; static source edits v0.18",
+  "media_import_tests": {
+    "passed": 3,
+    "note": "Synthetic graphic fixture in temporary folder only; no fixture shipped or used as real photography."
+  },
+  "media_review_render": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "filter_results": 5,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "filter_results": 5,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "filter_results": 5,
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

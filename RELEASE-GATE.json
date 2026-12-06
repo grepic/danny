@@ -1,0 +1,255 @@
+{
+  "generated_at": "2026-12-06T15:37:09.548Z",
+  "source": "database + environment",
+  "release_ready": false,
+  "production_indexing_allowed": false,
+  "passed": 0,
+  "blocked": 35,
+  "checks": [
+    {
+      "id": "aloha.legal-name",
+      "brand": "aloha",
+      "requirement": "Legal name / DBA approved by owner",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "aloha.address",
+      "brand": "aloha",
+      "requirement": "Address and map pin (194 vs 404 Harbor Blvd) approved by owner",
+      "passed": false,
+      "evidence": "status=conflict"
+    },
+    {
+      "id": "aloha.phone",
+      "brand": "aloha",
+      "requirement": "Public phone approved by owner",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "aloha.hours",
+      "brand": "aloha",
+      "requirement": "Opening hours approved by owner",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "aloha.pontoon.capacity",
+      "brand": "aloha",
+      "requirement": "Pontoon rentals capacity approved by owner",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "aloha.pontoon.booking",
+      "brand": "aloha",
+      "requirement": "Pontoon rentals: FareHarbor product mapping verified with an authorized test",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "aloha.media",
+      "brand": "aloha",
+      "requirement": "Original, rights-cleared photography for hero and service slots",
+      "passed": false,
+      "evidence": "0 approved assets (minimum 4 for launch)"
+    },
+    {
+      "id": "aloha.site-url",
+      "brand": "aloha",
+      "requirement": "Production SITE_URL uses HTTPS on the brand domain",
+      "passed": false,
+      "evidence": "SITE_URL=http://localhost:3001"
+    },
+    {
+      "id": "rent-boats.legal-name",
+      "brand": "rent-boats",
+      "requirement": "Legal name / DBA approved by owner",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "rent-boats.address",
+      "brand": "rent-boats",
+      "requirement": "Address and map pin (194 vs 404 Harbor Blvd) approved by owner",
+      "passed": false,
+      "evidence": "status=conflict"
+    },
+    {
+      "id": "rent-boats.phone",
+      "brand": "rent-boats",
+      "requirement": "Public phone approved by owner",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "rent-boats.hours",
+      "brand": "rent-boats",
+      "requirement": "Opening hours approved by owner",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "rent-boats.pontoon.capacity",
+      "brand": "rent-boats",
+      "requirement": "Pontoon rentals capacity approved by owner",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "rent-boats.pontoon.booking",
+      "brand": "rent-boats",
+      "requirement": "Pontoon rentals: FareHarbor product mapping verified with an authorized test",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "rent-boats.double-decker.capacity",
+      "brand": "rent-boats",
+      "requirement": "Double-decker waterslide boats capacity approved by owner",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "rent-boats.double-decker.booking",
+      "brand": "rent-boats",
+      "requirement": "Double-decker waterslide boats: FareHarbor product mapping verified with an authorized test",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "rent-boats.fishing.capacity",
+      "brand": "rent-boats",
+      "requirement": "Fishing charters capacity approved by owner",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "rent-boats.fishing.booking",
+      "brand": "rent-boats",
+      "requirement": "Fishing charters: FareHarbor product mapping verified with an authorized test",
+      "passed": false,
+      "evidence": "status=published-unverified"
+    },
+    {
+      "id": "rent-boats.media",
+      "brand": "rent-boats",
+      "requirement": "Original, rights-cleared photography for hero and service slots",
+      "passed": false,
+      "evidence": "0 approved assets (minimum 4 for launch)"
+    },
+    {
+      "id": "rent-boats.site-url",
+      "brand": "rent-boats",
+      "requirement": "Production SITE_URL uses HTTPS on the brand domain",
+      "passed": false,
+      "evidence": "SITE_URL=http://localhost:3002"
+    },
+    {
+      "id": "operator.double-fun.relationship",
+      "brand": "rent-boats",
+      "requirement": "Double Fun Watersports: commercial relationship and media rights confirmed",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "operator.black-diamond.relationship",
+      "brand": "rent-boats",
+      "requirement": "Black Diamond Fishing Charters: commercial relationship and media rights confirmed",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "operator.marina-cafe.relationship",
+      "brand": "rent-boats",
+      "requirement": "Marina Cafe: commercial relationship and media rights confirmed",
+      "passed": false,
+      "evidence": "status=unknown"
+    },
+    {
+      "id": "contact.delivery",
+      "brand": "both",
+      "requirement": "Contact form delivery provider configured (SMTP) with recipient",
+      "passed": false,
+      "evidence": "SMTP_URL not set"
+    },
+    {
+      "id": "analytics.ga4",
+      "brand": "both",
+      "requirement": "GA4 property authorized and consent flow tested",
+      "passed": false,
+      "evidence": "NEXT_PUBLIC_GA4_ID not set"
+    },
+    {
+      "id": "signoff.brand-assets-approved",
+      "brand": "both",
+      "requirement": "Owner sign-off: brand-assets-approved",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.palette-approved",
+      "brand": "both",
+      "requirement": "Owner sign-off: palette-approved",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.legal-texts-approved",
+      "brand": "both",
+      "requirement": "Owner sign-off: legal-texts-approved",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.legacy-url-map-verified",
+      "brand": "both",
+      "requirement": "Owner sign-off: legacy-url-map-verified",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.fareharbor-mapping-verified",
+      "brand": "both",
+      "requirement": "Owner sign-off: fareharbor-mapping-verified",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.booking-test-procedure-approved",
+      "brand": "both",
+      "requirement": "Owner sign-off: booking-test-procedure-approved",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.consent-analytics-tested",
+      "brand": "both",
+      "requirement": "Owner sign-off: consent-analytics-tested",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.hosting-dns-tls-verified",
+      "brand": "both",
+      "requirement": "Owner sign-off: hosting-dns-tls-verified",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.rollback-plan-approved",
+      "brand": "both",
+      "requirement": "Owner sign-off: rollback-plan-approved",
+      "passed": false,
+      "evidence": "missing"
+    },
+    {
+      "id": "signoff.final-preview-approved",
+      "brand": "both",
+      "requirement": "Owner sign-off: final-preview-approved",
+      "passed": false,
+      "evidence": "missing"
+    }
+  ]
+}

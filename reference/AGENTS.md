@@ -1,0 +1,3 @@
+# Coding agent instructions
+
+Read `CODEX-MASTER-PROMPT.md` before any implementation. It defines scope, design, functional requirements, SEO, safety, QA and delivery gates. Treat `destin-v0.21/` and `design/` as read-only reference assets; create new application code separately. Preserve both brands, all relevant routes, and owner-approved facts. Do not add AI/stock or unrelated imagery. Do not change Marina Cafe, production domains, live bookings, ads or accounts. Missing data/integration credentials must disable the affected feature honestly and block release; never fabricate successful results. Use actual tests and report failures/skips. Keep production secrets out of the repository. Update implementation plan, changelog and release gate with evidence.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Review pages carry noindex. Keep review behind authentication.

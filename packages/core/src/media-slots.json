@@ -1,0 +1,996 @@
+[
+  {
+    "slot": "aloha/about/01",
+    "brand": "aloha",
+    "page": "about.html",
+    "category": "harbor",
+    "context": "Graphic placeholder: original company departure dock and harbor photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/arrival/01",
+    "brand": "aloha",
+    "page": "arrival.html",
+    "category": "harbor",
+    "context": "Graphic placeholder: original company departure dock and harbor photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/boat-and-dine/01",
+    "brand": "aloha",
+    "page": "boat-and-dine.html",
+    "category": "dining",
+    "context": "Graphic placeholder: Marina Cafe photography is pending",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/boat-and-dine/02",
+    "brand": "aloha",
+    "page": "boat-and-dine.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/boat-and-dine/03",
+    "brand": "aloha",
+    "page": "boat-and-dine.html",
+    "category": "dining",
+    "context": "Graphic placeholder: Marina Cafe photography is pending",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/compare/01",
+    "brand": "aloha",
+    "page": "compare.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/compare/02",
+    "brand": "aloha",
+    "page": "compare.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/contact/01",
+    "brand": "aloha",
+    "page": "contact.html",
+    "category": "harbor",
+    "context": "Graphic placeholder: actual company dock and check-in photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/crab-island/01",
+    "brand": "aloha",
+    "page": "crab-island.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/faq/01",
+    "brand": "aloha",
+    "page": "faq.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/fleet/01",
+    "brand": "aloha",
+    "page": "fleet.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/fleet/02",
+    "brand": "aloha",
+    "page": "fleet.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/gallery/01",
+    "brand": "aloha",
+    "page": "gallery.html",
+    "category": "aloha",
+    "context": "Graphic placeholder for Aloha — company social photo, credited to @alohapontoonsdestin (2023)",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/gallery/02",
+    "brand": "aloha",
+    "page": "gallery.html",
+    "category": "aloha",
+    "context": "Graphic placeholder for Aloha — listing photo",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/gallery/03",
+    "brand": "aloha",
+    "page": "gallery.html",
+    "category": "aloha",
+    "context": "Graphic placeholder for Aloha — Google Maps photo collection",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/gallery/04",
+    "brand": "aloha",
+    "page": "gallery.html",
+    "category": "crab",
+    "context": "Graphic placeholder for Crab Island — destination photos",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/gallery/05",
+    "brand": "aloha",
+    "page": "gallery.html",
+    "category": "harbor",
+    "context": "Graphic placeholder for Destin Harbor — location reference",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/gallery/06",
+    "brand": "aloha",
+    "page": "gallery.html",
+    "category": "dining",
+    "context": "Graphic placeholder for Marina Cafe — official restaurant website",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/guide/01",
+    "brand": "aloha",
+    "page": "guide.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/index/01",
+    "brand": "aloha",
+    "page": "index.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/index/02",
+    "brand": "aloha",
+    "page": "index.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/index/03",
+    "brand": "aloha",
+    "page": "index.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/index/04",
+    "brand": "aloha",
+    "page": "index.html",
+    "category": "dining",
+    "context": "Graphic placeholder: Marina Cafe photography is pending",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/index/05",
+    "brand": "aloha",
+    "page": "index.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/policies/01",
+    "brand": "aloha",
+    "page": "policies.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: actual operator boat and safety equipment photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/pontoon/01",
+    "brand": "aloha",
+    "page": "pontoon.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/pontoon/02",
+    "brand": "aloha",
+    "page": "pontoon.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/pontoon/03",
+    "brand": "aloha",
+    "page": "pontoon.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/pontoon/04",
+    "brand": "aloha",
+    "page": "pontoon.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/reviews/01",
+    "brand": "aloha",
+    "page": "reviews.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "aloha/safety/01",
+    "brand": "aloha",
+    "page": "safety.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: actual operator boat and safety equipment photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/about/01",
+    "brand": "rent-boats",
+    "page": "about.html",
+    "category": "harbor",
+    "context": "Graphic placeholder: original company departure dock and harbor photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/arrival/01",
+    "brand": "rent-boats",
+    "page": "arrival.html",
+    "category": "harbor",
+    "context": "Graphic placeholder: original company departure dock and harbor photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/boat-and-dine/01",
+    "brand": "rent-boats",
+    "page": "boat-and-dine.html",
+    "category": "dining",
+    "context": "Graphic placeholder: Marina Cafe photography is pending",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/boat-and-dine/02",
+    "brand": "rent-boats",
+    "page": "boat-and-dine.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/boat-and-dine/03",
+    "brand": "rent-boats",
+    "page": "boat-and-dine.html",
+    "category": "dining",
+    "context": "Graphic placeholder: Marina Cafe photography is pending",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/compare/01",
+    "brand": "rent-boats",
+    "page": "compare.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/compare/02",
+    "brand": "rent-boats",
+    "page": "compare.html",
+    "category": "double",
+    "context": "Graphic placeholder: Double Fun vessel photography is pending",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/compare/03",
+    "brand": "rent-boats",
+    "page": "compare.html",
+    "category": "fishing",
+    "context": "Graphic placeholder: Black Diamond fishing photography is pending",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/contact/01",
+    "brand": "rent-boats",
+    "page": "contact.html",
+    "category": "harbor",
+    "context": "Graphic placeholder: actual company dock and check-in photography pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/crab-island/01",
+    "brand": "rent-boats",
+    "page": "crab-island.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/double-decker/01",
+    "brand": "rent-boats",
+    "page": "double-decker.html",
+    "category": "double",
+    "context": "Graphic placeholder: Double Fun vessel photography is pending",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/double-decker/02",
+    "brand": "rent-boats",
+    "page": "double-decker.html",
+    "category": "rent",
+    "context": "Graphic placeholder: Rent Boats original photography is pending",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/double-decker/03",
+    "brand": "rent-boats",
+    "page": "double-decker.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/double-decker/04",
+    "brand": "rent-boats",
+    "page": "double-decker.html",
+    "category": "double",
+    "context": "Graphic placeholder: Double Fun vessel photography is pending",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/faq/01",
+    "brand": "rent-boats",
+    "page": "faq.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/fishing/01",
+    "brand": "rent-boats",
+    "page": "fishing.html",
+    "category": "fishing",
+    "context": "Graphic placeholder: Black Diamond fishing photography is pending",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/fishing/02",
+    "brand": "rent-boats",
+    "page": "fishing.html",
+    "category": "rent",
+    "context": "Graphic placeholder: Rent Boats original photography is pending",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/fishing/03",
+    "brand": "rent-boats",
+    "page": "fishing.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/fishing/04",
+    "brand": "rent-boats",
+    "page": "fishing.html",
+    "category": "fishing",
+    "context": "Graphic placeholder: Black Diamond fishing photography is pending",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/fleet/01",
+    "brand": "rent-boats",
+    "page": "fleet.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/fleet/02",
+    "brand": "rent-boats",
+    "page": "fleet.html",
+    "category": "double",
+    "context": "Graphic placeholder: Double Fun vessel photography is pending",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/fleet/03",
+    "brand": "rent-boats",
+    "page": "fleet.html",
+    "category": "fishing",
+    "context": "Graphic placeholder: Black Diamond fishing photography is pending",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/01",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "rent",
+    "context": "Graphic placeholder for Rent Boats — existing site media",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/02",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "rent",
+    "context": "Graphic placeholder for Rent Boats — Google Maps photo collection",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/03",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "aloha",
+    "context": "Graphic placeholder for Aloha — company social photo, credited to @alohapontoonsdestin (2023)",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/04",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "aloha",
+    "context": "Graphic placeholder for Aloha — listing photo",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/05",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "aloha",
+    "context": "Graphic placeholder for Aloha — Google Maps photo collection",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/06",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "double",
+    "context": "Graphic placeholder for Double Fun — vessel with twin slides near Destin bridge",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/07",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "double",
+    "context": "Graphic placeholder for Double Fun — group aboard at Crab Island",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/08",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "double",
+    "context": "Graphic placeholder for Double Fun — Google Maps photo collection",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/09",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "fishing",
+    "context": "Graphic placeholder for Black Diamond — inshore fishing image",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/10",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "fishing",
+    "context": "Graphic placeholder for Black Diamond — nearshore fishing image",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/11",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "fishing",
+    "context": "Graphic placeholder for Black Diamond — Google Maps photo collection",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/12",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "crab",
+    "context": "Graphic placeholder for Crab Island — destination photos",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/13",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "harbor",
+    "context": "Graphic placeholder for Destin Harbor — location reference",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/gallery/14",
+    "brand": "rent-boats",
+    "page": "gallery.html",
+    "category": "dining",
+    "context": "Graphic placeholder for Marina Cafe — official restaurant website",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/guide/01",
+    "brand": "rent-boats",
+    "page": "guide.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/index/01",
+    "brand": "rent-boats",
+    "page": "index.html",
+    "category": "rent",
+    "context": "Graphic placeholder: Rent Boats original photography is pending",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/index/02",
+    "brand": "rent-boats",
+    "page": "index.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/index/03",
+    "brand": "rent-boats",
+    "page": "index.html",
+    "category": "double",
+    "context": "Graphic placeholder: Double Fun vessel photography is pending",
+    "eligible_owners": [
+      "Double Fun Watersports"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/index/04",
+    "brand": "rent-boats",
+    "page": "index.html",
+    "category": "fishing",
+    "context": "Graphic placeholder: Black Diamond fishing photography is pending",
+    "eligible_owners": [
+      "Black Diamond Fishing Charters"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/index/05",
+    "brand": "rent-boats",
+    "page": "index.html",
+    "category": "dining",
+    "context": "Graphic placeholder: Marina Cafe photography is pending",
+    "eligible_owners": [
+      "Marina Cafe"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/index/06",
+    "brand": "rent-boats",
+    "page": "index.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/policies/01",
+    "brand": "rent-boats",
+    "page": "policies.html",
+    "category": "rent",
+    "context": "Graphic placeholder: actual operator boat and safety equipment photography pending",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/pontoon/01",
+    "brand": "rent-boats",
+    "page": "pontoon.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/pontoon/02",
+    "brand": "rent-boats",
+    "page": "pontoon.html",
+    "category": "rent",
+    "context": "Graphic placeholder: Rent Boats original photography is pending",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/pontoon/03",
+    "brand": "rent-boats",
+    "page": "pontoon.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/pontoon/04",
+    "brand": "rent-boats",
+    "page": "pontoon.html",
+    "category": "aloha",
+    "context": "Graphic placeholder: Aloha pontoon photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals"
+    ],
+    "primary": false,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/reviews/01",
+    "brand": "rent-boats",
+    "page": "reviews.html",
+    "category": "crab",
+    "context": "Graphic placeholder: Crab Island photography is pending",
+    "eligible_owners": [
+      "Aloha Pontoon Rentals",
+      "Double Fun Watersports",
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  },
+  {
+    "slot": "rent-boats/safety/01",
+    "brand": "rent-boats",
+    "page": "safety.html",
+    "category": "rent",
+    "context": "Graphic placeholder: actual operator boat and safety equipment photography pending",
+    "eligible_owners": [
+      "Rent Boats Destin FL"
+    ],
+    "primary": true,
+    "status": "awaiting approved real photo"
+  }
+]

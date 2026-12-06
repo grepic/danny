@@ -1,0 +1,30 @@
+{
+  "aloha": {
+    "pages": 25,
+    "og_jpgs": 25,
+    "brand_files": 27,
+    "social_files": 6,
+    "unique_titles": 25,
+    "unique_descriptions": 25,
+    "logo_and_icons": 26,
+    "photo_files_downloaded": 0,
+    "og_size_verified": true
+  },
+  "rent-boats": {
+    "pages": 27,
+    "og_jpgs": 27,
+    "brand_files": 27,
+    "social_files": 6,
+    "unique_titles": 27,
+    "unique_descriptions": 27,
+    "logo_and_icons": 26,
+    "photo_files_downloaded": 0,
+    "og_size_verified": true
+  },
+  "preview_renders": 156,
+  "preview_render_issues": 0,
+  "preview_js_errors": 0,
+  "hosted_file_navigation": "blocked by administrator; isolated set_content tests only",
+  "real_photos": "source shortlist; no bytes downloaded",
+  "original_photo_source_records": 20
+}

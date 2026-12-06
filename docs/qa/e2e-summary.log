@@ -1,0 +1,8 @@
+  ✓  180 [mobile-landscape] › e2e/screens.spec.ts:16:3 › screenshot rent-boats /fleet/ (1.9s)
+  ✓  181 [mobile-landscape] › e2e/screens.spec.ts:16:3 › screenshot rent-boats /double-decker/ (2.3s)
+  ✓  182 [mobile-landscape] › e2e/screens.spec.ts:16:3 › screenshot rent-boats /compare/ (2.3s)
+
+  1 skipped
+  181 passed (3.6m)
+{'startTime': '2026-12-06T15:02:00.598Z', 'duration': 216110.40199999997, 'expected': 181, 'skipped': 1, 'unexpected': 0, 'flaky': 0}
+{('desktop', 'passed'): 143, ('mobile-portrait', 'passed'): 14, ('desktop', 'skipped'): 1, ('tablet', 'passed'): 12, ('mobile-landscape', 'passed'): 12}

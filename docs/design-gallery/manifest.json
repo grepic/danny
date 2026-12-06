@@ -1,0 +1,856 @@
+[
+{
+"name": "aloha-d-home",
+"group": "aloha-desktop",
+"title": "/ (home)",
+"w": 1440,
+"h": 5619
+},
+{
+"name": "aloha-m-home",
+"group": "aloha-mobile",
+"title": "/ (home)",
+"w": 780,
+"h": 16022
+},
+{
+"name": "aloha-d-fleet",
+"group": "aloha-desktop",
+"title": "/fleet",
+"w": 1440,
+"h": 2419
+},
+{
+"name": "aloha-m-fleet",
+"group": "aloha-mobile",
+"title": "/fleet",
+"w": 780,
+"h": 7790
+},
+{
+"name": "aloha-d-pontoon",
+"group": "aloha-desktop",
+"title": "/pontoon",
+"w": 1440,
+"h": 3570
+},
+{
+"name": "aloha-m-pontoon",
+"group": "aloha-mobile",
+"title": "/pontoon",
+"w": 780,
+"h": 10856
+},
+{
+"name": "aloha-d-rates",
+"group": "aloha-desktop",
+"title": "/rates",
+"w": 1440,
+"h": 3407
+},
+{
+"name": "aloha-m-rates",
+"group": "aloha-mobile",
+"title": "/rates",
+"w": 780,
+"h": 9316
+},
+{
+"name": "aloha-d-compare",
+"group": "aloha-desktop",
+"title": "/compare",
+"w": 1440,
+"h": 2643
+},
+{
+"name": "aloha-m-compare",
+"group": "aloha-mobile",
+"title": "/compare",
+"w": 780,
+"h": 8280
+},
+{
+"name": "aloha-d-plan",
+"group": "aloha-desktop",
+"title": "/plan",
+"w": 1440,
+"h": 1735
+},
+{
+"name": "aloha-m-plan",
+"group": "aloha-mobile",
+"title": "/plan",
+"w": 780,
+"h": 6034
+},
+{
+"name": "aloha-d-crab-island",
+"group": "aloha-desktop",
+"title": "/crab-island",
+"w": 1440,
+"h": 3273
+},
+{
+"name": "aloha-m-crab-island",
+"group": "aloha-mobile",
+"title": "/crab-island",
+"w": 780,
+"h": 9128
+},
+{
+"name": "aloha-d-guide",
+"group": "aloha-desktop",
+"title": "/guide",
+"w": 1440,
+"h": 2933
+},
+{
+"name": "aloha-m-guide",
+"group": "aloha-mobile",
+"title": "/guide",
+"w": 780,
+"h": 8862
+},
+{
+"name": "aloha-d-arrival",
+"group": "aloha-desktop",
+"title": "/arrival",
+"w": 1440,
+"h": 2916
+},
+{
+"name": "aloha-m-arrival",
+"group": "aloha-mobile",
+"title": "/arrival",
+"w": 780,
+"h": 9006
+},
+{
+"name": "aloha-d-safety",
+"group": "aloha-desktop",
+"title": "/safety",
+"w": 1440,
+"h": 2879
+},
+{
+"name": "aloha-m-safety",
+"group": "aloha-mobile",
+"title": "/safety",
+"w": 780,
+"h": 9042
+},
+{
+"name": "aloha-d-about",
+"group": "aloha-desktop",
+"title": "/about",
+"w": 1440,
+"h": 1880
+},
+{
+"name": "aloha-m-about",
+"group": "aloha-mobile",
+"title": "/about",
+"w": 780,
+"h": 6440
+},
+{
+"name": "aloha-d-gallery",
+"group": "aloha-desktop",
+"title": "/gallery",
+"w": 1440,
+"h": 1982
+},
+{
+"name": "aloha-m-gallery",
+"group": "aloha-mobile",
+"title": "/gallery",
+"w": 780,
+"h": 5042
+},
+{
+"name": "aloha-d-reviews",
+"group": "aloha-desktop",
+"title": "/reviews",
+"w": 1440,
+"h": 2240
+},
+{
+"name": "aloha-m-reviews",
+"group": "aloha-mobile",
+"title": "/reviews",
+"w": 780,
+"h": 6548
+},
+{
+"name": "aloha-d-boat-and-dine",
+"group": "aloha-desktop",
+"title": "/boat-and-dine",
+"w": 1440,
+"h": 2395
+},
+{
+"name": "aloha-m-boat-and-dine",
+"group": "aloha-mobile",
+"title": "/boat-and-dine",
+"w": 780,
+"h": 6758
+},
+{
+"name": "aloha-d-faq",
+"group": "aloha-desktop",
+"title": "/faq",
+"w": 1440,
+"h": 1742
+},
+{
+"name": "aloha-m-faq",
+"group": "aloha-mobile",
+"title": "/faq",
+"w": 780,
+"h": 4580
+},
+{
+"name": "aloha-d-contact",
+"group": "aloha-desktop",
+"title": "/contact",
+"w": 1440,
+"h": 2524
+},
+{
+"name": "aloha-m-contact",
+"group": "aloha-mobile",
+"title": "/contact",
+"w": 780,
+"h": 7902
+},
+{
+"name": "aloha-d-policies",
+"group": "aloha-desktop",
+"title": "/policies",
+"w": 1440,
+"h": 1546
+},
+{
+"name": "aloha-m-policies",
+"group": "aloha-mobile",
+"title": "/policies",
+"w": 780,
+"h": 5614
+},
+{
+"name": "aloha-d-search",
+"group": "aloha-desktop",
+"title": "/search",
+"w": 1440,
+"h": 1212
+},
+{
+"name": "aloha-m-search",
+"group": "aloha-mobile",
+"title": "/search",
+"w": 780,
+"h": 3434
+},
+{
+"name": "aloha-d-components",
+"group": "aloha-desktop",
+"title": "/components",
+"w": 1440,
+"h": 2958
+},
+{
+"name": "aloha-m-components",
+"group": "aloha-mobile",
+"title": "/components",
+"w": 780,
+"h": 7330
+},
+{
+"name": "aloha-d-privacy",
+"group": "aloha-desktop",
+"title": "/privacy",
+"w": 1440,
+"h": 1955
+},
+{
+"name": "aloha-m-privacy",
+"group": "aloha-mobile",
+"title": "/privacy",
+"w": 780,
+"h": 6430
+},
+{
+"name": "aloha-d-cookies",
+"group": "aloha-desktop",
+"title": "/cookies",
+"w": 1440,
+"h": 1718
+},
+{
+"name": "aloha-m-cookies",
+"group": "aloha-mobile",
+"title": "/cookies",
+"w": 780,
+"h": 5600
+},
+{
+"name": "aloha-d-website-terms",
+"group": "aloha-desktop",
+"title": "/website-terms",
+"w": 1440,
+"h": 1769
+},
+{
+"name": "aloha-m-website-terms",
+"group": "aloha-mobile",
+"title": "/website-terms",
+"w": 780,
+"h": 5734
+},
+{
+"name": "aloha-d-accessibility",
+"group": "aloha-desktop",
+"title": "/accessibility",
+"w": 1440,
+"h": 1623
+},
+{
+"name": "aloha-m-accessibility",
+"group": "aloha-mobile",
+"title": "/accessibility",
+"w": 780,
+"h": 5542
+},
+{
+"name": "aloha-d-operator-disclosure",
+"group": "aloha-desktop",
+"title": "/operator-disclosure",
+"w": 1440,
+"h": 1692
+},
+{
+"name": "aloha-m-operator-disclosure",
+"group": "aloha-mobile",
+"title": "/operator-disclosure",
+"w": 780,
+"h": 5476
+},
+{
+"name": "rent-boats-d-home",
+"group": "rent-boats-desktop",
+"title": "/ (home)",
+"w": 1440,
+"h": 5582
+},
+{
+"name": "rent-boats-m-home",
+"group": "rent-boats-mobile",
+"title": "/ (home)",
+"w": 780,
+"h": 17210
+},
+{
+"name": "rent-boats-d-fleet",
+"group": "rent-boats-desktop",
+"title": "/fleet",
+"w": 1440,
+"h": 2447
+},
+{
+"name": "rent-boats-m-fleet",
+"group": "rent-boats-mobile",
+"title": "/fleet",
+"w": 780,
+"h": 9276
+},
+{
+"name": "rent-boats-d-pontoon",
+"group": "rent-boats-desktop",
+"title": "/pontoon",
+"w": 1440,
+"h": 3491
+},
+{
+"name": "rent-boats-m-pontoon",
+"group": "rent-boats-mobile",
+"title": "/pontoon",
+"w": 780,
+"h": 10786
+},
+{
+"name": "rent-boats-d-double-decker",
+"group": "rent-boats-desktop",
+"title": "/double-decker",
+"w": 1440,
+"h": 3542
+},
+{
+"name": "rent-boats-m-double-decker",
+"group": "rent-boats-mobile",
+"title": "/double-decker",
+"w": 780,
+"h": 10798
+},
+{
+"name": "rent-boats-d-fishing",
+"group": "rent-boats-desktop",
+"title": "/fishing",
+"w": 1440,
+"h": 3636
+},
+{
+"name": "rent-boats-m-fishing",
+"group": "rent-boats-mobile",
+"title": "/fishing",
+"w": 780,
+"h": 10912
+},
+{
+"name": "rent-boats-d-rates",
+"group": "rent-boats-desktop",
+"title": "/rates",
+"w": 1440,
+"h": 2918
+},
+{
+"name": "rent-boats-m-rates",
+"group": "rent-boats-mobile",
+"title": "/rates",
+"w": 780,
+"h": 9670
+},
+{
+"name": "rent-boats-d-compare",
+"group": "rent-boats-desktop",
+"title": "/compare",
+"w": 1440,
+"h": 2487
+},
+{
+"name": "rent-boats-m-compare",
+"group": "rent-boats-mobile",
+"title": "/compare",
+"w": 780,
+"h": 9900
+},
+{
+"name": "rent-boats-d-plan",
+"group": "rent-boats-desktop",
+"title": "/plan",
+"w": 1440,
+"h": 1877
+},
+{
+"name": "rent-boats-m-plan",
+"group": "rent-boats-mobile",
+"title": "/plan",
+"w": 780,
+"h": 6824
+},
+{
+"name": "rent-boats-d-crab-island",
+"group": "rent-boats-desktop",
+"title": "/crab-island",
+"w": 1440,
+"h": 3095
+},
+{
+"name": "rent-boats-m-crab-island",
+"group": "rent-boats-mobile",
+"title": "/crab-island",
+"w": 780,
+"h": 8706
+},
+{
+"name": "rent-boats-d-guide",
+"group": "rent-boats-desktop",
+"title": "/guide",
+"w": 1440,
+"h": 2475
+},
+{
+"name": "rent-boats-m-guide",
+"group": "rent-boats-mobile",
+"title": "/guide",
+"w": 780,
+"h": 7946
+},
+{
+"name": "rent-boats-d-arrival",
+"group": "rent-boats-desktop",
+"title": "/arrival",
+"w": 1440,
+"h": 2381
+},
+{
+"name": "rent-boats-m-arrival",
+"group": "rent-boats-mobile",
+"title": "/arrival",
+"w": 780,
+"h": 7654
+},
+{
+"name": "rent-boats-d-safety",
+"group": "rent-boats-desktop",
+"title": "/safety",
+"w": 1440,
+"h": 2775
+},
+{
+"name": "rent-boats-m-safety",
+"group": "rent-boats-mobile",
+"title": "/safety",
+"w": 780,
+"h": 8530
+},
+{
+"name": "rent-boats-d-about",
+"group": "rent-boats-desktop",
+"title": "/about",
+"w": 1440,
+"h": 1881
+},
+{
+"name": "rent-boats-m-about",
+"group": "rent-boats-mobile",
+"title": "/about",
+"w": 780,
+"h": 6702
+},
+{
+"name": "rent-boats-d-gallery",
+"group": "rent-boats-desktop",
+"title": "/gallery",
+"w": 1440,
+"h": 2003
+},
+{
+"name": "rent-boats-m-gallery",
+"group": "rent-boats-mobile",
+"title": "/gallery",
+"w": 780,
+"h": 5214
+},
+{
+"name": "rent-boats-d-reviews",
+"group": "rent-boats-desktop",
+"title": "/reviews",
+"w": 1440,
+"h": 2264
+},
+{
+"name": "rent-boats-m-reviews",
+"group": "rent-boats-mobile",
+"title": "/reviews",
+"w": 780,
+"h": 6752
+},
+{
+"name": "rent-boats-d-boat-and-dine",
+"group": "rent-boats-desktop",
+"title": "/boat-and-dine",
+"w": 1440,
+"h": 1778
+},
+{
+"name": "rent-boats-m-boat-and-dine",
+"group": "rent-boats-mobile",
+"title": "/boat-and-dine",
+"w": 780,
+"h": 5580
+},
+{
+"name": "rent-boats-d-faq",
+"group": "rent-boats-desktop",
+"title": "/faq",
+"w": 1440,
+"h": 1740
+},
+{
+"name": "rent-boats-m-faq",
+"group": "rent-boats-mobile",
+"title": "/faq",
+"w": 780,
+"h": 4756
+},
+{
+"name": "rent-boats-d-contact",
+"group": "rent-boats-desktop",
+"title": "/contact",
+"w": 1440,
+"h": 2974
+},
+{
+"name": "rent-boats-m-contact",
+"group": "rent-boats-mobile",
+"title": "/contact",
+"w": 780,
+"h": 9790
+},
+{
+"name": "rent-boats-d-policies",
+"group": "rent-boats-desktop",
+"title": "/policies",
+"w": 1440,
+"h": 1886
+},
+{
+"name": "rent-boats-m-policies",
+"group": "rent-boats-mobile",
+"title": "/policies",
+"w": 780,
+"h": 5976
+},
+{
+"name": "rent-boats-d-search",
+"group": "rent-boats-desktop",
+"title": "/search",
+"w": 1440,
+"h": 1233
+},
+{
+"name": "rent-boats-m-search",
+"group": "rent-boats-mobile",
+"title": "/search",
+"w": 780,
+"h": 3722
+},
+{
+"name": "rent-boats-d-components",
+"group": "rent-boats-desktop",
+"title": "/components",
+"w": 1440,
+"h": 3014
+},
+{
+"name": "rent-boats-m-components",
+"group": "rent-boats-mobile",
+"title": "/components",
+"w": 780,
+"h": 7872
+},
+{
+"name": "rent-boats-d-privacy",
+"group": "rent-boats-desktop",
+"title": "/privacy",
+"w": 1440,
+"h": 1976
+},
+{
+"name": "rent-boats-m-privacy",
+"group": "rent-boats-mobile",
+"title": "/privacy",
+"w": 780,
+"h": 6668
+},
+{
+"name": "rent-boats-d-cookies",
+"group": "rent-boats-desktop",
+"title": "/cookies",
+"w": 1440,
+"h": 1739
+},
+{
+"name": "rent-boats-m-cookies",
+"group": "rent-boats-mobile",
+"title": "/cookies",
+"w": 780,
+"h": 5836
+},
+{
+"name": "rent-boats-d-website-terms",
+"group": "rent-boats-desktop",
+"title": "/website-terms",
+"w": 1440,
+"h": 1790
+},
+{
+"name": "rent-boats-m-website-terms",
+"group": "rent-boats-mobile",
+"title": "/website-terms",
+"w": 780,
+"h": 5938
+},
+{
+"name": "rent-boats-d-accessibility",
+"group": "rent-boats-desktop",
+"title": "/accessibility",
+"w": 1440,
+"h": 1644
+},
+{
+"name": "rent-boats-m-accessibility",
+"group": "rent-boats-mobile",
+"title": "/accessibility",
+"w": 780,
+"h": 5778
+},
+{
+"name": "rent-boats-d-operator-disclosure",
+"group": "rent-boats-desktop",
+"title": "/operator-disclosure",
+"w": 1440,
+"h": 1956
+},
+{
+"name": "rent-boats-m-operator-disclosure",
+"group": "rent-boats-mobile",
+"title": "/operator-disclosure",
+"w": 780,
+"h": 6402
+},
+{
+"name": "st-aloha-megamenu",
+"group": "states",
+"title": "Aloha \u2014 desktop mega menu open",
+"w": 1440,
+"h": 900
+},
+{
+"name": "st-rb-megamenu",
+"group": "states",
+"title": "Rent Boats \u2014 desktop mega menu open",
+"w": 1440,
+"h": 900
+},
+{
+"name": "st-rb-mobilemenu",
+"group": "states",
+"title": "Rent Boats \u2014 mobile menu open",
+"w": 780,
+"h": 1688
+},
+{
+"name": "st-aloha-mobilemenu",
+"group": "states",
+"title": "Aloha \u2014 mobile menu open",
+"w": 780,
+"h": 1688
+},
+{
+"name": "st-rb-lightbox",
+"group": "states",
+"title": "Rent Boats \u2014 photo lightbox",
+"w": 1440,
+"h": 900
+},
+{
+"name": "st-rb-plan-ok",
+"group": "states",
+"title": "Planner \u2014 within limit, handoff offered",
+"w": 1440,
+"h": 1877
+},
+{
+"name": "st-rb-plan-over",
+"group": "states",
+"title": "Planner \u2014 over published limit \u2192 contact",
+"w": 1440,
+"h": 1877
+},
+{
+"name": "st-rb-plan-fish-m",
+"group": "states",
+"title": "Planner (mobile) \u2014 fishing capacity unknown",
+"w": 780,
+"h": 7328
+},
+{
+"name": "st-aloha-contact-errors",
+"group": "states",
+"title": "Contact \u2014 validation errors",
+"w": 1440,
+"h": 2738
+},
+{
+"name": "st-aloha-contact-sent",
+"group": "states",
+"title": "Contact \u2014 received (after server storage)",
+"w": 1440,
+"h": 2113
+},
+{
+"name": "st-aloha-cookies",
+"group": "states",
+"title": "Cookie preferences dialog",
+"w": 1440,
+"h": 900
+},
+{
+"name": "st-rb-fleet-empty",
+"group": "states",
+"title": "Fleet filter \u2014 empty state",
+"w": 1440,
+"h": 1968
+},
+{
+"name": "st-rb-search",
+"group": "states",
+"title": "Search results",
+"w": 1440,
+"h": 1558
+},
+{
+"name": "st-aloha-404",
+"group": "states",
+"title": "Aloha \u2014 404",
+"w": 1440,
+"h": 1274
+},
+{
+"name": "st-rb-404-m",
+"group": "states",
+"title": "Rent Boats \u2014 404 (mobile)",
+"w": 780,
+"h": 4126
+},
+{
+"name": "ad-login",
+"group": "admin",
+"title": "Admin \u2014 sign in",
+"w": 1440,
+"h": 900
+},
+{
+"name": "ad-dashboard",
+"group": "admin",
+"title": "Admin \u2014 dashboard",
+"w": 1440,
+"h": 1876
+},
+{
+"name": "ad-content",
+"group": "admin",
+"title": "Admin \u2014 content (draft/publish)",
+"w": 1440,
+"h": 1195
+},
+{
+"name": "ad-media",
+"group": "admin",
+"title": "Admin \u2014 media library & rights",
+"w": 1440,
+"h": 4410
+},
+{
+"name": "ad-inquiries",
+"group": "admin",
+"title": "Admin \u2014 inquiries",
+"w": 1440,
+"h": 1129
+},
+{
+"name": "ad-gate",
+"group": "admin",
+"title": "Admin \u2014 release gate",
+"w": 1440,
+"h": 2574
+},
+{
+"name": "ad-palettes",
+"group": "admin",
+"title": "Admin \u2014 palette review (private)",
+"w": 1440,
+"h": 904
+}
+]

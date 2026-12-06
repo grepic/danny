@@ -1,0 +1,64 @@
+import { z } from 'zod';
+import type { BrandId, FactStatus } from './types.ts';
+import { isRegisteredBookingUrl } from './booking.ts';
+import { getPages } from './routes.ts';
+import { brands } from './brands.ts';
+
+/**
+ * Admin-editable fields. Every value is validated with the same schema on save
+ * (admin) and on read (public apps) so a corrupted record can never reach a page.
+ */
+export const FACT_STATUSES: FactStatus[] = ['approved', 'published-unverified', 'conflict', 'unknown'];
+
+const factOf = <T extends z.ZodTypeAny>(value: T) =>
+  z.object({ value: value.nullable(), status: z.enum(FACT_STATUSES as [FactStatus, ...FactStatus[]]), source: z.string().max(300).optional(), note: z.string().max(500).optional() });
+
+export type FieldKind = 'text' | 'textarea' | 'fact-text' | 'fact-number' | 'booking-url' | 'boolean';
+
+export interface EditableField {
+  key: string;
+  label: string;
+  group: string;
+  kind: FieldKind;
+  schema: z.ZodTypeAny;
+  help?: string;
+}
+
+export function editableFields(brand: BrandId): EditableField[] {
+  const b = brands[brand];
+  const fields: EditableField[] = [
+    { key: `brand.${brand}.phone`, label: 'Public phone', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().regex(/^\+1-\d{3}-\d{3}-\d{4}$/, 'Format +1-850-555-0100')), help: 'E.164 style +1-850-555-0100.' },
+    { key: `brand.${brand}.email`, label: 'Public email', group: 'Business profile', kind: 'fact-text', schema: factOf(z.email()) },
+    { key: `brand.${brand}.openingHours`, label: 'Opening hours (human-readable)', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().max(200)) },
+    { key: `brand.${brand}.legalName`, label: 'Legal name / DBA', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().max(200)) },
+    { key: `brand.${brand}.announcement`, label: 'Site notice (e.g. seasonal message)', group: 'Business profile', kind: 'text', schema: z.string().max(160) },
+  ];
+  for (const id of b.serviceIds) {
+    fields.push(
+      { key: `service.${brand}.${id}.capacity`, label: `${id}: passenger capacity`, group: 'Services', kind: 'fact-number', schema: factOf(z.number().int().min(1).max(150)), help: 'Approved per-vessel maximum including crew rules.' },
+      { key: `service.${brand}.${id}.pricingNote`, label: `${id}: pricing reference`, group: 'Services', kind: 'fact-text', schema: factOf(z.string().max(200)), help: 'Only an owner-approved reference (e.g. “from $X, see checkout”). Leave unknown otherwise.' },
+      { key: `service.${brand}.${id}.bookingUrl`, label: `${id}: booking URL`, group: 'Services', kind: 'booking-url', schema: z.string().refine(isRegisteredBookingUrl, 'Must be a registered FareHarbor booking target.') },
+      { key: `service.${brand}.${id}.published`, label: `${id}: show on site`, group: 'Services', kind: 'boolean', schema: z.boolean() },
+    );
+  }
+  for (const p of getPages(brand)) {
+    if (p.indexing === 'private') continue;
+    const slug = p.slug || 'home';
+    fields.push(
+      { key: `page.${brand}.${slug}.title`, label: `/${p.slug}: SEO title`, group: 'SEO metadata', kind: 'text', schema: z.string().min(10).max(70) },
+      { key: `page.${brand}.${slug}.description`, label: `/${p.slug}: meta description`, group: 'SEO metadata', kind: 'textarea', schema: z.string().min(50).max(170) },
+    );
+  }
+  return fields;
+}
+
+export function findField(brand: BrandId, key: string): EditableField | undefined {
+  return editableFields(brand).find((f) => f.key === key);
+}
+
+export function validateOverride(brand: BrandId, key: string, value: unknown): { ok: true; value: unknown } | { ok: false; error: string } {
+  const f = findField(brand, key);
+  if (!f) return { ok: false, error: 'Unknown field' };
+  const r = f.schema.safeParse(value);
+  return r.success ? { ok: true, value: r.data } : { ok: false, error: r.error.issues[0]?.message ?? 'Invalid value' };
+}

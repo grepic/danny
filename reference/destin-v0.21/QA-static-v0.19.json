@@ -1,0 +1,74 @@
+{
+  "aloha": {
+    "pages": 25,
+    "issues": [],
+    "title_unique": 25,
+    "desc_unique": 25,
+    "schemas": {
+      "WebPage": 21,
+      "BreadcrumbList": 18,
+      "LocalBusiness": 1,
+      "WebSite": 1,
+      "Service": 1
+    }
+  },
+  "rent-boats": {
+    "pages": 27,
+    "issues": [],
+    "title_unique": 27,
+    "desc_unique": 27,
+    "schemas": {
+      "WebPage": 23,
+      "BreadcrumbList": 20,
+      "Service": 3,
+      "Organization": 1,
+      "WebSite": 1
+    }
+  },
+  "similarity": {
+    "index": {
+      "before": 73.3,
+      "after": 58.9
+    },
+    "pontoon": {
+      "before": 85.1,
+      "after": 65.4
+    },
+    "rates": {
+      "before": 81.1,
+      "after": 65.1
+    },
+    "safety": {
+      "before": 87.6,
+      "after": 62.5
+    },
+    "crab-island": {
+      "before": 83.2,
+      "after": 58.8
+    },
+    "boat-and-dine": {
+      "before": 91.6,
+      "after": 61.5
+    },
+    "contact": {
+      "before": 88.4,
+      "after": 70.8
+    },
+    "compare": {
+      "before": 70.9,
+      "after": 42.2
+    },
+    "fleet": {
+      "before": 80.8,
+      "after": 56.1
+    },
+    "about": {
+      "before": 64.3,
+      "after": 25.7
+    },
+    "arrival": {
+      "before": 70.3,
+      "after": 47.1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+## lint
+eslint: 0 problems
+## typecheck
+packages/core typecheck: Done
+packages/db typecheck: Done
+packages/ui typecheck: Done
+apps/admin typecheck: Done
+apps/aloha typecheck: Done
+apps/rent-boats typecheck: Done
+## unit
+ Test Files  2 passed (2)
+      Tests  38 passed (38)
+## build
+apps/rent-boats build: ✓ Compiled successfully in 323ms
+apps/aloha build: ✓ Compiled successfully in 279ms
+apps/rent-boats build: Route (app)
+apps/aloha build: Route (app)
+apps/admin build: ✓ Compiled successfully in 175ms
+apps/admin build: Route (app)

@@ -1,0 +1,82 @@
+slot,brand,page,category,context,eligible_owners,primary,status
+aloha/about/01,aloha,about.html,harbor,Graphic placeholder: original company departure dock and harbor photography pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/arrival/01,aloha,arrival.html,harbor,Graphic placeholder: original company departure dock and harbor photography pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/boat-and-dine/01,aloha,boat-and-dine.html,dining,Graphic placeholder: Marina Cafe photography is pending,['Marina Cafe'],True,awaiting approved real photo
+aloha/boat-and-dine/02,aloha,boat-and-dine.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/boat-and-dine/03,aloha,boat-and-dine.html,dining,Graphic placeholder: Marina Cafe photography is pending,['Marina Cafe'],False,awaiting approved real photo
+aloha/compare/01,aloha,compare.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/compare/02,aloha,compare.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/contact/01,aloha,contact.html,harbor,Graphic placeholder: actual company dock and check-in photography pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/crab-island/01,aloha,crab-island.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/faq/01,aloha,faq.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/fleet/01,aloha,fleet.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/fleet/02,aloha,fleet.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/gallery/01,aloha,gallery.html,aloha,"Graphic placeholder for Aloha — company social photo, credited to @alohapontoonsdestin (2023)",['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/gallery/02,aloha,gallery.html,aloha,Graphic placeholder for Aloha — listing photo,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/gallery/03,aloha,gallery.html,aloha,Graphic placeholder for Aloha — Google Maps photo collection,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/gallery/04,aloha,gallery.html,crab,Graphic placeholder for Crab Island — destination photos,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/gallery/05,aloha,gallery.html,harbor,Graphic placeholder for Destin Harbor — location reference,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/gallery/06,aloha,gallery.html,dining,Graphic placeholder for Marina Cafe — official restaurant website,['Marina Cafe'],False,awaiting approved real photo
+aloha/guide/01,aloha,guide.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/index/01,aloha,index.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/index/02,aloha,index.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/index/03,aloha,index.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/index/04,aloha,index.html,dining,Graphic placeholder: Marina Cafe photography is pending,['Marina Cafe'],False,awaiting approved real photo
+aloha/index/05,aloha,index.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/policies/01,aloha,policies.html,aloha,Graphic placeholder: actual operator boat and safety equipment photography pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/pontoon/01,aloha,pontoon.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/pontoon/02,aloha,pontoon.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/pontoon/03,aloha,pontoon.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/pontoon/04,aloha,pontoon.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+aloha/reviews/01,aloha,reviews.html,crab,Graphic placeholder: Crab Island photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+aloha/safety/01,aloha,safety.html,aloha,Graphic placeholder: actual operator boat and safety equipment photography pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+rent-boats/about/01,rent-boats,about.html,harbor,Graphic placeholder: original company departure dock and harbor photography pending,"['Aloha Pontoon Rentals', 'Rent Boats Destin FL']",True,awaiting approved real photo
+rent-boats/arrival/01,rent-boats,arrival.html,harbor,Graphic placeholder: original company departure dock and harbor photography pending,"['Aloha Pontoon Rentals', 'Rent Boats Destin FL']",True,awaiting approved real photo
+rent-boats/boat-and-dine/01,rent-boats,boat-and-dine.html,dining,Graphic placeholder: Marina Cafe photography is pending,['Marina Cafe'],True,awaiting approved real photo
+rent-boats/boat-and-dine/02,rent-boats,boat-and-dine.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+rent-boats/boat-and-dine/03,rent-boats,boat-and-dine.html,dining,Graphic placeholder: Marina Cafe photography is pending,['Marina Cafe'],False,awaiting approved real photo
+rent-boats/compare/01,rent-boats,compare.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+rent-boats/compare/02,rent-boats,compare.html,double,Graphic placeholder: Double Fun vessel photography is pending,['Double Fun Watersports'],False,awaiting approved real photo
+rent-boats/compare/03,rent-boats,compare.html,fishing,Graphic placeholder: Black Diamond fishing photography is pending,['Black Diamond Fishing Charters'],False,awaiting approved real photo
+rent-boats/contact/01,rent-boats,contact.html,harbor,Graphic placeholder: actual company dock and check-in photography pending,"['Aloha Pontoon Rentals', 'Rent Boats Destin FL']",True,awaiting approved real photo
+rent-boats/crab-island/01,rent-boats,crab-island.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",True,awaiting approved real photo
+rent-boats/double-decker/01,rent-boats,double-decker.html,double,Graphic placeholder: Double Fun vessel photography is pending,['Double Fun Watersports'],True,awaiting approved real photo
+rent-boats/double-decker/02,rent-boats,double-decker.html,rent,Graphic placeholder: Rent Boats original photography is pending,['Rent Boats Destin FL'],False,awaiting approved real photo
+rent-boats/double-decker/03,rent-boats,double-decker.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",False,awaiting approved real photo
+rent-boats/double-decker/04,rent-boats,double-decker.html,double,Graphic placeholder: Double Fun vessel photography is pending,['Double Fun Watersports'],False,awaiting approved real photo
+rent-boats/faq/01,rent-boats,faq.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",True,awaiting approved real photo
+rent-boats/fishing/01,rent-boats,fishing.html,fishing,Graphic placeholder: Black Diamond fishing photography is pending,['Black Diamond Fishing Charters'],True,awaiting approved real photo
+rent-boats/fishing/02,rent-boats,fishing.html,rent,Graphic placeholder: Rent Boats original photography is pending,['Rent Boats Destin FL'],False,awaiting approved real photo
+rent-boats/fishing/03,rent-boats,fishing.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",False,awaiting approved real photo
+rent-boats/fishing/04,rent-boats,fishing.html,fishing,Graphic placeholder: Black Diamond fishing photography is pending,['Black Diamond Fishing Charters'],False,awaiting approved real photo
+rent-boats/fleet/01,rent-boats,fleet.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+rent-boats/fleet/02,rent-boats,fleet.html,double,Graphic placeholder: Double Fun vessel photography is pending,['Double Fun Watersports'],False,awaiting approved real photo
+rent-boats/fleet/03,rent-boats,fleet.html,fishing,Graphic placeholder: Black Diamond fishing photography is pending,['Black Diamond Fishing Charters'],False,awaiting approved real photo
+rent-boats/gallery/01,rent-boats,gallery.html,rent,Graphic placeholder for Rent Boats — existing site media,['Rent Boats Destin FL'],True,awaiting approved real photo
+rent-boats/gallery/02,rent-boats,gallery.html,rent,Graphic placeholder for Rent Boats — Google Maps photo collection,['Rent Boats Destin FL'],False,awaiting approved real photo
+rent-boats/gallery/03,rent-boats,gallery.html,aloha,"Graphic placeholder for Aloha — company social photo, credited to @alohapontoonsdestin (2023)",['Aloha Pontoon Rentals'],False,awaiting approved real photo
+rent-boats/gallery/04,rent-boats,gallery.html,aloha,Graphic placeholder for Aloha — listing photo,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+rent-boats/gallery/05,rent-boats,gallery.html,aloha,Graphic placeholder for Aloha — Google Maps photo collection,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+rent-boats/gallery/06,rent-boats,gallery.html,double,Graphic placeholder for Double Fun — vessel with twin slides near Destin bridge,['Double Fun Watersports'],False,awaiting approved real photo
+rent-boats/gallery/07,rent-boats,gallery.html,double,Graphic placeholder for Double Fun — group aboard at Crab Island,['Double Fun Watersports'],False,awaiting approved real photo
+rent-boats/gallery/08,rent-boats,gallery.html,double,Graphic placeholder for Double Fun — Google Maps photo collection,['Double Fun Watersports'],False,awaiting approved real photo
+rent-boats/gallery/09,rent-boats,gallery.html,fishing,Graphic placeholder for Black Diamond — inshore fishing image,['Black Diamond Fishing Charters'],False,awaiting approved real photo
+rent-boats/gallery/10,rent-boats,gallery.html,fishing,Graphic placeholder for Black Diamond — nearshore fishing image,['Black Diamond Fishing Charters'],False,awaiting approved real photo
+rent-boats/gallery/11,rent-boats,gallery.html,fishing,Graphic placeholder for Black Diamond — Google Maps photo collection,['Black Diamond Fishing Charters'],False,awaiting approved real photo
+rent-boats/gallery/12,rent-boats,gallery.html,crab,Graphic placeholder for Crab Island — destination photos,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",False,awaiting approved real photo
+rent-boats/gallery/13,rent-boats,gallery.html,harbor,Graphic placeholder for Destin Harbor — location reference,"['Aloha Pontoon Rentals', 'Rent Boats Destin FL']",False,awaiting approved real photo
+rent-boats/gallery/14,rent-boats,gallery.html,dining,Graphic placeholder for Marina Cafe — official restaurant website,['Marina Cafe'],False,awaiting approved real photo
+rent-boats/guide/01,rent-boats,guide.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",True,awaiting approved real photo
+rent-boats/index/01,rent-boats,index.html,rent,Graphic placeholder: Rent Boats original photography is pending,['Rent Boats Destin FL'],True,awaiting approved real photo
+rent-boats/index/02,rent-boats,index.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+rent-boats/index/03,rent-boats,index.html,double,Graphic placeholder: Double Fun vessel photography is pending,['Double Fun Watersports'],False,awaiting approved real photo
+rent-boats/index/04,rent-boats,index.html,fishing,Graphic placeholder: Black Diamond fishing photography is pending,['Black Diamond Fishing Charters'],False,awaiting approved real photo
+rent-boats/index/05,rent-boats,index.html,dining,Graphic placeholder: Marina Cafe photography is pending,['Marina Cafe'],False,awaiting approved real photo
+rent-boats/index/06,rent-boats,index.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",False,awaiting approved real photo
+rent-boats/policies/01,rent-boats,policies.html,rent,Graphic placeholder: actual operator boat and safety equipment photography pending,['Rent Boats Destin FL'],True,awaiting approved real photo
+rent-boats/pontoon/01,rent-boats,pontoon.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],True,awaiting approved real photo
+rent-boats/pontoon/02,rent-boats,pontoon.html,rent,Graphic placeholder: Rent Boats original photography is pending,['Rent Boats Destin FL'],False,awaiting approved real photo
+rent-boats/pontoon/03,rent-boats,pontoon.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",False,awaiting approved real photo
+rent-boats/pontoon/04,rent-boats,pontoon.html,aloha,Graphic placeholder: Aloha pontoon photography is pending,['Aloha Pontoon Rentals'],False,awaiting approved real photo
+rent-boats/reviews/01,rent-boats,reviews.html,crab,Graphic placeholder: Crab Island photography is pending,"['Aloha Pontoon Rentals', 'Double Fun Watersports', 'Rent Boats Destin FL']",True,awaiting approved real photo
+rent-boats/safety/01,rent-boats,safety.html,rent,Graphic placeholder: actual operator boat and safety equipment photography pending,['Rent Boats Destin FL'],True,awaiting approved real photo

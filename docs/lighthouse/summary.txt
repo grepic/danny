@@ -1,0 +1,6 @@
+KeyError: 'displayValue'
+aloha-pontoon {'performance': 95, 'accessibility': 100, 'best-practices': 96, 'seo': 66} FCP 1.4 s LCP 2.1 s CLS 0.033 TBT 210 ms bytes Total size was 278 KiB
+rentboats-home {'performance': 91, 'accessibility': 100, 'best-practices': 96, 'seo': 66} FCP 1.6 s LCP 2.8 s CLS 0 TBT 220 ms bytes Total size was 285 KiB
+rentboats-double-decker {'performance': 95, 'accessibility': 100, 'best-practices': 96, 'seo': 66} FCP 1.4 s LCP 2.5 s CLS 0.006 TBT 140 ms bytes Total size was 284 KiB
+rentboats-plan {'performance': 94, 'accessibility': 100, 'best-practices': 96, 'seo': 66} FCP 1.4 s LCP 2.5 s CLS 0.018 TBT 190 ms bytes Total size was 280 KiB
+aloha-contact {'performance': 96, 'accessibility': 100, 'best-practices': 96, 'seo': 66} FCP 1.4 s LCP 2.5 s CLS 0.022 TBT 130 ms bytes Total size was 274 KiB
