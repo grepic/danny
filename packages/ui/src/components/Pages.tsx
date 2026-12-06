@@ -1,8 +1,9 @@
-import { buildSearchIndex, destinToday, formatPhone, getBookingHandoff, getOperator, getPages, routePath, searchDocs, type PageContent, type ServiceKind } from '@destin/core';
+import { buildSearchIndex, destinToday, formatPhone, formatUsd, fromPrice, isPriceTableVisible, getBookingHandoff, getOperator, getPages, routePath, searchDocs, type PageContent, type ServiceKind } from '@destin/core';
 import { CompareToggles, ContactForm, Filterable, Lightbox, Planner, type LightboxItem, type PlannerService } from '../client/index.ts';
 import { getGallery, type SiteData } from '../site.ts';
 import { BookingPanel, PageHero, ServiceCard, ServiceFacts, capacityText } from './Blocks.tsx';
 import { Media, Picture } from './Media.tsx';
+import { PriceTableView } from './PriceTableView.tsx';
 import { Sections } from './Sections.tsx';
 import { Arrow } from './icons.tsx';
 import { hasDatabase, mailMode } from '@destin/db';
@@ -80,6 +81,11 @@ export function ServiceBody({ site, page }: { site: SiteData; page: PageContent 
 }
 
 export function RatesBody({ site, page }: { site: SiteData; page: PageContent }) {
+  const today = destinToday();
+  const tables = site.services.flatMap((s) => {
+    const t = site.priceTables[s.id];
+    return isPriceTableVisible(t, today) ? [{ s, t }] : [];
+  });
   return (
     <>
       <PageHero page={page} site={site} />
@@ -89,11 +95,13 @@ export function RatesBody({ site, page }: { site: SiteData; page: PageContent })
           {site.services.map((s, i) => {
             const h = getBookingHandoff(s.id, site.cfg, site.bookingUrlOverrides[s.id]);
             const note = site.pricingNotes[s.id];
+            const pt = site.priceTables[s.id];
+            const from = isPriceTableVisible(pt, today) ? fromPrice(pt) : null;
             return (
               <li className="tile tile--rate" key={s.id}>
                 <span className="tile__kicker">0{i + 1} / {getOperator(s.operatorId).name}</span>
                 <h3>{s.name}</h3>
-                <p className="tile__price">{note?.status === 'approved' && note.value ? note.value : 'Live rate in checkout'}</p>
+                <p className="tile__price">{from !== null ? `Indicative from ${formatUsd(from)}` : note?.status === 'approved' && note.value ? note.value : 'Live rate in checkout'}</p>
                 <p>Final price, fees, availability and terms are set by the operator.</p>
                 {h.url ? (
                   <a className="btn btn--sm" href={h.url} target="_blank" rel="noopener noreferrer" data-track="booking_handoff" data-track-service-id={s.id} data-track-operator={h.operatorName} data-track-target-id={h.targetId}>
@@ -107,6 +115,12 @@ export function RatesBody({ site, page }: { site: SiteData; page: PageContent })
           })}
         </ol>
       </section>
+      {tables.length > 0 && (
+        <section className="section wrap" aria-labelledby="indicative-rates" data-placement="rates-table">
+          <h2 id="indicative-rates">Seasonal, weekend and holiday rates</h2>
+          {tables.map(({ s, t }) => <PriceTableView key={s.id} id={`rt-${s.id}`} table={t} title={s.name} />)}
+        </section>
+      )}
       <Sections sections={page.sections} site={site} pageSlug={page.slug} />
     </>
   );
@@ -170,7 +184,8 @@ export function PlanBody({ site, page, params }: { site: SiteData; page: PageCon
     const h = getBookingHandoff(s.id, site.cfg, site.bookingUrlOverrides[s.id]);
     const op = getOperator(s.operatorId);
     const phoneRaw = h.operatorPhone ?? (s.operatorId === 'aloha' || site.brand.id === 'rent-boats' ? site.brand.phone.value : null);
-    return { id: s.id, label: s.shortName, operator: op.name, publishedMax: s.capacity.value, bookingUrl: h.url, phone: phoneRaw ? formatPhone(phoneRaw) : null };
+    const pt = site.priceTables[s.id];
+    return { id: s.id, label: s.shortName, operator: op.name, publishedMax: s.capacity.value, bookingUrl: h.url, phone: phoneRaw ? formatPhone(phoneRaw) : null, priceTable: isPriceTableVisible(pt, destinToday()) ? pt : null };
   });
   return (
     <>

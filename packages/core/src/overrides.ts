@@ -3,6 +3,7 @@ import type { BrandId, FactStatus } from './types.ts';
 import { isRegisteredBookingUrl } from './booking.ts';
 import { getPages } from './routes.ts';
 import { brands } from './brands.ts';
+import { priceTableSchema } from './pricing.ts';
 
 /**
  * Admin-editable fields. Every value is validated with the same schema on save
@@ -13,7 +14,7 @@ export const FACT_STATUSES: FactStatus[] = ['approved', 'published-unverified', 
 const factOf = <T extends z.ZodTypeAny>(value: T) =>
   z.object({ value: value.nullable(), status: z.enum(FACT_STATUSES as [FactStatus, ...FactStatus[]]), source: z.string().max(300).optional(), note: z.string().max(500).optional() });
 
-export type FieldKind = 'text' | 'textarea' | 'fact-text' | 'fact-number' | 'booking-url' | 'boolean';
+export type FieldKind = 'text' | 'textarea' | 'fact-text' | 'fact-number' | 'booking-url' | 'boolean' | 'price-table';
 
 export interface EditableField {
   key: string;
@@ -37,6 +38,7 @@ export function editableFields(brand: BrandId): EditableField[] {
     fields.push(
       { key: `service.${brand}.${id}.capacity`, label: `${id}: passenger capacity`, group: 'Services', kind: 'fact-number', schema: factOf(z.number().int().min(1).max(150)), help: 'Approved per-vessel maximum including crew rules.' },
       { key: `service.${brand}.${id}.pricingNote`, label: `${id}: pricing reference`, group: 'Services', kind: 'fact-text', schema: factOf(z.string().max(200)), help: 'Only an owner-approved reference (e.g. “from $X, see checkout”). Leave unknown otherwise.' },
+      { key: `service.${brand}.${id}.priceTable`, label: `${id}: indicative price table`, group: 'Pricing', kind: 'price-table', schema: priceTableSchema, help: 'Seasons × weekday/weekend/holiday. Edited on the Pricing page; shown publicly only when approved and not expired.' },
       { key: `service.${brand}.${id}.bookingUrl`, label: `${id}: booking URL`, group: 'Services', kind: 'booking-url', schema: z.string().refine(isRegisteredBookingUrl, 'Must be a registered FareHarbor booking target.') },
       { key: `service.${brand}.${id}.published`, label: `${id}: show on site`, group: 'Services', kind: 'boolean', schema: z.boolean() },
     );

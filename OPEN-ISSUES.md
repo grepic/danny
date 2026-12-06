@@ -27,3 +27,5 @@ both brands (brand column + RBAC), separate public deployments per domain; admin
 
 20. `pnpm audit --prod` run 2026-12-06: no known vulnerabilities (re-run before every release). Docker daemon still unavailable here (#19).
 21. Deployment path on a real server (docker build, nginx, certbot, DNS) still unexecuted; follow `docs/NASAZENI-CZ.md` step 6 (private staging) first.
+22. Competitor analysis is partial: the build environment could not reach competitor domains (DNS ENOTFOUND). See `docs/KONKURENCE-CZ.md` §4.
+23. Indicative price table needs real prices and inclusions from the owner; nothing is displayed until approved and published.

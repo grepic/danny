@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useMemo, useState } from 'react';
-import { evaluatePlan, destinToday, type ServiceKind } from '@destin/core';
+import { evaluatePlan, destinToday, quoteFor, DAY_TYPE_LABEL, formatUsd, type PriceTable, type ServiceKind } from '@destin/core';
 import { track } from './analytics.ts';
 
 export interface PlannerService {
@@ -10,6 +10,8 @@ export interface PlannerService {
   publishedMax: number | null;
   bookingUrl: string | null;
   phone: { display: string; href: string } | null;
+  /** Owner-approved, non-expired indicative price table (null when none may be shown). */
+  priceTable?: PriceTable | null;
 }
 
 interface Props {
@@ -37,6 +39,7 @@ export function Planner({ services, initial, contactHref }: Props) {
     [service, date, guests, quote, extra, services],
   );
   const svc = services.find((s) => s.id === service)!;
+  const rate = useMemo(() => (svc.priceTable && date && !result.errors.date ? quoteFor(svc.priceTable, date) : null), [svc, date, result.errors.date]);
   const showErr = (k: keyof typeof result.errors) => (submitted ? result.errors[k] : undefined);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -124,6 +127,19 @@ export function Planner({ services, initial, contactHref }: Props) {
           <dt>Entered total</dt><dd>{result.total !== undefined ? money.format(result.total) : '—'}</dd>
           <dt>Per person</dt><dd>{result.perPerson !== undefined ? money.format(result.perPerson) : '—'}</dd>
         </dl>
+        {rate && (
+          <div className="planner__rate" role="status" aria-live="polite">
+            {rate.ok ? (
+              <>
+                <p><strong>Indicative rate for this date</strong> — {rate.season} · {rate.holiday ?? DAY_TYPE_LABEL[rate.dayType]}</p>
+                <ul>{rate.options.map((o) => <li key={o.label}>{o.label}: {o.price === null ? 'ask the operator' : formatUsd(o.price)}</li>)}</ul>
+                <p className="note">Indicative only. The operator’s checkout sets the final price, fees and availability.</p>
+              </>
+            ) : (
+              <p className="note">No indicative rate is listed for this date. Check the operator’s checkout.</p>
+            )}
+          </div>
+        )}
         {submitted && result.ok && (
           <div className={`verdict verdict--${result.capacityStatus}`} role="status">
             {result.notes.map((n) => <p key={n}>{n}</p>)}

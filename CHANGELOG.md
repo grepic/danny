@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.3 — indicative price table (2026-12-06)
+- **New:** owner-editable indicative price table per service: seasons (date ranges, may wrap the new year), weekday / weekend / holiday rates, exact holiday dates, optional "Friday counts as weekend", durations/options, note, **"listed through" expiry** (table hides itself afterwards) and approval status + source. Shown only when `approved` + source + published + not expired.
+- Admin: new **Pricing** page (draft → preview → owner publish, history/audit through the existing content workflow). Forms keep typed values after a validation error (`ActionForm keepValues`).
+- Public: seasonal/weekend/holiday table on Rates, "Indicative rates from $X" in the booking panel, and an **indicative rate for the chosen date** in the planner (holiday > weekend > weekday). No JSON-LD offers, no prices unless the owner supplies and approves them. FareHarbor remains the only source of the final price.
+- Tests: +15 unit tests (`pricing.test.ts`), +1 E2E flow (validation of overlapping seasons, draft not public, publish, rates/panel/planner, axe on the table). Viewer role has no save control on Pricing.
+- Docs: `docs/KONKURENCE-CZ.md` (competitor analysis — **partial**, see its scope note).
+
 ## 1.0.0-rc.2 — deployment hardening (2026-12-06)
 - **Fix:** HSTS and `X-Robots-Tag` were baked in at build time (a Docker build without env shipped no HSTS, and approving launch needed a rebuild). They are now set per request in the proxy from the runtime environment; admin is always noindex. GA4 id read at runtime in the proxy.
 - Added `packages/ui/test/proxy.test.ts` (4 tests; total 42), `deploy/env.production.example`, `deploy/backup.sh`, `docs/NASAZENI-CZ.md` (Czech step-by-step hosting guide).

@@ -17,7 +17,7 @@ export default async function Content({ searchParams }: { searchParams: Promise<
   const u = await requireUser('content.read');
   const sp = await searchParams;
   const brand: BrandId = sp.brand === 'rent-boats' ? 'rent-boats' : 'aloha';
-  const fields = editableFields(brand);
+  const fields = editableFields(brand).filter((f) => f.kind !== 'price-table');
   const groups = [...new Set(fields.map((f) => f.group))];
   const group = groups.includes(sp.group ?? '') ? sp.group! : groups[0]!;
   const rows = Object.fromEntries((await listOverrides(brand)).map((r) => [r.key, r]));

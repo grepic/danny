@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import sharp from 'sharp';
 import { totpCode } from '../packages/db/src/crypto.ts';
 
@@ -99,7 +100,56 @@ test('owner: MFA enrolment, release gate, draft → publish → live on site', a
   expect(v.headers()['content-type']).toBe('image/jpeg');
   // unknown asset ids are not served
   expect((await page.request.get('http://localhost:4001/media/00000000-0000-0000-0000-000000000000/w960.jpg')).status()).toBe(404);
+  await pricingFlow(page);
 });
+
+async function pricingFlow(page: Page) {
+  const date = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+  await page.goto(ADMIN + '/pricing?brand=aloha');
+  const sec = page.locator('section.card', { has: page.getByRole('heading', { name: 'pontoon', exact: true }) });
+  const set = async (name: string, value: string) => sec.locator(`[name="${name}"]`).fill(value);
+  await sec.locator('select[name="status"]').selectOption('approved');
+  await set('source', 'E2E fixture — not a real price list');
+  await set('validThrough', '2099-12-31');
+  await set('note', 'E2E fixture note.');
+  await set('s0_name', 'Peak'); await set('s0_start', '05-15'); await set('s0_end', '09-05');
+  await set('s1_name', 'Off-season'); await set('s1_start', '09-01'); await set('s1_end', '05-14'); // overlaps on purpose
+  await set('h0_name', 'E2E Holiday'); await set('h0_start', date);
+  await set('o0_label', '4 hours');
+  await set('p0_0_wd', '400'); await set('p0_0_we', '$500'); await set('p0_0_hol', '600');
+  await set('p0_1_wd', '200'); await set('p0_1_we', '250'); await set('p0_1_hol', '600');
+  await set('o1_label', '8 hours'); await set('p1_0_wd', '700'); await set('p1_1_wd', '350');
+  await sec.getByRole('button', { name: 'Save draft' }).click();
+  await expect(sec.locator('.msg--err')).toContainText(/overlap/i);
+  await set('s1_start', '09-06');
+  await sec.getByRole('button', { name: 'Save draft' }).click();
+  await expect(sec.getByText(/Draft saved/)).toBeVisible();
+
+  // not public until published
+  expect(await (await page.request.get('http://localhost:4001/rates/')).text()).not.toContain('Seasonal, weekend and holiday rates');
+  await page.reload();
+  await sec.getByRole('button', { name: 'Publish draft' }).click();
+  await expect(sec.getByText('live on site')).toBeVisible();
+
+  const rates = await (await page.request.get('http://localhost:4001/rates/')).text();
+  expect(rates).toContain('Seasonal, weekend and holiday rates');
+  expect(rates).toContain('E2E fixture note.');
+  expect(rates).toContain('$700');
+  expect(await (await page.request.get('http://localhost:4001/pontoon/')).text()).toContain('Indicative rates from $200');
+
+  // public rates table is accessible; planner gives the holiday rate for the chosen date
+  const pub = await page.context().newPage();
+  await pub.goto('http://localhost:4001/rates/');
+  await expect(pub.getByRole('table')).toBeVisible();
+  const ax = await new AxeBuilder({ page: pub }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(ax.violations.map((v) => v.id)).toEqual([]);
+  await pub.goto(`http://localhost:4001/plan/?service=pontoon&date=${date}&guests=4&go=1`);
+  const box = pub.locator('.planner__rate');
+  await expect(box).toContainText('E2E Holiday');
+  await expect(box).toContainText('4 hours: $600');
+  await expect(box).toContainText('8 hours: ask the operator');
+  await pub.close();
+}
 
 
 test('viewer role is read-only', async ({ page }) => {
@@ -107,6 +157,8 @@ test('viewer role is read-only', async ({ page }) => {
   await enrolMfa(page);
   // viewer RBAC: content read-only, media forbidden
   await page.goto(ADMIN + '/content?brand=aloha');
+  await expect(page.getByRole('button', { name: 'Save draft' })).toHaveCount(0);
+  await page.goto(ADMIN + '/pricing?brand=aloha');
   await expect(page.getByRole('button', { name: 'Save draft' })).toHaveCount(0);
   await page.goto(ADMIN + '/media');
   await expect(page).toHaveURL(/denied=1/);

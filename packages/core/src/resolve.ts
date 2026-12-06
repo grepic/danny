@@ -3,6 +3,7 @@ import { brands } from './brands.ts';
 import { services as baseServices } from './catalog.ts';
 import { getPages } from './routes.ts';
 import { validateOverride } from './overrides.ts';
+import type { PriceTable } from './pricing.ts';
 
 export type OverrideMap = Record<string, unknown>;
 
@@ -13,6 +14,8 @@ export interface ResolvedSite {
   announcement: string | null;
   bookingUrlOverrides: Partial<Record<ServiceKind, string>>;
   pricingNotes: Partial<Record<ServiceKind, Fact<string>>>;
+  /** Validated indicative price tables (visibility — approval/expiry — is decided at render time). */
+  priceTables: Partial<Record<ServiceKind, PriceTable>>;
 }
 
 /**
@@ -35,6 +38,7 @@ export function resolveSite(brandId: BrandId, overrides: OverrideMap = {}): Reso
   };
   const bookingUrlOverrides: ResolvedSite['bookingUrlOverrides'] = {};
   const pricingNotes: ResolvedSite['pricingNotes'] = {};
+  const priceTables: ResolvedSite['priceTables'] = {};
   const services: Service[] = [];
   for (const id of base.serviceIds) {
     const s = baseServices[id];
@@ -43,6 +47,8 @@ export function resolveSite(brandId: BrandId, overrides: OverrideMap = {}): Reso
     if (url) bookingUrlOverrides[id] = url;
     const pn = get<Fact<string>>(`service.${brandId}.${id}.pricingNote`);
     if (pn) pricingNotes[id] = pn;
+    const pt = get<PriceTable>(`service.${brandId}.${id}.priceTable`);
+    if (pt) priceTables[id] = pt;
     services.push({ ...s, capacity: get<Fact<number>>(`service.${brandId}.${id}.capacity`) ?? s.capacity });
   }
   const hidden = new Set(base.serviceIds.filter((id) => !services.some((s) => s.id === id)));
@@ -57,5 +63,5 @@ export function resolveSite(brandId: BrandId, overrides: OverrideMap = {}): Reso
       };
     });
   const announcement = get<string>(`brand.${brandId}.announcement`) || null;
-  return { brand, services, pages, announcement, bookingUrlOverrides, pricingNotes };
+  return { brand, services, pages, announcement, bookingUrlOverrides, pricingNotes, priceTables };
 }

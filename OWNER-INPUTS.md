@@ -20,3 +20,8 @@
 
 Owner admin profile setup: run `pnpm admin:create-owner -- --email <owner>` on the server, sign in, enrol MFA with an
 authenticator app, then add editors in Admin → Users (temporary password, MFA enforced at first login).
+
+## Pricing table (optional, new in rc.3)
+Provide, per service: seasons (name + start/end MM-DD), weekday / weekend / holiday prices per duration, holiday dates for the year,
+whether Friday counts as weekend, what is included (fuel, parking, cooler, captain), and the date through which the prices are valid.
+Enter them in Admin → Pricing (status `approved` + source), preview, then an owner publishes. Without this nothing is shown.

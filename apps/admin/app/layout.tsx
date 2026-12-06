@@ -15,6 +15,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     ? [
         ['/', 'Dashboard', true],
         ['/content', 'Content', can(u.role, 'content.read')],
+        ['/pricing', 'Pricing', can(u.role, 'content.read')],
         ['/media', 'Media', can(u.role, 'media.upload')],
         ['/inquiries', 'Inquiries', can(u.role, 'inquiries.read')],
         ['/signoffs', 'Release gate', true],

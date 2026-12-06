@@ -1,7 +1,7 @@
 'use server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { findField, REQUIRED_SIGNOFFS, type BrandId } from '@destin/core';
+import { brands, findField, parsePriceTableForm, REQUIRED_SIGNOFFS, type BrandId } from '@destin/core';
 import {
   assignSlot, audit, authenticate, changePassword, createSession, createUser, deleteAsset, deleteInquiry, deleteSession, discardDraft,
   enableTotp, generateTotpSecret, getSession, keyedHash, publishDraft, rateLimit, recordSignoff, restoreBackup, revokeSignoff,
@@ -128,6 +128,19 @@ export async function revertContent(fd: FormData): Promise<void> {
   const u = await requireUser('content.publish');
   await unpublish(actor(u), brandOf(fd), str(fd, 'key', 200));
   revalidatePath('/content');
+}
+
+/** Saves the structured indicative price table as a draft (validated server-side; publish is a separate owner step). */
+export async function savePriceTable(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser('content.edit');
+  const brand = brandOf(fd);
+  const service = str(fd, 'service', 40);
+  if (!(brands[brand].serviceIds as string[]).includes(service)) return { error: 'Unknown service.' };
+  const parsed = parsePriceTableForm((n) => String(fd.get(n) ?? ''));
+  if (!parsed.ok) return { error: parsed.error };
+  const r = await saveDraft(actor(u), brand, `service.${brand}.${service}.priceTable`, parsed.value);
+  revalidatePath('/pricing');
+  return r.ok ? { ok: 'Draft saved. Preview it on the site, then ask an owner to publish.' } : { error: r.error };
 }
 
 /* ---------------- Media ---------------- */

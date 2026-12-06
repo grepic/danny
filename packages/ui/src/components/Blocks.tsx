@@ -1,4 +1,4 @@
-import { formatPhone, getBookingHandoff, getOperator, type PageContent, type Service, type ServiceKind } from '@destin/core';
+import { destinToday, formatPhone, formatUsd, fromPrice, getBookingHandoff, isPriceTableVisible, getOperator, type PageContent, type Service, type ServiceKind } from '@destin/core';
 import { SaveButton, ShareButtons } from '../client/index.ts';
 import type { SiteData } from '../site.ts';
 import { Media } from './Media.tsx';
@@ -71,12 +71,14 @@ export function BookingPanel({ serviceId, site }: { serviceId: ServiceKind; site
   const opPhone = h.operatorPhone ? formatPhone(h.operatorPhone) : null;
   const phone = s.operatorId === 'aloha' ? opPhone ?? brandPhone : opPhone ?? brandPhone;
   const pricing = site.pricingNotes[serviceId];
+  const pt = site.priceTables[serviceId];
+  const from = isPriceTableVisible(pt, destinToday()) ? fromPrice(pt) : null;
   return (
     <aside className="booking" aria-labelledby={`book-${serviceId}`} data-placement="booking-panel">
       <p className="eyebrow">Book with the operator</p>
       <h2 id={`book-${serviceId}`}>Check live availability</h2>
       <p className="booking__price">
-        {pricing?.status === 'approved' && pricing.value ? pricing.value : 'Rates, fees and open dates are shown in the operator’s booking system.'}
+        {from !== null ? `Indicative rates from ${formatUsd(from)} — varies by season, weekend and holiday. Final price in checkout.` : pricing?.status === 'approved' && pricing.value ? pricing.value : 'Rates, fees and open dates are shown in the operator’s booking system.'}
       </p>
       {h.url ? (
         <a className="btn btn--block" href={h.url} target="_blank" rel="noopener noreferrer" data-track="booking_handoff" data-track-service-id={serviceId} data-track-operator={op.name} data-track-target-id={h.targetId}>
