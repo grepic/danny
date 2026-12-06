@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 export interface CspOptions {
+  /** Always send noindex (private apps such as the admin). */
+  alwaysNoindex?: boolean;
   ga4: boolean;
   frames?: string[];
   extraConnect?: string[];
@@ -36,12 +38,20 @@ export function createProxy(opts: CspOptions) {
     requestHeaders.set('Content-Security-Policy', csp);
     const res = NextResponse.next({ request: { headers: requestHeaders } });
     res.headers.set('Content-Security-Policy', csp);
+    // Evaluated per request (not at build time) so changing the environment never needs a rebuild
+    // and a build made without DEPLOY_ENV can never ship without HSTS.
+    if (process.env.DEPLOY_ENV === 'production') res.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    const indexing = !opts.alwaysNoindex && process.env.DEPLOY_ENV === 'production' && process.env.INDEXING_APPROVED === 'true';
+    if (!indexing) res.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return res;
   };
 }
 
 
-/** Static security headers applied to every response via next.config headers(). */
+/** Build-time static security headers (next.config). HSTS and X-Robots-Tag are added at runtime by createProxy. */
+export const staticSecurityHeaders = () => securityHeaders(true, false);
+
+/** Full header set, kept for tests/tools. */
 export function securityHeaders(indexing: boolean, production: boolean) {
   const h = [
     { key: 'X-Content-Type-Options', value: 'nosniff' },

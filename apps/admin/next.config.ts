@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { securityHeaders } from '@destin/ui/proxy';
+import { staticSecurityHeaders } from '@destin/ui/proxy';
 
 try {
   process.loadEnvFile(new URL('../../.env', import.meta.url));
@@ -15,7 +15,7 @@ const config: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: '16mb' } },
   async headers() {
     return [
-      { source: '/:path*', headers: [...securityHeaders(false, process.env.DEPLOY_ENV === 'production'), { key: 'Cache-Control', value: 'no-store' }] },
+      { source: '/:path*', headers: [...staticSecurityHeaders(), { key: 'Cache-Control', value: 'no-store' }] },
     ];
   },
 };

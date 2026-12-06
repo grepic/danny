@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.2 — deployment hardening (2026-12-06)
+- **Fix:** HSTS and `X-Robots-Tag` were baked in at build time (a Docker build without env shipped no HSTS, and approving launch needed a rebuild). They are now set per request in the proxy from the runtime environment; admin is always noindex. GA4 id read at runtime in the proxy.
+- Added `packages/ui/test/proxy.test.ts` (4 tests; total 42), `deploy/env.production.example`, `deploy/backup.sh`, `docs/NASAZENI-CZ.md` (Czech step-by-step hosting guide).
+- Re-verified: lint 0, typecheck 6/6, 42 unit/DB tests, 3 builds, E2E 181 passed / 1 skipped, gate BLOCKED 0/35.
+
 ## 1.0.0-rc.1 — delivery verification (2026-12-06)
 - Imported the rc.1 source into this repository; clean install, lint, typecheck, 38 unit/DB tests, 3 production builds and 181 E2E tests re-run and passing.
 - Added `docs/design-gallery/` (122 merged page/state screenshots, both brands, desktop + mobile, admin) and `scripts/compress-screenshots.mjs`.

@@ -26,3 +26,4 @@ Assumptions: US English public copy; Destin time zone America/Chicago; trailing-
 both brands (brand column + RBAC), separate public deployments per domain; admin on a private hostname.
 
 20. `pnpm audit --prod` run 2026-12-06: no known vulnerabilities (re-run before every release). Docker daemon still unavailable here (#19).
+21. Deployment path on a real server (docker build, nginx, certbot, DNS) still unexecuted; follow `docs/NASAZENI-CZ.md` step 6 (private staging) first.

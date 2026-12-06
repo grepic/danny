@@ -1,7 +1,7 @@
 import { createProxy } from '@destin/ui/proxy';
 
 // The admin is private: no third-party scripts, frames or analytics.
-export const proxy = createProxy({ ga4: false, frames: [] });
+export const proxy = createProxy({ ga4: false, frames: [], alwaysNoindex: true });
 
 export const config = {
   matcher: [

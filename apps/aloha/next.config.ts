@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
-import { getRedirects, getRuntimeConfig } from '@destin/core';
-import { securityHeaders } from '@destin/ui/proxy';
+import { getRedirects } from '@destin/core';
+import { staticSecurityHeaders } from '@destin/ui/proxy';
 
 // Load the monorepo root .env (if present) so all apps share one local configuration.
 try {
@@ -9,7 +9,6 @@ try {
   /* no root .env — rely on the process environment */
 }
 
-const cfg = getRuntimeConfig('aloha');
 
 const config: NextConfig = {
   trailingSlash: true,
@@ -23,7 +22,7 @@ const config: NextConfig = {
   },
   async headers() {
     return [
-      { source: '/:path*', headers: securityHeaders(cfg.indexingEnabled, cfg.deployEnv === 'production') },
+      { source: '/:path*', headers: staticSecurityHeaders() },
       { source: '/assets/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];
   },
