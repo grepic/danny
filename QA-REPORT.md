@@ -1,5 +1,10 @@
 # QA report — 2026-12-06 (local, production builds)
 
+## rc.3 run (price table) — 2026-12-06
+lint 0 problems; typecheck 6/6; Vitest 53/53 (core 40, ui 4, db 9 incl. new pricing tests); `pnpm build` 3/3; Playwright **181 passed / 1 skipped / 0 failed**
+(the price-table flow is part of the owner admin test: overlap rejected, draft not public, publish, rates table + booking panel + planner holiday rate, axe 0 violations on the table; viewer has no save control).
+Competitor analysis: partial — competitor hosts unreachable from the build environment (see `docs/KONKURENCE-CZ.md`).
+
 ## Independent re-verification (second run, clean checkout)
 Re-run from a fresh `pnpm install --frozen-lockfile` in the delivery repository (Node 22.23.5, pnpm 10.28.0,
 PostgreSQL 16, system Chrome): lint 0 problems; typecheck 6/6; Vitest 38/38 (42/42 after rc.2); `pnpm build` 3/3 apps;
