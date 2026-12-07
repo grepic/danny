@@ -10,6 +10,7 @@ import { evaluateReleaseGate, type BrandId } from '../packages/core/src/index.ts
 let overrides: Partial<Record<BrandId, Record<string, unknown>>> = {};
 let approvedMediaCount: Partial<Record<BrandId, number>> = {};
 let signoffs: Record<string, string> = {};
+let demoAssetCount = 0;
 let source = 'seed data only (DATABASE_URL not set)';
 if (process.env.DATABASE_URL) {
   const db = await import('../packages/db/src/index.ts');
@@ -17,12 +18,13 @@ if (process.env.DATABASE_URL) {
     overrides = { aloha: await db.getPublishedOverrides('aloha'), 'rent-boats': await db.getPublishedOverrides('rent-boats') };
     approvedMediaCount = (await db.approvedMediaCounts()) as Partial<Record<BrandId, number>>;
     signoffs = await db.getSignoffs();
+    demoAssetCount = await db.demoAssetCount();
     source = 'database + environment';
   } finally {
     await db.closePool();
   }
 }
-const gate = evaluateReleaseGate({ overrides, approvedMediaCount, signoffs, env: process.env });
+const gate = evaluateReleaseGate({ overrides, approvedMediaCount, demoAssetCount, signoffs, env: process.env });
 const out = {
   generated_at: new Date().toISOString(),
   source,

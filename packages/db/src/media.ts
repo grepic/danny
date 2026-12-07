@@ -131,8 +131,12 @@ export async function isPublicAsset(brand: BrandId, id: string): Promise<boolean
 }
 
 export async function approvedMediaCounts(): Promise<Record<string, number>> {
-  const r = await query<{ brand: string; n: string }>("SELECT brand, count(*) n FROM media_assets WHERE rights_status='approved' GROUP BY brand");
+  const r = await query<{ brand: string; n: string }>("SELECT brand, count(*) n FROM media_assets WHERE rights_status='approved' AND source_description NOT LIKE 'DEMO DATA%' GROUP BY brand");
   return Object.fromEntries(r.rows.map((x) => [x.brand, Number(x.n)]));
+}
+
+export async function demoAssetCount(): Promise<number> {
+  return Number((await query<{ n: string }>("SELECT count(*) n FROM media_assets WHERE source_description LIKE 'DEMO DATA%'")).rows[0]!.n);
 }
 
 export async function deleteAsset(actor: Actor, id: string): Promise<void> {

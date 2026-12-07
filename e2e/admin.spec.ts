@@ -148,6 +148,9 @@ async function pricingFlow(page: Page) {
   await expect(box).toContainText('E2E Holiday');
   await expect(box).toContainText('4 hours: $600');
   await expect(box).toContainText('8 hours: ask the operator');
+  await pub.emulateMedia({ reducedMotion: 'reduce' });
+  const ax2 = await new AxeBuilder({ page: pub }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(ax2.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 2).join(' | ')}`)).toEqual([]);
   await pub.close();
 }
 

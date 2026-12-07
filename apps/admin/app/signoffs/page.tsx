@@ -1,12 +1,12 @@
 import { evaluateReleaseGate, REQUIRED_SIGNOFFS, type BrandId } from '@destin/core';
-import { approvedMediaCounts, can, getPublishedOverrides, getSignoffs, listSignoffs } from '@destin/db';
+import { approvedMediaCounts, demoAssetCount, can, getPublishedOverrides, getSignoffs, listSignoffs } from '@destin/db';
 import { requireUser } from '../../lib/auth';
 import { signoffAction } from '../actions';
 
 export default async function Signoffs() {
   const u = await requireUser();
   const [media, signoffs, list, aloha, rb] = await Promise.all([approvedMediaCounts(), getSignoffs(), listSignoffs(), getPublishedOverrides('aloha'), getPublishedOverrides('rent-boats')]);
-  const gate = evaluateReleaseGate({ overrides: { aloha, 'rent-boats': rb }, approvedMediaCount: media as Partial<Record<BrandId, number>>, env: process.env, signoffs });
+  const gate = evaluateReleaseGate({ overrides: { aloha, 'rent-boats': rb }, approvedMediaCount: media as Partial<Record<BrandId, number>>, demoAssetCount: await demoAssetCount(), env: process.env, signoffs });
   const byKey = Object.fromEntries(list.map((s) => [s.key, s]));
   return (
     <>

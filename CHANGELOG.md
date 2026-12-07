@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.5 — demo data (2026-12-07)
+- **`pnpm demo:seed` / `pnpm demo:clear`**: fills the dev database with clearly labelled placeholder content (synthetic "DEMO PHOTO" images, fake facts, indicative price tables, announcement, demo owner) so every screen can be seen filled in. All values carry the marker `DEMO DATA`.
+- Release gate treats demo-sourced facts/images as NOT approved and adds check `demo.removed` (36 checks); demo data can never unblock a release. Run `pnpm demo:clear` before launch.
+- `install.sh` now sets an absolute `MEDIA_STORAGE_DIR` (shared by admin + public apps). Planner rate box contrast fixed (axe test added).
+- Screenshots: `docs/demo-preview/`.
+
 ## 1.0.0-rc.4 — installer and code audit (2026-12-07)
 - **New `install.sh`** (`check` / `docker` / `native`): secrets, `.env`, build, migrations, first owner, systemd or containers, optional nginx + certbot, `--no-db` mode, `--db-url` for managed PostgreSQL. Tested: native + local PostgreSQL, owner login, no-database mode. Not tested: docker mode, systemd, nginx, certbot.
 - `docker-compose.yml`: `BIND_ADDR` (public sites bind 127.0.0.1 behind a proxy, or 0.0.0.0 for private IP staging; admin always 127.0.0.1).

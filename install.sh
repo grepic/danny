@@ -99,6 +99,7 @@ INDEXING_APPROVED=false
 LEGAL_APPROVED=false
 BOOKING_LINKS=published
 POSTGRES_PASSWORD=$PGPASS
+MEDIA_STORAGE_DIR=$ROOT/.media-storage
 HASH_SECRET=$(secret)
 ADMIN_ENCRYPTION_KEY=$(secret)
 PREVIEW_SECRET=$(secret)
@@ -110,6 +111,7 @@ INQUIRY_RECIPIENT_ALOHA=
 INQUIRY_RECIPIENT_RENT_BOATS=
 NEXT_PUBLIC_GA4_ID=
 EOF
+  mkdir -p "$ROOT/.media-storage"
   [ "$env_name" = "staging" ] && echo "MAIL_MODE=sink" >> .env
   log "wrote .env (chmod 600). Edit SMTP_URL / recipients later to enable the contact form."
 }

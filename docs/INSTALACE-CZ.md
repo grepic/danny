@@ -49,3 +49,6 @@ volitelně nastaví nginx a HTTPS. Opakované spuštění je bezpečné (existuj
 spuštění všech tří aplikací, přihlášení vlastníka s vynuceným MFA, režim `--no-db`.
 **Neotestováno:** režim `docker` (v dostupném prostředí neběžel Docker démon), generování služeb systemd, nginx a certbot.
 Při prvním použití na serveru počítejte s drobnými opravami a pošlete mi případný výpis chyby.
+
+## Ukázková (demo) data
+`pnpm demo:seed` naplní vývojovou databázi označenými ukázkovými daty (obrázky „DEMO PHOTO“, vymyšlené ceny a fakta, demo majitel `demo-owner@example.com` / `Demo-Owner-Password-123`). `pnpm demo:clear` je smaže. Demo data blokují release gate (`demo.removed`) – před ostrým spuštěním je vždy smažte. Nikdy je nespouštějte na produkční databázi.

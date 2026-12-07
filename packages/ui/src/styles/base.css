@@ -604,5 +604,6 @@ main:focus { outline: none; }
 .rates__table thead th small { display: block; font-weight: 500; color: var(--text-muted); }
 .rates__table tbody th { text-align: left; font-weight: 650; }
 .rates__legend { margin: 12px 0 6px; padding-left: 1.1rem; font-size: 0.9rem; color: var(--text); }
-.planner__rate { border: 1px solid var(--line); border-left: 4px solid var(--accent-strong); border-radius: 10px; background: var(--panel); padding: 12px 16px; margin: 12px 0; }
+.planner__rate { color: var(--text); border: 1px solid var(--line); border-left: 4px solid var(--accent-strong); border-radius: 10px; background: var(--panel); padding: 12px 16px; margin: 12px 0; }
 .planner__rate ul { margin: 6px 0; padding-left: 1.1rem; }
+.planner__summary .planner__rate, .planner__summary .planner__rate .note { color: var(--text); }

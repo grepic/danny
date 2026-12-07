@@ -57,7 +57,7 @@ Použij pomocné domény (např. `aloha.staging.tvoje-domena.cz`), nastav `ALOHA
 přidej `auth_basic` (htpasswd). Projdi web, formulář (SMTP), plánovač, admin. Teprve potom ostré domény.
 
 ## 7. Ostrý start – pořadí (nikdy dřív, než jsou splněné podmínky)
-1. `docker compose run --rm admin node --experimental-strip-types scripts/release-gate.ts` → musí hlásit **READY** (dnes 0/35,
+1. `docker compose run --rm admin node --experimental-strip-types scripts/release-gate.ts` → musí hlásit **READY** (dnes 0/35 owner items (+ `demo.removed`, passes only after `pnpm demo:clear`),
    potřebné vstupy viz `OWNER-INPUTS.md`: fotky, adresa, právní texty, FareHarbor ověření, SMTP, GA4, podpisy).
 2. Zálohuj (`./deploy/backup.sh`) a připrav přesměrování starých URL (`packages/core/src/redirects.ts`) z exportu Search Console.
 3. V `.env` nastav `INDEXING_APPROVED=true` (a `LEGAL_APPROVED=true` po schválení textů) → `docker compose up -d aloha rent-boats`

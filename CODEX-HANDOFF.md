@@ -15,7 +15,7 @@ Online canvas with the same graphics (owner's account): https://claude.ai/artifa
 
 ## State (2026-12-06)
 Tested local implementation of all phases 1–3 and 5 of the master prompt. Phase 4 (live integrations) and launch are
-blocked by owner inputs — release gate 0/35. Not deployed anywhere. No production site, account or booking touched.
+blocked by owner inputs — release gate 0/35 owner items (+ `demo.removed`, passes only after `pnpm demo:clear`). Not deployed anywhere. No production site, account or booking touched.
 
 ## Quick start
 See `README.md` → "Local setup". Summary: `pnpm install`, copy `.env.example` → `.env`, symlink it into each app,

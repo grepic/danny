@@ -1,12 +1,12 @@
 import { evaluateReleaseGate, type BrandId } from '@destin/core';
-import { approvedMediaCounts, getPublishedOverrides, getSignoffs, listInquiries, mailMode, query } from '@destin/db';
+import { approvedMediaCounts, demoAssetCount, getPublishedOverrides, getSignoffs, listInquiries, mailMode, query } from '@destin/db';
 import { requireUser, publicUrl } from '../lib/auth';
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
   const u = await requireUser();
   const { denied } = await searchParams;
   const [media, signoffs, aloha, rb] = await Promise.all([approvedMediaCounts(), getSignoffs(), getPublishedOverrides('aloha'), getPublishedOverrides('rent-boats')]);
-  const gate = evaluateReleaseGate({ overrides: { aloha, 'rent-boats': rb }, approvedMediaCount: media as Partial<Record<BrandId, number>>, env: process.env, signoffs });
+  const gate = evaluateReleaseGate({ overrides: { aloha, 'rent-boats': rb }, approvedMediaCount: media as Partial<Record<BrandId, number>>, demoAssetCount: await demoAssetCount(), env: process.env, signoffs });
   const newInq = (await listInquiries('all', 'new')).length;
   const failed = Number((await query<{ n: string }>("SELECT count(*) n FROM inquiries WHERE delivery_status='failed'")).rows[0]!.n);
   const passed = gate.checks.filter((c) => c.passed).length;

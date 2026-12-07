@@ -1,7 +1,7 @@
 {
   "name": "destin-monorepo",
   "private": true,
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0-rc.5",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=20.9.0"
@@ -21,6 +21,8 @@
     "db:backup": "node --experimental-strip-types packages/db/scripts/backup.ts",
     "db:restore": "node --experimental-strip-types packages/db/scripts/restore.ts",
     "admin:create-owner": "node --experimental-strip-types packages/db/scripts/create-owner.ts",
+    "demo:seed": "node --experimental-strip-types scripts/demo-seed.ts",
+    "demo:clear": "node --experimental-strip-types scripts/demo-seed.ts --clear",
     "release:gate": "node --experimental-strip-types scripts/release-gate.ts",
     "check:all": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e && pnpm release:gate"
   },
