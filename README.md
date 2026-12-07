@@ -23,6 +23,9 @@ analytics contract, release gate), `packages/db` (PostgreSQL, auth, RBAC, workfl
 - PostgreSQL 16 (local install or `docker compose up db`)
 - Google Chrome / Chromium for end-to-end tests (`PW_CHROME_PATH`, default `/usr/bin/google-chrome`)
 
+## One-command install (server)
+`./install.sh check` then `./install.sh docker …` or `./install.sh native …` — see `docs/INSTALACE-CZ.md` (Czech) for options, hosting requirements and what was tested.
+
 ## Local setup (clean checkout)
 ```bash
 corepack enable

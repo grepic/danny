@@ -1,5 +1,7 @@
 # Nasazení na ostrý hosting (krok za krokem)
 
+> **Rychlá cesta:** `./install.sh` (viz `docs/INSTALACE-CZ.md`) udělá kroky 2–5 automaticky. Tento dokument je ruční postup.
+
 > **Stav:** kód je otestovaný lokálně (lint, typy, 42 unit testů, 3 buildy, 181 E2E testů). Na skutečném serveru
 > s Dockerem a doménami **ještě nic neběželo** – první nasazení proto proveď jako *soukromý staging* (krok 6) a
 > teprve potom ostře. Žádná část tohoto postupu nemění stávající produkční weby, dokud sám nepřepneš DNS.

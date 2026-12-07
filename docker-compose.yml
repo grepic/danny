@@ -20,14 +20,14 @@ services:
     env_file: .env
     environment: { DATABASE_URL: 'postgres://destin:${POSTGRES_PASSWORD}@db:5432/destin', SITE_URL: '${ALOHA_PUBLIC_URL:-http://localhost:3001}', MEDIA_STORAGE_DIR: /data/media }
     volumes: [media:/data/media]
-    ports: ['127.0.0.1:3001:3000']
+    ports: ['${BIND_ADDR:-127.0.0.1}:3001:3000']
     depends_on: { migrate: { condition: service_completed_successfully } }
   rent-boats:
     build: { context: ., args: { APP: rent-boats } }
     env_file: .env
     environment: { DATABASE_URL: 'postgres://destin:${POSTGRES_PASSWORD}@db:5432/destin', SITE_URL: '${RENT_BOATS_PUBLIC_URL:-http://localhost:3002}', MEDIA_STORAGE_DIR: /data/media }
     volumes: [media:/data/media]
-    ports: ['127.0.0.1:3002:3000']
+    ports: ['${BIND_ADDR:-127.0.0.1}:3002:3000']
     depends_on: { migrate: { condition: service_completed_successfully } }
   admin:
     build: { context: ., args: { APP: admin } }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc.4 — installer and code audit (2026-12-07)
+- **New `install.sh`** (`check` / `docker` / `native`): secrets, `.env`, build, migrations, first owner, systemd or containers, optional nginx + certbot, `--no-db` mode, `--db-url` for managed PostgreSQL. Tested: native + local PostgreSQL, owner login, no-database mode. Not tested: docker mode, systemd, nginx, certbot.
+- `docker-compose.yml`: `BIND_ADDR` (public sites bind 127.0.0.1 behind a proxy, or 0.0.0.0 for private IP staging; admin always 127.0.0.1).
+- Code audit: see `docs/AUDIT-CZ.md`.
+
 ## 1.0.0-rc.3 — indicative price table (2026-12-06)
 - **New:** owner-editable indicative price table per service: seasons (date ranges, may wrap the new year), weekday / weekend / holiday rates, exact holiday dates, optional "Friday counts as weekend", durations/options, note, **"listed through" expiry** (table hides itself afterwards) and approval status + source. Shown only when `approved` + source + published + not expired.
 - Admin: new **Pricing** page (draft → preview → owner publish, history/audit through the existing content workflow). Forms keep typed values after a validation error (`ActionForm keepValues`).
