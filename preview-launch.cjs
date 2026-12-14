@@ -1,0 +1,12 @@
+const { spawn } = require('node:child_process');
+const mode = process.argv[2];
+if (!['build', 'start'].includes(mode)) throw new Error('Use npm run build or npm start');
+const env = { ...process.env, DEPLOY_ENV: 'staging', INDEXING_APPROVED: 'false', LEGAL_APPROVED: 'false', BOOKING_LINKS: 'disabled', DESIGN_REVIEW: 'off' };
+for (const key of ['DATABASE_URL','DATABASE_SSL','SMTP_URL','NEXT_PUBLIC_GA4_ID','ANALYTICS_CROSS_DOMAINS','DRAFT_SECRET']) delete env[key];
+const port = env.PORT || '3000';
+if (!/^\d+$/.test(port) || Number(port)<1 || Number(port)>65535) throw new Error('Invalid PORT');
+const args = [require.resolve('next/dist/bin/next'), mode, ...(mode==='start' ? ['--hostname','0.0.0.0','--port',port] : [])];
+const child=spawn(process.execPath,args,{env,stdio:'inherit'});
+for (const signal of ['SIGTERM','SIGINT']) process.on(signal,()=>child.kill(signal));
+child.on('error',err=>{console.error(err.message);process.exitCode=1;});
+child.on('exit',(code,signal)=>{process.exitCode=code??(signal?1:0);});

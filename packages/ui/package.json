@@ -12,8 +12,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@destin/core": "workspace:*",
-    "@destin/db": "workspace:*",
+    "@destin/core": "1.0.0",
+    "@destin/db": "1.0.0",
     "server-only": "0.0.1"
   },
   "peerDependencies": {

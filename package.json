@@ -1,45 +1,41 @@
 {
-  "name": "destin-monorepo",
-  "private": true,
+  "name": "aloha-pontoon-rentals-preview",
   "version": "1.0.0-rc.5",
-  "packageManager": "pnpm@10.28.0",
-  "engines": {
-    "node": ">=20.9.0"
-  },
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "pnpm --parallel --filter @destin/aloha --filter @destin/rent-boats --filter @destin/admin dev",
-    "dev:aloha": "pnpm --filter @destin/aloha dev",
-    "dev:rent-boats": "pnpm --filter @destin/rent-boats dev",
-    "dev:admin": "pnpm --filter @destin/admin dev",
-    "build": "pnpm --filter @destin/aloha --filter @destin/rent-boats --filter @destin/admin build",
-    "start": "pnpm --parallel --filter @destin/aloha --filter @destin/rent-boats --filter @destin/admin start",
-    "lint": "eslint .",
-    "typecheck": "pnpm -r typecheck",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "db:migrate": "node --experimental-strip-types packages/db/scripts/migrate.ts",
-    "db:backup": "node --experimental-strip-types packages/db/scripts/backup.ts",
-    "db:restore": "node --experimental-strip-types packages/db/scripts/restore.ts",
-    "admin:create-owner": "node --experimental-strip-types packages/db/scripts/create-owner.ts",
-    "demo:seed": "node --experimental-strip-types scripts/demo-seed.ts",
-    "demo:clear": "node --experimental-strip-types scripts/demo-seed.ts --clear",
-    "release:gate": "node --experimental-strip-types scripts/release-gate.ts",
-    "check:all": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e && pnpm release:gate"
+    "build": "node preview-launch.cjs build",
+    "start": "node preview-launch.cjs start",
+    "typecheck": "tsc --noEmit"
   },
-  "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
-    "@eslint/js": "^10.0.0",
-    "@playwright/test": "1.65.2",
-    "@types/node": "^22.0.0",
-    "@types/pg": "^8.23.1",
-    "eslint": "10.16.0",
-    "eslint-plugin-react-hooks": "^7.0.0",
-    "globals": "^16.0.0",
+  "dependencies": {
+    "@destin/core": "1.0.0",
+    "@destin/db": "1.0.0",
+    "@destin/ui": "1.0.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/fraunces": "5.3.1",
+    "zod": "4.6.7",
+    "nodemailer": "10.6.3",
     "pg": "8.23.1",
     "sharp": "0.35.6",
-    "typescript": "5.9.3",
-    "typescript-eslint": "8.74.0",
-    "vitest": "5.1.2"
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.15.0",
+    "server-only": "0.0.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.3"
   },
-  "type": "module"
+  "engines": {
+    "node": "22.x"
+  },
+  "main": "preview-launch.cjs",
+  "workspaces": [
+    "packages/core",
+    "packages/db",
+    "packages/ui"
+  ]
 }
