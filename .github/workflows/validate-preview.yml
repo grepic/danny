@@ -1,0 +1,33 @@
+name: Validate standalone Node.js preview
+on:
+  push:
+    branches:
+      - 'godaddy-preview/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - name: Smoke test preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          PORT=4317 npm start > /tmp/preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/preview.log' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4317/ -o /tmp/home.html; then break; fi
+            sleep 2
+          done
+          test -s /tmp/home.html
+          grep -qi 'noindex' /tmp/home.html
+          curl -fsS http://127.0.0.1:4317/robots.txt | grep -q 'Disallow: /'
