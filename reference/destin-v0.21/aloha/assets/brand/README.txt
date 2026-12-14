@@ -1,1 +1,0 @@
-Proposed logo system based on existing v0.16 vector marks, not verified original company logos. Color / white / black; horizontal / stacked / symbol; transparent PNG and SVG. No alternate site theme. Owner approval required.
