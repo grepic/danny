@@ -29,7 +29,7 @@ export interface MediaAsset {
   approved_at: Date | null;
 }
 
-const COLS = `id, brand, original_filename, mime, width, height, bytes, owner_credit, subject_owner, source_description, to_char(captured_on,'YYYY-MM-DD') captured_on, location, rights_status, rights_evidence, social_approved, alt, focal_x, focal_y, variants, created_at, approved_at`;
+const COLS = `id, brand, original_filename, mime, width, height, bytes, owner_credit, subject_owner, source_description, captured_on, location, rights_status, rights_evidence, social_approved, alt, focal_x, focal_y, variants, created_at, approved_at`;
 
 export interface UploadMeta {
   brand: BrandId;
@@ -77,7 +77,7 @@ export async function setRights(actor: Actor, id: string, status: 'approved' | '
   const a = await getAsset(id);
   if (!a) return { ok: false, error: 'Not found' };
   if (status === 'approved' && (!evidence.trim() || !a.alt.trim())) return { ok: false, error: 'Approval requires rights evidence and alt text' };
-  await query('UPDATE media_assets SET rights_status=$2, rights_evidence=$3, approved_by=CASE WHEN $2=\'approved\' THEN $4::uuid END, approved_at=CASE WHEN $2=\'approved\' THEN now() END WHERE id=$1', [id, status, evidence.slice(0, 1000), actor.id]);
+  await query('UPDATE media_assets SET rights_status=$2, rights_evidence=$3, approved_by=$4, approved_at=$5 WHERE id=$1', [id, status, evidence.slice(0, 1000), status === 'approved' ? actor.id : null, status === 'approved' ? new Date() : null]);
   if (status !== 'approved') await query('DELETE FROM media_slot_assignments WHERE asset_id=$1', [id]);
   await audit(actor, `media.rights.${status}`, id);
   return { ok: true };
@@ -95,7 +95,7 @@ export async function assignSlot(actor: Actor, slot: string, assetId: string | n
   if (!a || a.rights_status !== 'approved') return { ok: false, error: 'Only rights-approved assets can be assigned' };
   if (a.brand !== s.brand) return { ok: false, error: 'Asset belongs to a different brand' };
   if (!s.eligible_owners.includes(a.subject_owner)) return { ok: false, error: `Slot requires imagery of: ${s.eligible_owners.join(', ')}` };
-  await query('INSERT INTO media_slot_assignments (slot, asset_id, assigned_by) VALUES ($1,$2,$3) ON CONFLICT (slot) DO UPDATE SET asset_id=$2, assigned_by=$3, assigned_at=now()', [slot, assetId, actor.id]);
+  await query('INSERT INTO media_slot_assignments (slot, asset_id, assigned_by) VALUES ($1,$2,$3) ON DUPLICATE KEY UPDATE asset_id=$2, assigned_by=$3, assigned_at=NOW(3)', [slot, assetId, actor.id]);
   await audit(actor, 'media.slot.assign', slot, { assetId });
   return { ok: true };
 }
@@ -122,7 +122,7 @@ export async function publicSlotMedia(brand: BrandId): Promise<Record<string, Pu
 }
 
 export async function publicGallery(brand: BrandId): Promise<PublicMedia[]> {
-  return (await query<MediaAsset>(`SELECT ${COLS} FROM media_assets WHERE brand=$1 AND rights_status='approved' ORDER BY captured_on DESC NULLS LAST, created_at DESC`, [brand])).rows.map(toPublic);
+  return (await query<MediaAsset>(`SELECT ${COLS} FROM media_assets WHERE brand=$1 AND rights_status='approved' ORDER BY captured_on DESC, created_at DESC`, [brand])).rows.map(toPublic);
 }
 
 export async function isPublicAsset(brand: BrandId, id: string): Promise<boolean> {
@@ -135,8 +135,12 @@ export async function approvedMediaCounts(): Promise<Record<string, number>> {
   return Object.fromEntries(r.rows.map((x) => [x.brand, Number(x.n)]));
 }
 
+export const DEMO_OWNER_EMAIL = 'demo-owner@example.com';
+
+/** Demo images plus the demo login (its password is public) — any of them blocks release. */
 export async function demoAssetCount(): Promise<number> {
-  return Number((await query<{ n: string }>("SELECT count(*) n FROM media_assets WHERE source_description LIKE 'DEMO DATA%'")).rows[0]!.n);
+  const r = await query<{ n: number }>("SELECT (SELECT count(*) FROM media_assets WHERE source_description LIKE 'DEMO DATA%') + (SELECT count(*) FROM users WHERE email=$1) n", [DEMO_OWNER_EMAIL]);
+  return Number(r.rows[0]!.n);
 }
 
 export async function deleteAsset(actor: Actor, id: string): Promise<void> {

@@ -10,7 +10,7 @@ Destin v0.21 static design package and the Modern Marine study.
 | Owner admin (private) | `apps/admin` | 3010 | Content, media, inquiries, release gate, users, audit, backup |
 
 Shared packages: `packages/core` (domain model, seed content, validation, SEO/JSON-LD, booking adapter, planner,
-analytics contract, release gate), `packages/db` (PostgreSQL, auth, RBAC, workflow, media pipeline), `packages/ui`
+analytics contract, release gate), `packages/db` (MySQL/MariaDB, auth, RBAC, workflow, media pipeline), `packages/ui`
 (shared React components, route factories, CSP proxy, base CSS). The supplied originals are preserved read-only in
 `reference/`.
 
@@ -19,8 +19,8 @@ analytics contract, release gate), `packages/db` (PostgreSQL, auth, RBAC, workfl
 > indexing and sitemaps stay off until it passes. See `RELEASE-CHECKLIST.md` and `OWNER-INPUTS.md`.
 
 ## Requirements
-- Node.js ≥ 20.9 (tested on 22.23), pnpm 10 (`corepack enable`)
-- PostgreSQL 16 (local install or `docker compose up db`)
+- Node.js ≥ 22.9 (tested on 22.23), pnpm 10 (`corepack enable`)
+- MySQL 8 or MariaDB 10.6+ (local install, hosting database, or `docker compose up db`)
 - Google Chrome / Chromium for end-to-end tests (`PW_CHROME_PATH`, default `/usr/bin/google-chrome`)
 
 ## One-command install (server)
@@ -48,9 +48,9 @@ Nothing is ever sent without `SMTP_URL`.
 ```bash
 pnpm lint                 # ESLint (flat config, typescript-eslint, react-hooks)
 pnpm typecheck            # tsc in every package/app
-TEST_DATABASE_URL=postgres://…/destin_test pnpm test      # Vitest unit + DB integration (38 tests)
+TEST_DATABASE_URL=mysql://…/destin_test pnpm test      # Vitest unit + DB integration
 pnpm build                # production builds of all three apps
-E2E_DATABASE_URL=postgres://…/destin_test pnpm test:e2e   # Playwright (resets that DB!) — 181 tests, 4 viewports
+E2E_DATABASE_URL=mysql://…/destin_test pnpm test:e2e   # Playwright (resets that DB!) — 181 tests, 4 viewports
 pnpm release:gate         # writes RELEASE-GATE.json, exit code 2 while blocked
 node --experimental-strip-types scripts/route-inventory.ts   # regenerates ROUTE-INVENTORY.csv
 ```

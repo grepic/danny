@@ -4,7 +4,7 @@
 - `alohapontoonrentals.com` → app `aloha` (own process/container, `SITE_URL=https://alohapontoonrentals.com`)
 - `rentboatsdestinfl.com` → app `rent-boats` (`SITE_URL=https://rentboatsdestinfl.com`)
 - private hostname (VPN / IP allow-list + HTTPS) → app `admin`. Never expose the admin on a brand domain.
-- One PostgreSQL 16 (managed or self-hosted, TLS: `DATABASE_SSL=require`), one shared media directory/volume
+- One MySQL 8 / MariaDB 10.6+ (managed or self-hosted, TLS: `DATABASE_SSL=require`), one shared media directory/volume
   (`MEDIA_STORAGE_DIR`) mounted read-write by admin and read-only by the public apps.
 - Reverse proxy terminates TLS, redirects http→https and www→apex (see `deploy/nginx.example.conf`), sets
   `X-Forwarded-For`; set `TRUST_PROXY=true` only behind that proxy.
@@ -36,7 +36,7 @@ Search Console (Pages + Links) and server logs, map each to the best final 200 r
 test and verify no chains. Remove nothing from the legacy sites until the map is approved.
 
 ## Backups & restore
-- Database: nightly `pg_dump -Fc` (encrypted, 30-day retention, off-site); monthly restore rehearsal into a scratch DB.
+- Database: nightly `mysqldump --single-transaction` / `mariadb-dump` (or a phpMyAdmin export) (encrypted, 30-day retention, off-site); monthly restore rehearsal into a scratch DB.
 - Media: sync `MEDIA_STORAGE_DIR` (originals + variants) alongside the dump.
 - Editorial JSON: Admin → Backup (or `pnpm db:backup` / `pnpm db:restore <file>`), excludes users/inquiries by design.
 - Retention job for enquiries: call `purgeOldInquiries(days)` from a scheduled task once the period is approved.

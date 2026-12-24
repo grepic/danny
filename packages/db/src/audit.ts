@@ -23,6 +23,6 @@ export async function audit(actor: Actor | null, action: string, target: string 
   ]);
 }
 
-export async function listAudit(limit = 200): Promise<{ id: string; at: Date; actor_email: string | null; action: string; target: string | null; details: unknown }[]> {
-  return (await query('SELECT id, at, actor_email, action, target, details FROM audit_log ORDER BY at DESC LIMIT $1', [limit])).rows as never;
+export async function listAudit(limit = 200): Promise<{ id: number; at: Date; actor_email: string | null; action: string; target: string | null; details: unknown }[]> {
+  return (await query('SELECT id, at, actor_email, action, target, details FROM audit_log ORDER BY at DESC, id DESC LIMIT ' + Math.max(1, Math.trunc(limit)))).rows as never;
 }

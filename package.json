@@ -1,10 +1,10 @@
 {
   "name": "destin-monorepo",
   "private": true,
-  "version": "1.0.0-rc.5",
+  "version": "1.1.0-rc.1",
   "packageManager": "pnpm@10.28.0",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.9"
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @destin/aloha --filter @destin/rent-boats --filter @destin/admin dev",
@@ -17,13 +17,13 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "db:migrate": "node --experimental-strip-types packages/db/scripts/migrate.ts",
-    "db:backup": "node --experimental-strip-types packages/db/scripts/backup.ts",
-    "db:restore": "node --experimental-strip-types packages/db/scripts/restore.ts",
-    "admin:create-owner": "node --experimental-strip-types packages/db/scripts/create-owner.ts",
-    "demo:seed": "node --experimental-strip-types scripts/demo-seed.ts",
-    "demo:clear": "node --experimental-strip-types scripts/demo-seed.ts --clear",
-    "release:gate": "node --experimental-strip-types scripts/release-gate.ts",
+    "db:migrate": "node --env-file-if-exists=.env --experimental-strip-types packages/db/scripts/migrate.ts",
+    "db:backup": "node --env-file-if-exists=.env --experimental-strip-types packages/db/scripts/backup.ts",
+    "db:restore": "node --env-file-if-exists=.env --experimental-strip-types packages/db/scripts/restore.ts",
+    "admin:create-owner": "node --env-file-if-exists=.env --experimental-strip-types packages/db/scripts/create-owner.ts",
+    "demo:seed": "node --env-file-if-exists=.env --experimental-strip-types scripts/demo-seed.ts",
+    "demo:clear": "node --env-file-if-exists=.env --experimental-strip-types scripts/demo-seed.ts --clear",
+    "release:gate": "node --env-file-if-exists=.env --experimental-strip-types scripts/release-gate.ts",
     "check:all": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e && pnpm release:gate"
   },
   "devDependencies": {
@@ -31,11 +31,9 @@
     "@eslint/js": "^10.0.0",
     "@playwright/test": "1.65.2",
     "@types/node": "^22.0.0",
-    "@types/pg": "^8.23.1",
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "^7.0.0",
     "globals": "^16.0.0",
-    "pg": "8.23.1",
     "sharp": "0.35.6",
     "typescript": "5.9.3",
     "typescript-eslint": "8.74.0",

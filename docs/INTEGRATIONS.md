@@ -4,7 +4,7 @@
 |---|---|---|---|
 | FareHarbor | Published embed links active; mapping **unverified**; no API | Operator confirmation of each item URL, authorized test procedure, FareHarbor GA4 settings | `packages/core/src/catalog.ts` bookingTargets (status → `verified`) ; `BOOKING_LINKS` |
 | SMTP (enquiry notifications) | Not configured (local sink only) | Provider account, sender domain SPF/DKIM, recipient inboxes | `SMTP_URL`, `MAIL_FROM`, `INQUIRY_RECIPIENT_*` |
-| PostgreSQL | Local only | Managed DB with TLS + backups | `DATABASE_URL`, `DATABASE_SSL` |
+| MySQL / MariaDB | Local only | Managed DB with TLS + backups | `DATABASE_URL`, `DATABASE_SSL` |
 | GA4 | Not configured | Property IDs, consent approval | `NEXT_PUBLIC_GA4_ID`, `ANALYTICS_CROSS_DOMAINS` |
 | Search Console | Not verified | DNS access | — |
 | Google Maps | Link + on-request embed (no API key) | Confirm map pin | `brands.ts mapsUrl` |

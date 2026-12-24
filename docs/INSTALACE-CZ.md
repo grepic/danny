@@ -4,27 +4,36 @@
 | Typ hostingu | Funguje? | Poznámka |
 |---|---|---|
 | **VPS / cloudový server** s Ubuntu nebo Debianem a root přístupem (Hetzner, DigitalOcean, Vultr, Contabo, WEDOS VPS apod.) | **Ano – doporučeno** | `./install.sh docker` nebo `./install.sh native` |
-| Hosting s „Node.js aplikací" v panelu (Node ≥ 20.9) | Možná | Bez vlastní PostgreSQL použít `--no-db` nebo externí databázi (`--db-url`). **Netestováno.** |
-| Klasický sdílený hosting jen s PHP/MySQL (cPanel bez Node) | **Ne** | Tuhle aplikaci tam spustit nejde. Potřebujete VPS. |
+| Hosting s „Node.js aplikací" v panelu (Node ≥ 22.9) | Možná | Databázi MySQL/MariaDB založte v panelu (phpMyAdmin) a předejte přes `--db-url`. **Na skutečném hostingu netestováno.** |
+| Klasický sdílený hosting jen s PHP/MySQL (cPanel bez Node) | **Ne** | Databáze by stačila, ale chybí Node.js, na kterém weby běží. Potřebujete VPS nebo hosting s Node.js. |
 
-**Databáze:** používá se **PostgreSQL** (MySQL/MariaDB ne). Je potřeba pro admin, kontaktní formulář a knihovnu fotek.
+**Databáze:** běžná **MySQL 8** nebo **MariaDB 10.6+** (PostgreSQL už se nepoužívá), spravovat ji lze v phpMyAdmin. Je potřeba pro admin, kontaktní formulář a knihovnu fotek.
 Veřejné stránky běží i **bez databáze** (`--no-db`): web se zobrazí z vestavěného obsahu, admin a formulář jsou vypnuté a
-návštěvník vidí telefon/e-mail. Databázi lze mít i spravovanou u poskytovatele (`--db-url postgres://… --db-ssl`).
+návštěvník vidí telefon/e-mail. 
+
+**Databáze z hostingu (phpMyAdmin):** v panelu založte prázdnou databázi a uživatele se všemi právy k ní, pak:
+```bash
+./install.sh native --db-url 'mysql://UZIVATEL:HESLO@HOST:3306/DATABAZE' --owner-email vy@example.com
+```
+Znaky jako `@ : / # %` v hesle zapište URL-kódovaně (`@` → `%40`, `#` → `%23`). Tabulky se vytvoří samy; ruční import souboru
+`packages/db/migrations/001_init.sql` přes phpMyAdmin je také možný a neškodí. Časy v tabulkách jsou v UTC.
+Je-li databáze na jiném stroji, přidejte `--db-ssl`; bez TLS na MySQL 8 jen v důvěryhodné síti (`DATABASE_ALLOW_PUBLIC_KEY=true`).
+Potřebná práva: SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES.
 
 ## Postup
 ```bash
 # 1) na serveru: rozbalit ZIP a vejít do složky
-unzip destin-complete-1.0.0-rc.3-source.zip && cd destin-complete
+unzip destin-complete-1.1.0-rc.1-source.zip && cd destin-complete
 
 # 2) zkontrolovat server (nic nemění)
 ./install.sh check
 ```
-**A) Docker (nejjednodušší, vše včetně PostgreSQL v kontejnerech):**
+**A) Docker (nejjednodušší, vše včetně MariaDB v kontejnerech):**
 ```bash
 ./install.sh docker --domain-aloha alohapontoonrentals.com --domain-rent rentboatsdestinfl.com \
   --owner-email vy@example.com --nginx --certbot --email vy@example.com
 ```
-**B) Bez Dockeru (Node.js + PostgreSQL na serveru):**
+**B) Bez Dockeru (Node.js + MySQL/MariaDB na serveru):**
 ```bash
 ./install.sh native --create-db --domain-aloha alohapontoonrentals.com --domain-rent rentboatsdestinfl.com \
   --owner-email vy@example.com --nginx --certbot --email vy@example.com
@@ -45,10 +54,10 @@ volitelně nastaví nginx a HTTPS. Opakované spuštění je bezpečné (existuj
 - E-mail z formuláře nefunguje, dokud nevyplníte `SMTP_URL` a příjemce v `.env`.
 
 ## Co je skutečně vyzkoušeno
-**Otestováno** (čistá kopie, lokální PostgreSQL 16, Node 22): `check`, `native --create-db` (instalace, build, migrace, založení vlastníka),
-spuštění všech tří aplikací, přihlášení vlastníka s vynuceným MFA, režim `--no-db`.
-**Neotestováno:** režim `docker` (v dostupném prostředí neběžel Docker démon), generování služeb systemd, nginx a certbot.
+**Otestováno** (čistá kopie, lokální MariaDB 10.11, Node 22): `native --create-db` (instalace, build, migrace, založení vlastníka),
+spuštění všech tří aplikací, přihlášení vlastníka s vynuceným MFA, režim `--no-db` (ve starší verzi rc.4). Databázová vrstva a admin navíc na MySQL 8.0.
+**Neotestováno:** skutečný sdílený hosting, vzdálená databáze přes TLS, MySQL 5.7, režim `docker` (v dostupném prostředí neběžel Docker démon), generování služeb systemd, nginx a certbot.
 Při prvním použití na serveru počítejte s drobnými opravami a pošlete mi případný výpis chyby.
 
 ## Ukázková (demo) data
-`pnpm demo:seed` naplní vývojovou databázi označenými ukázkovými daty (obrázky „DEMO PHOTO“, vymyšlené ceny a fakta, demo majitel `demo-owner@example.com` / `Demo-Owner-Password-123`). `pnpm demo:clear` je smaže. Demo data blokují release gate (`demo.removed`) – před ostrým spuštěním je vždy smažte. Nikdy je nespouštějte na produkční databázi.
+`pnpm demo:seed` naplní vývojovou databázi označenými ukázkovými daty (obrázky „DEMO PHOTO“, vymyšlené ceny a fakta, demo majitel `demo-owner@example.com` / `Demo-Owner-Password-123` – jen pokud v databázi ještě není žádný účet). `pnpm demo:clear` je smaže. Demo data blokují release gate (`demo.removed`) – před ostrým spuštěním je vždy smažte. Nikdy je nespouštějte na produkční databázi.

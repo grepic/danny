@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0-rc.1 — MySQL / MariaDB instead of PostgreSQL (2026-12-24)
+- **Database is now MySQL 8 / MariaDB 10.6+** (hosting databases, phpMyAdmin). `pg` replaced by `mysql2`; schema, queries, migrations, installer (`--create-db`, `--db-url mysql://…`), docker-compose (MariaDB 11.4) and backup script converted. `POSTGRES_PASSWORD` is now `DB_PASSWORD`.
+- Every connection forces UTC and strict SQL mode, so host defaults cannot shift dates or silently cut text. JSON is stored as validated LONGTEXT.
+- **Existing PostgreSQL database:** run `pnpm db:backup` with the old version, then `pnpm db:restore <file>` with this one (content, media metadata, sign-offs). Users and inquiries are not in that file; create users again.
+- Fixed: `pnpm demo:seed` did not create the demo login although the docs said so. It now does, only when no account exists; `demo:clear` removes it and the release gate stays blocked while it exists.
+
 ## 1.0.0-rc.5 — demo data (2026-12-07)
 - **`pnpm demo:seed` / `pnpm demo:clear`**: fills the dev database with clearly labelled placeholder content (synthetic "DEMO PHOTO" images, fake facts, indicative price tables, announcement, demo owner) so every screen can be seen filled in. All values carry the marker `DEMO DATA`.
 - Release gate treats demo-sourced facts/images as NOT approved and adds check `demo.removed` (36 checks); demo data can never unblock a release. Run `pnpm demo:clear` before launch.

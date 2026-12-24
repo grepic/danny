@@ -1,7 +1,31 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { mayFetchServerKey, splitStatements, toPositional } from '../src/index.ts';
+import { resetDatabase } from './reset.ts';
 
 const URL = process.env.TEST_DATABASE_URL;
 const d = URL ? describe : describe.skip;
+
+describe('SQL helpers', () => {
+  it('maps numbered placeholders to positional ones, reusing and reordering parameters', () => {
+    expect(toPositional('a=$2, b=$1, c=$2', ['x', true])).toEqual({ sql: 'a=?, b=?, c=?', values: [1, 'x', 1] });
+    expect(() => toPositional('a=$2', ['x'])).toThrow('Missing SQL parameter');
+  });
+  it('splits migration files into statements', () => {
+    expect(splitStatements("-- c; x\nCREATE TABLE a (\n x INT\n);\n\nINSERT INTO a VALUES (';');\n")).toEqual(['CREATE TABLE a (\n x INT\n)', "INSERT INTO a VALUES (';')"]);
+  });
+  it('fetches the login key without TLS only from the same machine', () => {
+    expect(mayFetchServerKey('mysql://u:p@127.0.0.1:3306/x')).toBe(true);
+    expect(mayFetchServerKey('mysql://u:p@db.example.com/x')).toBe(false);
+  });
+  it('refuses a non-MySQL connection string', () => {
+    const old = process.env.DATABASE_URL;
+    process.env.DATABASE_URL = 'postgres://u:p@localhost/x';
+    return import('../src/index.ts').then((m) => {
+      expect(() => m.getPool()).toThrow('mysql://');
+      if (old === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = old;
+    });
+  });
+});
 
 d('database integration (TEST_DATABASE_URL)', () => {
   let db: typeof import('../src/index.ts');
@@ -9,8 +33,7 @@ d('database integration (TEST_DATABASE_URL)', () => {
   beforeAll(async () => {
     process.env.DATABASE_URL = URL;
     db = await import('../src/index.ts');
-    const { query } = db;
-    await query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
+    await resetDatabase(db);
     await db.migrate();
     const u = await db.createUser({ email: 'test@example.test', name: 'T', role: 'owner', password: 'correct horse battery' });
     actor.id = u.id;
@@ -74,6 +97,71 @@ d('database integration (TEST_DATABASE_URL)', () => {
     let allowed = 0;
     for (let i = 0; i < 7; i++) if ((await db.rateLimit('t', 'k', 5, 60)).allowed) allowed++;
     expect(allowed).toBe(5);
+  });
+
+  it('counts parallel hits exactly', async () => {
+    const r = await Promise.all(Array.from({ length: 40 }, () => db.rateLimit('par', 'k', 10, 86_400)));
+    expect(r.filter((x) => x.allowed)).toHaveLength(10);
+  });
+
+  it('keeps time in UTC, booleans, dates, emoji and JSON intact whatever the server defaults are', async () => {
+    const id = await db.createInquiry('aloha', { name: "O'Neil 🚤 \\ \"x\"", email: 'e@example.test', topic: 'rental', preferredDate: '2027-07-04', guests: 6, message: 'žluťoučký\nkůň' } as never);
+    const q = (await db.listInquiries('aloha', 'new')).find((i) => i.id === id)!;
+    expect(q).toMatchObject({ name: "O'Neil 🚤 \\ \"x\"", preferred_date: '2027-07-04', guests: 6, message: 'žluťoučký\nkůň' });
+    expect(Math.abs(q.created_at.getTime() - Date.now())).toBeLessThan(10_000);
+    const u = (await db.getUser(actor.id))!;
+    expect(u.disabled).toBe(false);
+    expect(Math.abs(u.created_at.getTime() - Date.now())).toBeLessThan(60_000);
+    expect(await db.purgeOldInquiries(1)).toBe(0);
+  });
+
+  it('is strict: over-long values fail instead of being silently cut', async () => {
+    await expect(db.query('INSERT INTO signoffs (`key`) VALUES ($1)', ['x'.repeat(300)])).rejects.toThrow(/too long/i);
+  });
+
+  it('rolls back transactions and can re-run migrations', async () => {
+    await expect(db.tx(async (c) => { await c.query('INSERT INTO signoffs (`key`) VALUES ($1)', ['rb']); throw new Error('stop'); })).rejects.toThrow('stop');
+    expect((await db.getSignoffs())['rb']).toBeUndefined();
+    expect(await db.migrate()).toEqual([]);
+    await db.query('DELETE FROM schema_migrations');
+    expect(await db.migrate()).toEqual(['001_init.sql']);
+  });
+
+  it('rejects expired sessions and sessions of disabled users', async () => {
+    const t = await db.createSession(actor.id, true, null);
+    expect((await db.getSession(t))?.mfaPassed).toBe(true);
+    await db.query('UPDATE sessions SET expires_at = NOW(3) - INTERVAL 1 SECOND');
+    expect(await db.getSession(t)).toBeNull();
+    const u = await db.createUser({ email: 'Gone@Example.test', name: 'G', role: 'viewer', password: 'yet another password' });
+    const t2 = await db.createSession(u.id, true, null);
+    await db.setUserDisabled(u.id, true);
+    expect(await db.getSession(t2)).toBeNull();
+    await expect(db.createUser({ email: 'GONE@example.test', name: 'dup', role: 'viewer', password: 'yet another password' })).rejects.toThrow(/duplicate/i);
+  });
+
+  it('records, re-records and revokes sign-offs', async () => {
+    await db.recordSignoff(actor, 'k', 'one');
+    await db.recordSignoff(actor, 'k', 'two');
+    expect((await db.listSignoffs()).filter((s) => s.key === 'k')).toMatchObject([{ note: 'two', email: actor.email }]);
+    await db.revokeSignoff(actor, 'k');
+    expect((await db.getSignoffs())['k']).toBeUndefined();
+  });
+
+  it('restores media metadata, including dates written by the former PostgreSQL version', async () => {
+    const dump = JSON.parse(JSON.stringify(await db.exportBackup()));
+    dump.tables.media_assets = [{ id: '11111111-1111-4111-8111-111111111111', brand: 'aloha', original_filename: 'a.jpg', storage_key: 'aloha/1', mime: 'image/jpeg', width: 10, height: 10, bytes: 5, sha256: 'a'.repeat(64), owner_credit: 'c', subject_owner: 's', source_description: 'd', captured_on: '2026-05-01T00:00:00.000Z', location: null, rights_status: 'approved', rights_evidence: 'e', social_approved: true, alt: 'alt', focal_x: 0.3, focal_y: 0.7, variants: [{ w: 1 }], created_at: '2026-05-02T10:20:30.456Z', approved_at: '2026-05-03T00:00:00.000Z' }];
+    dump.tables.media_slot_assignments = [];
+    await db.restoreBackup(dump);
+    const a = (await db.listAssets('aloha'))[0]!;
+    expect(a).toMatchObject({ captured_on: '2026-05-01', social_approved: true, focal_x: 0.3, variants: [{ w: 1 }], created_at: new Date('2026-05-02T10:20:30.456Z') });
+    expect(await db.approvedMediaCounts()).toEqual({ aloha: 1 });
+    expect(await db.isPublicAsset('aloha', a.id)).toBe(true);
+    const again = JSON.parse(JSON.stringify(await db.exportBackup()));
+    expect(again.tables.media_assets[0].captured_on).toBe('2026-05-01');
+    await db.restoreBackup(again);
+    expect((await db.publicGallery('aloha'))[0]).toMatchObject({ focalY: 0.7 });
+    expect((await db.setRights(actor, a.id, 'pending', '')).ok).toBe(true);
+    expect((await db.getAsset(a.id))).toMatchObject({ rights_status: 'pending', approved_at: null });
   });
 
   it('stores inquiries and redacts audit details', async () => {

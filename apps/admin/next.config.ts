@@ -11,7 +11,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['@destin/core', '@destin/ui', '@destin/db'],
-  serverExternalPackages: ['pg', 'sharp', 'nodemailer', 'qrcode'],
+  serverExternalPackages: ['mysql2', 'sharp', 'nodemailer', 'qrcode'],
   experimental: { serverActions: { bodySizeLimit: '16mb' } },
   async headers() {
     return [

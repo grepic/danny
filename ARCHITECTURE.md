@@ -6,7 +6,7 @@ reference/            read-only copy of the supplied v0.21 package, design study
 packages/core         framework-free TypeScript: types, seed content, catalog, config, routes, redirects,
                       booking adapter, planner rules, analytics contract, SEO + JSON-LD, search, zod schemas,
                       admin override definitions, media slots, release gate
-packages/db           PostgreSQL access (pg), SQL migrations, scrypt passwords, TOTP, AES-GCM secrets at rest,
+packages/db           MySQL/MariaDB access (mysql2), SQL migrations, scrypt passwords, TOTP, AES-GCM secrets at rest,
                       sessions, RBAC matrix, audit log, draft/publish workflow, inquiries, rate limiting,
                       mail adapter (SMTP / local sink), media storage pipeline (sharp), backup/restore
 packages/ui           shared React server/client components, page factory (createSite), route-handler factories,
@@ -41,7 +41,7 @@ FareHarbor URLs can ever be linked (override URLs must match the registry exactl
 in this codebase, and no purchase event is ever emitted.
 
 ## Data & security
-- PostgreSQL schema in `packages/db/migrations/` (users, sessions, content_overrides + history, media_assets,
+- MySQL/MariaDB schema in `packages/db/migrations/` (users, sessions, content_overrides + history, media_assets,
   media_slot_assignments, inquiries, mail_outbox, audit_log, rate_limits, signoffs).
 - Admin auth: scrypt (N=2^15) password hashes, lockout after 5 failures, per-IP login rate limit, session tokens
   stored as SHA-256 hashes, `HttpOnly; SameSite=Strict` (+`Secure`, `__Host-` prefix in production), 8 h expiry,
@@ -67,4 +67,4 @@ shown and the preferences dialog states that no analytics run. In non-production
 - Next.js 16 App Router + React 19 (current stable per `next@16.5.0` bundled docs), TypeScript 5.9 (typescript-eslint
   does not yet support TS 7), pnpm workspaces — simplest maintainable split between two brands with shared code.
 - Fonts are SIL OFL families self-hosted via `@fontsource-variable/*` (no third-party font requests).
-- No CMS vendor: a small admin over PostgreSQL covers the required editable fields with workflow and audit.
+- No CMS vendor: a small admin over MySQL/MariaDB covers the required editable fields with workflow and audit.

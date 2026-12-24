@@ -1,144 +1,159 @@
 -- 001: core schema for admin, content workflow, media library, inquiries and security.
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- MySQL 8 / MariaDB 10.6+. All DATETIME values are UTC. JSON is kept in LONGTEXT and validated by CHECK.
+-- Can also be imported by hand in phpMyAdmin (see docs/INSTALACE-CZ.md); it is safe to run twice.
 
-CREATE TABLE users (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  email text NOT NULL,
-  name text NOT NULL,
-  role text NOT NULL CHECK (role IN ('owner', 'editor', 'viewer')),
-  password_hash text NOT NULL,
-  totp_secret text,
-  totp_enabled boolean NOT NULL DEFAULT false,
-  failed_attempts integer NOT NULL DEFAULT 0,
-  locked_until timestamptz,
-  disabled boolean NOT NULL DEFAULT false,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  last_login_at timestamptz
-);
-CREATE UNIQUE INDEX users_email_lower ON users (lower(email));
+CREATE TABLE IF NOT EXISTS users (
+  id CHAR(36) PRIMARY KEY,
+  email VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL CHECK (role IN ('owner', 'editor', 'viewer')),
+  password_hash VARCHAR(500) NOT NULL,
+  totp_secret VARCHAR(500),
+  totp_enabled TINYINT(1) NOT NULL DEFAULT 0,
+  failed_attempts INT NOT NULL DEFAULT 0,
+  locked_until DATETIME(3),
+  disabled TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  last_login_at DATETIME(3),
+  UNIQUE KEY users_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE sessions (
-  token_hash text PRIMARY KEY,
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  mfa_passed boolean NOT NULL DEFAULT false,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  expires_at timestamptz NOT NULL,
-  last_seen_at timestamptz NOT NULL DEFAULT now(),
-  user_agent text
-);
-CREATE INDEX sessions_user ON sessions (user_id);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash VARCHAR(128) PRIMARY KEY,
+  user_id CHAR(36) NOT NULL,
+  mfa_passed TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  expires_at DATETIME(3) NOT NULL,
+  last_seen_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  user_agent VARCHAR(255),
+  KEY sessions_expires (expires_at),
+  CONSTRAINT sessions_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE content_overrides (
-  brand text NOT NULL CHECK (brand IN ('aloha', 'rent-boats')),
-  key text NOT NULL,
-  draft jsonb,
-  draft_updated_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  draft_updated_at timestamptz,
-  published jsonb,
-  published_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  published_at timestamptz,
-  PRIMARY KEY (brand, key)
-);
+CREATE TABLE IF NOT EXISTS content_overrides (
+  brand VARCHAR(20) NOT NULL CHECK (brand IN ('aloha', 'rent-boats')),
+  `key` VARCHAR(191) NOT NULL,
+  draft LONGTEXT CHECK (draft IS NULL OR JSON_VALID(draft)),
+  draft_updated_by CHAR(36),
+  draft_updated_at DATETIME(3),
+  published LONGTEXT CHECK (published IS NULL OR JSON_VALID(published)),
+  published_by CHAR(36),
+  published_at DATETIME(3),
+  PRIMARY KEY (brand, `key`),
+  CONSTRAINT overrides_draft_user FOREIGN KEY (draft_updated_by) REFERENCES users (id) ON DELETE SET NULL,
+  CONSTRAINT overrides_published_user FOREIGN KEY (published_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE content_history (
-  id bigserial PRIMARY KEY,
-  brand text NOT NULL,
-  key text NOT NULL,
-  action text NOT NULL CHECK (action IN ('draft', 'publish', 'discard', 'unpublish', 'restore')),
-  value jsonb,
-  actor uuid REFERENCES users(id) ON DELETE SET NULL,
-  at timestamptz NOT NULL DEFAULT now()
-);
+CREATE TABLE IF NOT EXISTS content_history (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  brand VARCHAR(20) NOT NULL,
+  `key` VARCHAR(191) NOT NULL,
+  action VARCHAR(20) NOT NULL CHECK (action IN ('draft', 'publish', 'discard', 'unpublish', 'restore')),
+  value LONGTEXT CHECK (value IS NULL OR JSON_VALID(value)),
+  actor CHAR(36),
+  at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  KEY history_key (brand, `key`),
+  CONSTRAINT history_actor FOREIGN KEY (actor) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE media_assets (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  brand text NOT NULL CHECK (brand IN ('aloha', 'rent-boats')),
-  original_filename text NOT NULL,
-  storage_key text NOT NULL UNIQUE,
-  mime text NOT NULL,
-  width integer NOT NULL,
-  height integer NOT NULL,
-  bytes integer NOT NULL,
-  sha256 text NOT NULL,
-  owner_credit text NOT NULL,
-  subject_owner text NOT NULL,
-  source_description text NOT NULL,
-  captured_on date,
-  location text,
-  rights_status text NOT NULL DEFAULT 'pending' CHECK (rights_status IN ('pending', 'approved', 'rejected')),
-  rights_evidence text,
-  social_approved boolean NOT NULL DEFAULT false,
-  alt text NOT NULL DEFAULT '',
-  focal_x real NOT NULL DEFAULT 0.5 CHECK (focal_x BETWEEN 0 AND 1),
-  focal_y real NOT NULL DEFAULT 0.5 CHECK (focal_y BETWEEN 0 AND 1),
-  variants jsonb NOT NULL DEFAULT '[]',
-  created_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  approved_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  approved_at timestamptz
-);
-CREATE UNIQUE INDEX media_brand_sha ON media_assets (brand, sha256);
+CREATE TABLE IF NOT EXISTS media_assets (
+  id CHAR(36) PRIMARY KEY,
+  brand VARCHAR(20) NOT NULL CHECK (brand IN ('aloha', 'rent-boats')),
+  original_filename VARCHAR(255) NOT NULL,
+  storage_key VARCHAR(191) NOT NULL,
+  mime VARCHAR(100) NOT NULL,
+  width INT NOT NULL,
+  height INT NOT NULL,
+  bytes INT NOT NULL,
+  sha256 CHAR(64) NOT NULL,
+  owner_credit TEXT NOT NULL,
+  subject_owner VARCHAR(255) NOT NULL,
+  source_description TEXT NOT NULL,
+  captured_on DATE,
+  location TEXT,
+  rights_status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (rights_status IN ('pending', 'approved', 'rejected')),
+  rights_evidence TEXT,
+  social_approved TINYINT(1) NOT NULL DEFAULT 0,
+  alt TEXT NOT NULL,
+  focal_x DOUBLE NOT NULL DEFAULT 0.5 CHECK (focal_x BETWEEN 0 AND 1),
+  focal_y DOUBLE NOT NULL DEFAULT 0.5 CHECK (focal_y BETWEEN 0 AND 1),
+  variants LONGTEXT NOT NULL CHECK (JSON_VALID(variants)),
+  created_by CHAR(36),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  approved_by CHAR(36),
+  approved_at DATETIME(3),
+  UNIQUE KEY media_storage_key (storage_key),
+  UNIQUE KEY media_brand_sha (brand, sha256),
+  CONSTRAINT media_creator FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE SET NULL,
+  CONSTRAINT media_approver FOREIGN KEY (approved_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE media_slot_assignments (
-  slot text PRIMARY KEY,
-  asset_id uuid NOT NULL REFERENCES media_assets(id) ON DELETE CASCADE,
-  assigned_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  assigned_at timestamptz NOT NULL DEFAULT now()
-);
+CREATE TABLE IF NOT EXISTS media_slot_assignments (
+  slot VARCHAR(191) PRIMARY KEY,
+  asset_id CHAR(36) NOT NULL,
+  assigned_by CHAR(36),
+  assigned_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  CONSTRAINT slot_asset FOREIGN KEY (asset_id) REFERENCES media_assets (id) ON DELETE CASCADE,
+  CONSTRAINT slot_user FOREIGN KEY (assigned_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE inquiries (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  brand text NOT NULL CHECK (brand IN ('aloha', 'rent-boats')),
-  created_at timestamptz NOT NULL DEFAULT now(),
-  name text NOT NULL,
-  email text NOT NULL,
-  phone text,
-  topic text NOT NULL,
-  service_id text,
-  preferred_date date,
-  guests integer,
-  message text NOT NULL,
-  status text NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'in-progress', 'closed', 'spam')),
-  delivery_status text NOT NULL DEFAULT 'stored' CHECK (delivery_status IN ('stored', 'sent', 'failed', 'sink')),
-  internal_note text,
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  updated_by uuid REFERENCES users(id) ON DELETE SET NULL
-);
-CREATE INDEX inquiries_brand_created ON inquiries (brand, created_at DESC);
+CREATE TABLE IF NOT EXISTS inquiries (
+  id CHAR(36) PRIMARY KEY,
+  brand VARCHAR(20) NOT NULL CHECK (brand IN ('aloha', 'rent-boats')),
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  topic VARCHAR(100) NOT NULL,
+  service_id VARCHAR(100),
+  preferred_date DATE,
+  guests INT,
+  message MEDIUMTEXT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'in-progress', 'closed', 'spam')),
+  delivery_status VARCHAR(20) NOT NULL DEFAULT 'stored' CHECK (delivery_status IN ('stored', 'sent', 'failed', 'sink')),
+  internal_note TEXT,
+  updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_by CHAR(36),
+  KEY inquiries_brand_created (brand, created_at),
+  CONSTRAINT inquiries_user FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE mail_outbox (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  created_at timestamptz NOT NULL DEFAULT now(),
-  mode text NOT NULL CHECK (mode IN ('sink', 'smtp')),
-  recipient text NOT NULL,
-  subject text NOT NULL,
-  body text NOT NULL,
-  status text NOT NULL CHECK (status IN ('captured', 'sent', 'failed')),
-  error text
-);
+CREATE TABLE IF NOT EXISTS mail_outbox (
+  id CHAR(36) PRIMARY KEY,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  mode VARCHAR(10) NOT NULL CHECK (mode IN ('sink', 'smtp')),
+  recipient TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  body MEDIUMTEXT NOT NULL,
+  status VARCHAR(20) NOT NULL CHECK (status IN ('captured', 'sent', 'failed')),
+  error TEXT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE audit_log (
-  id bigserial PRIMARY KEY,
-  at timestamptz NOT NULL DEFAULT now(),
-  actor_id uuid REFERENCES users(id) ON DELETE SET NULL,
-  actor_email text,
-  action text NOT NULL,
-  target text,
-  details jsonb NOT NULL DEFAULT '{}'
-);
-CREATE INDEX audit_at ON audit_log (at DESC);
+CREATE TABLE IF NOT EXISTS audit_log (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  actor_id CHAR(36),
+  actor_email VARCHAR(255),
+  action VARCHAR(100) NOT NULL,
+  target TEXT,
+  details LONGTEXT NOT NULL CHECK (JSON_VALID(details)),
+  KEY audit_at (at),
+  CONSTRAINT audit_actor FOREIGN KEY (actor_id) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE rate_limits (
-  bucket text NOT NULL,
-  key_hash text NOT NULL,
-  window_start timestamptz NOT NULL,
-  hits integer NOT NULL DEFAULT 0,
-  PRIMARY KEY (bucket, key_hash, window_start)
-);
+CREATE TABLE IF NOT EXISTS rate_limits (
+  bucket VARCHAR(64) NOT NULL,
+  key_hash VARCHAR(128) NOT NULL,
+  window_start BIGINT NOT NULL COMMENT 'unix seconds',
+  hits INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (bucket, key_hash, window_start),
+  KEY rate_window (window_start)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE signoffs (
-  key text PRIMARY KEY,
-  signed_by uuid REFERENCES users(id) ON DELETE SET NULL,
-  signed_at timestamptz NOT NULL DEFAULT now(),
-  note text
-);
+CREATE TABLE IF NOT EXISTS signoffs (
+  `key` VARCHAR(191) PRIMARY KEY,
+  signed_by CHAR(36),
+  signed_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  note TEXT,
+  CONSTRAINT signoffs_user FOREIGN KEY (signed_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;

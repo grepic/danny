@@ -13,5 +13,5 @@ Rules:
 - Keep the release gate fail-closed (`pnpm release:gate` exits 2 while blocked). Do not set `INDEXING_APPROVED`.
 - No secrets in git. Use `.env` (git-ignored) from `.env.example`.
 - Before finishing any change run: `pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:e2e`
-  (tests need PostgreSQL; e2e needs `E2E_DATABASE_URL` pointing at a disposable DB). Report real results only.
+  (DB tests need MySQL/MariaDB via `TEST_DATABASE_URL`, name containing "test"; e2e needs `E2E_DATABASE_URL` pointing at a disposable DB). Report real results only.
 - Visual reference for every page and state: `docs/design-gallery/index.html`.

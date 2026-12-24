@@ -1,5 +1,16 @@
 # QA report — 2026-12-06 (local, production builds)
 
+## 1.1.0-rc.1 run (MySQL / MariaDB) — 2026-12-24
+Both servers ran with a deliberately awkward setup (server time zone +05:00, empty `sql_mode`).
+| Check | MariaDB 10.11.14 | MySQL 8.0.46 |
+|---|---|---|
+| Vitest incl. DB integration | 64/64 | 64/64 |
+| Playwright | full suite: 181 passed / 1 skipped | admin + features, desktop: 21 passed |
+| Manual import of `001_init.sql`, then `db:migrate` | ok | ok |
+
+Lint 0, typecheck 6/6, build 3/3. On MariaDB also: `install.sh native --create-db --no-systemd` in a clean copy, `demo:seed`/`demo:clear`, `db:backup`/`db:restore`, demo login under `pnpm dev`.
+Not tested: MySQL 5.7, real shared hosting, remote DB over TLS, docker mode, `deploy/backup.sh`, systemd, nginx, certbot. Sections below describe earlier PostgreSQL-based versions.
+
 ## rc.3 run (price table) — 2026-12-06
 lint 0 problems; typecheck 6/6; Vitest 53/53 (core 40, ui 4, db 9 incl. new pricing tests); `pnpm build` 3/3; Playwright **181 passed / 1 skipped / 0 failed**
 (the price-table flow is part of the owner admin test: overlap rejected, draft not public, publish, rates table + booking panel + planner holiday rate, axe 0 violations on the table; viewer has no save control).

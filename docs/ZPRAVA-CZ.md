@@ -9,7 +9,7 @@ Coastal) a Rent Boats (Modern Marine, paleta Pacific Signature jako provizorní)
 rozhraním. Všech 24 + 26 stránek z v0.21 převedeno na čisté URL s 308 přesměrováním, skutečná 404. Funkční plánovač
 (časové pásmo Destinu, kontrola publikovaných kapacit, u rybaření s neznámou kapacitou jen kontakt), předání do
 FareHarbor pouze na registrované URL, kontaktní formulář se serverovou validací, ochranou proti spamu a uložením do
-PostgreSQL (funguje i bez JavaScriptu), filtry, porovnání, vyhledávání, galerie s lightboxem, souhlas s cookies
+MySQL/MariaDB (funguje i bez JavaScriptu), filtry, porovnání, vyhledávání, galerie s lightboxem, souhlas s cookies
 (GA4 vypnuto, dokud není schváleno), technické SEO (kanonické URL, OG, JSON-LD, robots/sitemap uzavřené do schválení),
 bezpečnostní hlavičky s CSP nonce. Admin: MFA (TOTP), role owner/editor/viewer, audit log, koncept → náhled →
 publikace, knihovna médií s původem a schválením práv, poptávky, release gate, zálohy.

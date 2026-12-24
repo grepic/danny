@@ -22,7 +22,7 @@
 | 18 | Lighthouse "inspector issues: CSP" over http://localhost (upgrade-insecure-requests) | Lab-only | Re-check on HTTPS staging | No |
 | 19 | Docker image build not executed (no Docker daemon in build environment); compose file validated | Deployment path untested | Build on target host | No |
 
-Assumptions: US English public copy; Destin time zone America/Chicago; trailing-slash URLs; one shared PostgreSQL for
+Assumptions: US English public copy; Destin time zone America/Chicago; trailing-slash URLs; one shared MySQL/MariaDB database for
 both brands (brand column + RBAC), separate public deployments per domain; admin on a private hostname.
 
 20. `pnpm audit --prod` run 2026-12-06: no known vulnerabilities (re-run before every release). Docker daemon still unavailable here (#19).

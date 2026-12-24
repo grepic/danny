@@ -22,7 +22,7 @@ Nahraj zdrojový ZIP (`destin-complete-1.0.0-rc.1-source.zip`) do `/opt/destin` 
 ```bash
 cd /opt/destin
 cp deploy/env.production.example .env
-# vygeneruj tajemství a vlož je do .env (HASH_SECRET, ADMIN_ENCRYPTION_KEY, PREVIEW_SECRET, POSTGRES_PASSWORD):
+# vygeneruj tajemství a vlož je do .env (HASH_SECRET, ADMIN_ENCRYPTION_KEY, PREVIEW_SECRET, DB_PASSWORD):
 openssl rand -base64 48
 chmod 600 .env
 ```

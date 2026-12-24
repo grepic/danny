@@ -4,7 +4,7 @@
 | Folder / file | Content |
 |---|---|
 | `apps/aloha`, `apps/rent-boats`, `apps/admin` | Three Next.js 16 apps (two public sites + private owner admin) |
-| `packages/core`, `packages/db`, `packages/ui` | Shared domain/content/SEO/booking logic, PostgreSQL layer, shared UI + CSS |
+| `packages/core`, `packages/db`, `packages/ui` | Shared domain/content/SEO/booking logic, MySQL/MariaDB layer, shared UI + CSS |
 | `e2e/`, `packages/*/test/` | Playwright (181 tests, 4 viewports, axe) and Vitest (38 tests) |
 | `docs/design-gallery/` | **Complete graphics**: 122 screenshots — every page of both sites on desktop and mobile, interaction states, admin. Open `index.html` |
 | `docs/screenshots/`, `docs/lighthouse/`, `docs/qa/` | Test screenshots per viewport, Lighthouse reports, test logs |

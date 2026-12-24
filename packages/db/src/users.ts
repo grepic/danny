@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { query } from './client.ts';
 import { DUMMY_HASH, decryptSecret, encryptSecret, hashPassword, randomToken, sha256, verifyPassword, verifyTotp } from './crypto.ts';
 
@@ -46,8 +47,9 @@ export async function countUsers(): Promise<number> {
 
 export async function createUser(input: { email: string; name: string; role: Role; password: string }): Promise<User> {
   const hash = await hashPassword(input.password);
-  const r = await query<User>(`INSERT INTO users (email, name, role, password_hash) VALUES ($1,$2,$3,$4) RETURNING ${USER_COLS}`, [input.email.trim().toLowerCase(), input.name.trim(), input.role, hash]);
-  return r.rows[0]!;
+  const id = randomUUID();
+  await query('INSERT INTO users (id, email, name, role, password_hash) VALUES ($1,$2,$3,$4,$5)', [id, input.email.trim().toLowerCase(), input.name.trim(), input.role, hash]);
+  return (await getUser(id))!;
 }
 
 export async function listUsers(): Promise<User[]> {
@@ -76,8 +78,8 @@ export type LoginResult = { ok: true; user: User; needsMfa: boolean } | { ok: fa
 
 export async function authenticate(email: string, password: string): Promise<LoginResult> {
   const r = await query<User & { password_hash: string; failed_attempts: number; locked_until: Date | null }>(
-    `SELECT ${USER_COLS}, password_hash, failed_attempts, locked_until FROM users WHERE lower(email)=lower($1)`,
-    [email.trim()],
+    `SELECT ${USER_COLS}, password_hash, failed_attempts, locked_until FROM users WHERE email=$1`,
+    [email.trim().toLowerCase()],
   );
   const u = r.rows[0];
   if (!u) {
@@ -89,13 +91,14 @@ export async function authenticate(email: string, password: string): Promise<Log
   if (!valid || u.disabled) {
     const attempts = u.failed_attempts + 1;
     await query(
-      `UPDATE users SET failed_attempts = CASE WHEN $2::int >= ${MAX_FAILED} THEN 0 ELSE $2::int END,
-       locked_until = CASE WHEN $2::int >= ${MAX_FAILED} THEN now() + interval '${LOCK_MINUTES} minutes' ELSE locked_until END WHERE id=$1`,
-      [u.id, attempts],
+      attempts >= MAX_FAILED
+        ? `UPDATE users SET failed_attempts=0, locked_until=NOW(3) + INTERVAL ${LOCK_MINUTES} MINUTE WHERE id=$1`
+        : 'UPDATE users SET failed_attempts=failed_attempts+1 WHERE id=$1',
+      [u.id],
     );
     return { ok: false, reason: attempts >= MAX_FAILED ? 'locked' : 'invalid' };
   }
-  await query('UPDATE users SET failed_attempts=0, locked_until=NULL, last_login_at=now() WHERE id=$1', [u.id]);
+  await query('UPDATE users SET failed_attempts=0, locked_until=NULL, last_login_at=NOW(3) WHERE id=$1', [u.id]);
   const { password_hash: _ph, failed_attempts: _fa, locked_until: _lu, ...user } = u;
   return { ok: true, user, needsMfa: u.totp_enabled };
 }
@@ -120,20 +123,21 @@ export const SESSION_HOURS = 8;
 
 export async function createSession(userId: string, mfaPassed: boolean, userAgent: string | null): Promise<string> {
   const token = randomToken(32);
-  await query(`INSERT INTO sessions (token_hash, user_id, mfa_passed, expires_at, user_agent) VALUES ($1,$2,$3, now() + interval '${SESSION_HOURS} hours', $4)`, [sha256(token), userId, mfaPassed, userAgent?.slice(0, 200) ?? null]);
-  await query('DELETE FROM sessions WHERE expires_at < now()');
+  await query(`INSERT INTO sessions (token_hash, user_id, mfa_passed, expires_at, user_agent) VALUES ($1,$2,$3, NOW(3) + INTERVAL ${SESSION_HOURS} HOUR, $4)`, [sha256(token), userId, mfaPassed, userAgent?.slice(0, 200) ?? null]);
+  await query('DELETE FROM sessions WHERE expires_at < NOW(3)');
   return token;
 }
 
 export async function getSession(token: string | undefined): Promise<{ user: User; mfaPassed: boolean } | null> {
   if (!token || token.length > 100) return null;
   const r = await query<User & { mfa_passed: boolean }>(
-    `UPDATE sessions s SET last_seen_at=now() FROM users u WHERE s.token_hash=$1 AND s.user_id=u.id AND s.expires_at > now() AND u.disabled=false
-     RETURNING u.id, u.email, u.name, u.role, u.totp_enabled, u.disabled, u.last_login_at, u.created_at, s.mfa_passed`,
+    `SELECT u.id, u.email, u.name, u.role, u.totp_enabled, u.disabled, u.last_login_at, u.created_at, s.mfa_passed
+     FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=$1 AND s.expires_at > NOW(3) AND u.disabled=false`,
     [sha256(token)],
   );
   const row = r.rows[0];
   if (!row) return null;
+  await query('UPDATE sessions SET last_seen_at=NOW(3) WHERE token_hash=$1', [sha256(token)]);
   const { mfa_passed, ...user } = row;
   return { user, mfaPassed: mfa_passed };
 }

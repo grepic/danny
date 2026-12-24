@@ -15,7 +15,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['@destin/core', '@destin/ui', '@destin/db'],
-  serverExternalPackages: ['pg', 'sharp', 'nodemailer'],
+  serverExternalPackages: ['mysql2', 'sharp', 'nodemailer'],
   images: { unoptimized: true },
   async redirects() {
     return getRedirects('aloha').map((r) => ({ source: r.source, destination: r.destination, permanent: true }));

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import nodemailer from 'nodemailer';
 import { query } from './client.ts';
 
@@ -17,17 +18,17 @@ export function mailMode(): MailMode {
 export async function deliverInternal(recipient: string, subject: string, body: string): Promise<'sent' | 'sink' | 'failed'> {
   const mode = mailMode();
   if (mode === 'sink') {
-    await query('INSERT INTO mail_outbox (mode, recipient, subject, body, status) VALUES ($1,$2,$3,$4,$5)', ['sink', recipient, subject, body, 'captured']);
+    await query('INSERT INTO mail_outbox (id, mode, recipient, subject, body, status) VALUES ($1,$2,$3,$4,$5,$6)', [randomUUID(), 'sink', recipient, subject, body, 'captured']);
     return 'sink';
   }
   if (mode === 'smtp') {
     try {
       const t = nodemailer.createTransport(process.env.SMTP_URL!);
       await t.sendMail({ from: process.env.MAIL_FROM || 'no-reply@localhost', to: recipient, subject, text: body });
-      await query('INSERT INTO mail_outbox (mode, recipient, subject, body, status) VALUES ($1,$2,$3,$4,$5)', ['smtp', recipient, subject, '[body omitted]', 'sent']);
+      await query('INSERT INTO mail_outbox (id, mode, recipient, subject, body, status) VALUES ($1,$2,$3,$4,$5,$6)', [randomUUID(), 'smtp', recipient, subject, '[body omitted]', 'sent']);
       return 'sent';
     } catch (e) {
-      await query('INSERT INTO mail_outbox (mode, recipient, subject, body, status, error) VALUES ($1,$2,$3,$4,$5,$6)', ['smtp', recipient, subject, '[body omitted]', 'failed', (e as Error).message.slice(0, 300)]);
+      await query('INSERT INTO mail_outbox (id, mode, recipient, subject, body, status, error) VALUES ($1,$2,$3,$4,$5,$6,$7)', [randomUUID(), 'smtp', recipient, subject, '[body omitted]', 'failed', (e as Error).message.slice(0, 300)]);
       return 'failed';
     }
   }
@@ -35,5 +36,5 @@ export async function deliverInternal(recipient: string, subject: string, body: 
 }
 
 export async function listOutbox(limit = 50): Promise<{ id: string; created_at: Date; mode: string; recipient: string; subject: string; body: string; status: string }[]> {
-  return (await query('SELECT id, created_at, mode, recipient, subject, body, status FROM mail_outbox ORDER BY created_at DESC LIMIT $1', [limit])).rows as never;
+  return (await query('SELECT id, created_at, mode, recipient, subject, body, status FROM mail_outbox ORDER BY created_at DESC LIMIT ' + Math.max(1, Math.trunc(limit)))).rows as never;
 }
