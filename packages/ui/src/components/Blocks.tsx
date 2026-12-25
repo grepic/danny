@@ -1,5 +1,5 @@
 import { destinToday, fill, formatPhone, labelGroup, formatUsd, fromPrice, getBookingHandoff, isPriceTableVisible, getOperator, type PageContent, type Service, type ServiceKind } from '@destin/core';
-import { SaveButton, ShareButtons } from '../client/index.ts';
+import { SaveButton, ShareButtons } from './Widgets.tsx';
 import type { SiteData } from '../site.ts';
 import { Media } from './Media.tsx';
 import { Arrow } from './icons.tsx';
@@ -96,7 +96,7 @@ export function BookingPanel({ serviceId, site }: { serviceId: ServiceKind; site
       </div>
       <div className="booking__social">
         <SaveButton id={s.id} title={s.name} t={labelGroup(site.labels, 'link')} />
-        <ShareButtons title={s.name} serviceId={s.id} t={labelGroup(site.labels, 'link')} />
+        <ShareButtons title={s.name} serviceId={s.id} url={`${site.cfg.siteUrl}/${s.slug}/`} t={labelGroup(site.labels, 'link')} />
       </div>
     </aside>
   );

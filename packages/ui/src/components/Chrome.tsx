@@ -1,6 +1,6 @@
 import { fill, formatPhone, labelGroup, type BrandId, type PageContent } from '@destin/core';
 import { breadcrumbTrail } from '@destin/core';
-import { Nav, ConsentButton } from '../client/index.ts';
+import { Nav, ConsentButton } from './Widgets.tsx';
 import { BrandMark, Wordmark } from './icons.tsx';
 import type { SiteData } from '../site.ts';
 import { getBookingHandoff } from '@destin/core';
@@ -22,7 +22,7 @@ export function PreviewBar({ site }: { site: SiteData }) {
   );
 }
 
-export function Header({ site }: { site: SiteData }) {
+export function Header({ site, path }: { site: SiteData; path: string }) {
   const b = site.brand;
   const primaryService = b.serviceIds[0]!;
   const handoff = getBookingHandoff(primaryService, site.cfg, site.bookingUrlOverrides[primaryService]);
@@ -39,7 +39,7 @@ export function Header({ site }: { site: SiteData }) {
           <Wordmark brand={b.id} />
           <span className="sr-only"> home</span>
         </a>
-        <Nav groups={b.nav} extra={site.navLinks} openLabel={site.labels['menu.open']!} closeLabel={site.labels['menu.close']!} />
+        <Nav groups={b.nav} extra={site.navLinks} openLabel={site.labels['menu.open']!} closeLabel={site.labels['menu.close']!} path={path} />
         <a
           className="btn site-header__cta"
           href={cta.href}

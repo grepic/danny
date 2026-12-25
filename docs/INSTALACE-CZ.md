@@ -23,7 +23,7 @@ Potřebná práva: SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFEREN
 ## Postup
 ```bash
 # 1) na serveru: rozbalit ZIP a vejít do složky
-unzip destin-complete-1.3.0-rc.1-source.zip && cd destin-complete
+unzip destin-complete-1.4.0-rc.1-source.zip && cd destin-complete
 
 # 2) zkontrolovat server (nic nemění)
 ./install.sh check
@@ -58,8 +58,13 @@ volitelně nastaví nginx a HTTPS. Opakované spuštění je bezpečné (existuj
 ## Co je skutečně vyzkoušeno
 **Otestováno** (čistá kopie, lokální MariaDB 10.11, Node 22): `native --create-db` (instalace, build, migrace, založení vlastníka),
 spuštění všech tří aplikací, přihlášení vlastníka s vynuceným MFA, režim `--no-db` (ve starší verzi rc.4). Databázová vrstva a admin navíc na MySQL 8.0.
-**Neotestováno:** skutečný sdílený hosting, vzdálená databáze přes TLS, MySQL 5.7, režim `docker` (v dostupném prostředí neběžel Docker démon), generování služeb systemd, nginx a certbot.
+**Neotestováno:** skutečný sdílený hosting, vzdálená databáze přes TLS, MySQL 5.7, režim `docker` (v dostupném prostředí neběžel Docker démon), generování služeb systemd a certbot.
 Při prvním použití na serveru počítejte s drobnými opravami a pošlete mi případný výpis chyby.
+
+## Rychlost a keš
+- `--nginx` nastaví i serverovou keš: stránky se drží minutu, takže zveřejněná změna je vidět zhruba do minuty. Bez nginx je vidět hned.
+- Kdo má nginx nastavený z dřívějška, přidá řádky `proxy_cache…` z `deploy/nginx.example.conf`. Hlavička `X-Cache: HIT` znamená, že keš funguje.
+- Styl, skript a písma mají v názvu otisk obsahu a prohlížeč si je nechá rok. Po aktualizaci se jméno změní samo, nic se nemaže ručně.
 
 ## Ukázková (demo) data
 `pnpm demo:seed` naplní vývojovou databázi označenými ukázkovými daty (obrázky „DEMO PHOTO“, vymyšlené ceny a fakta, demo majitel `demo-owner@example.com` / `Demo-Owner-Password-123` – jen pokud v databázi ještě není žádný účet). `pnpm demo:clear` je smaže. Demo data blokují release gate (`demo.removed`) – před ostrým spuštěním je vždy smažte. Nikdy je nespouštějte na produkční databázi.

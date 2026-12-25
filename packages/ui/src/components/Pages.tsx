@@ -1,6 +1,7 @@
 import { blockText, buildSearchIndex, destinToday, fill, formatPhone, labelGroup, formatUsd, fromPrice, isPriceTableVisible, getBookingHandoff, getOperator, routePath, searchDocs, type PageContent, type ServiceKind } from '@destin/core';
-import { CompareToggles, ContactForm, Filterable, Lightbox, Planner, type LightboxItem, type PlannerService } from '../client/index.ts';
-import { getGallery, type SiteData } from '../site.ts';
+import { CompareToggles, ContactForm, Filterable, Lightbox, Planner, type LightboxItem, type PlannerService } from './Widgets.tsx';
+import type { SiteData } from '../site.ts';
+import type { PublicMedia } from '@destin/db';
 import { BookingPanel, PageHero, ServiceCard, ServiceFacts, capacityText } from './Blocks.tsx';
 import { Media, Picture } from './Media.tsx';
 import { PriceTableView } from './PriceTableView.tsx';
@@ -194,16 +195,15 @@ export function PlanBody({ site, page, params }: { site: SiteData; page: PageCon
   );
 }
 
-export async function GalleryBody({ site, page }: { site: SiteData; page: PageContent }) {
-  const items = await getGallery(site.brand.id);
+export function GalleryBody({ site, page, photos }: { site: SiteData; page: PageContent; photos: PublicMedia[] }) {
   return (
     <>
       <PageHero page={page} site={site} />
       <section className="section wrap" aria-label="Photographs">
-        {items.length ? (
+        {photos.length ? (
           <Lightbox
             label="Gallery"
-            items={items.map((m) => ({ key: m.id, caption: `${m.alt} — Photo: ${m.credit}`, thumb: <Picture m={m} sizes="(min-width: 900px) 25vw, 50vw" />, full: <Picture m={m} sizes="100vw" /> }))}
+            items={photos.map((m) => ({ key: m.id, caption: `${m.alt} — Photo: ${m.credit}`, thumb: <Picture m={m} sizes="(min-width: 900px) 25vw, 50vw" />, full: <Picture m={m} sizes="100vw" /> }))}
           />
         ) : (
           <div className="empty empty--large">
@@ -247,7 +247,7 @@ export function ContactBody({ site, page, params }: { site: SiteData; page: Page
               defaultService={svc}
               minDate={destinToday()}
               t={labelGroup(site.labels, 'form')}
-              initialStatus={status === 'sent' || status === 'error' || status === 'unavailable' || status === 'rate' ? status : null}
+              status={status === 'sent' || status === 'error' || status === 'unavailable' || status === 'rate' ? status : null}
               fallback={{ phone: phone ?? undefined, email: b.email.value ?? undefined }}
             />
           ) : (

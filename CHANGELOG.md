@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0-rc.1 — public sites without a browser framework, cacheable pages (2026-12-25)
+- **JavaScript** on every public page: about 5 kB compressed instead of about 187 kB (React, Next.js runtime and the validation library are no longer sent). HTML of the Aloha home page: 5.7 kB compressed instead of 12.9 kB. Texts, headings and SEO tags are unchanged.
+- **Caching:** pages can be cached (before: `no-store`), 304 when unchanged, one year for hashed CSS/JS/fonts, 30 days for photos. The nginx set-up of `install.sh` and the example keep pages for a minute and serve them even while the app is down.
+- Fonts are preloaded; Chromium prefetches a page when the visitor points at its link.
+- The planner is calculated only on the server; the script fetches the answer. Contact form errors, filters, comparison, gallery, checklist, calculator, sharing, consent and events work as before.
+- **Security:** public pages allow only their own script files (no nonce, no inline scripts).
+- New dev dependency: esbuild. Upgrade: `pnpm install`, `pnpm build`, restart; no database change.
+
 ## 1.3.0-rc.1 — new pages, section order, menu, labels, forgotten password (2026-12-25)
 **Upgrade: run `pnpm db:migrate`** (new table `password_resets`).
 - **New pages** can be created, published and deleted in Pages. They get their own address, breadcrumb, SEO, sitemap and search entry. Deleting one (or hiding a boat) also removes links to it from menus and texts.

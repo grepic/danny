@@ -56,9 +56,31 @@ for (const b of BRANDS) {
       expect(h['x-content-type-options']).toBe('nosniff');
       expect(h['x-frame-options']).toBe('DENY');
       expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
-      expect(h['content-security-policy']).toMatch(/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
+      expect(h['content-security-policy']).toMatch(/script-src 'self'( https:\/\/\S+)*;/); // no inline scripts, no eval
       expect(h['x-powered-by']).toBeUndefined();
     });
+  });
+}
+
+for (const b of BRANDS) {
+  test(`${b.id}: pages are light, cacheable and need no framework in the browser`, async ({ request }) => {
+    const res = await request.get(b.base + '/');
+    const html = await res.text();
+    expect(res.headers()['cache-control']).toBe('public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+    expect((await request.get(b.base + '/', { headers: { 'If-None-Match': res.headers()['etag']! } })).status()).toBe(304);
+    expect(html).not.toContain('/_next/');
+    const scripts = [...html.matchAll(/<script(?![^>]*ld\+json)[^>]*src="([^"]+)"/g)].map((m) => m[1]!);
+    expect(scripts).toHaveLength(1);
+    for (const file of [scripts[0]!, ...[...html.matchAll(/href="(\/assets\/build\/[^"]+)"/g)].map((m) => m[1]!)]) {
+      const r = await request.get(b.base + file);
+      expect(r.status()).toBe(200);
+      expect(r.headers()['cache-control']).toContain('immutable');
+      if (file.endsWith('.js')) expect((await r.body()).length).toBeLessThan(16_000);
+    }
+    // answers that belong to one visitor are never shared
+    for (const path of ['/plan/?guests=4&go=1', '/contact/?status=sent', '/search/?q=boat', '/does-not-exist/']) {
+      expect((await request.get(b.base + path)).headers()['cache-control'], path).toBe('private, no-store');
+    }
   });
 }
 

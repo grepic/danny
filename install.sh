@@ -141,10 +141,26 @@ write_nginx() {
   have nginx || die "nginx is not installed (apt install nginx)"
   local f=/etc/nginx/sites-available/destin
   log "writing $f"
-  { for pair in "$DOM_ALOHA:3001" "$DOM_RENT:3002"; do d="${pair%%:*}"; p="${pair##*:}"; cat <<EOF
-server { listen 80; server_name $d www.$d; location / { proxy_pass http://127.0.0.1:$p; proxy_set_header Host \$host; proxy_set_header X-Forwarded-Host \$host; proxy_set_header X-Forwarded-Proto \$scheme; proxy_set_header X-Forwarded-For \$remote_addr; } client_max_body_size 64k; gzip on; gzip_types text/css application/javascript application/json image/svg+xml application/xml; }
+  { cat <<'EOF'
+# Finished pages are kept for a minute (the sites say so in Cache-Control), so a published change is visible within about a minute.
+proxy_cache_path /var/cache/nginx/destin levels=1:2 keys_zone=destin:10m max_size=1g inactive=7d use_temp_path=off;
+EOF
+  for pair in "$DOM_ALOHA:3001" "$DOM_RENT:3002"; do d="${pair%%:*}"; p="${pair##*:}"; cat <<EOF
+server {
+  listen 80; server_name $d www.$d; client_max_body_size 64k;
+  gzip on; gzip_vary on; gzip_types text/css application/javascript text/javascript application/json image/svg+xml application/xml;
+  location / {
+    proxy_pass http://127.0.0.1:$p; proxy_http_version 1.1;
+    proxy_set_header Host \$host; proxy_set_header X-Forwarded-Host \$host; proxy_set_header X-Forwarded-Proto \$scheme; proxy_set_header X-Forwarded-For \$remote_addr;
+    proxy_cache destin; proxy_cache_key \$scheme\$host\$request_uri; proxy_cache_lock on; proxy_cache_background_update on;
+    proxy_cache_use_stale updating error timeout http_502 http_503 http_504;
+    proxy_cache_bypass \$cookie___prerender_bypass; proxy_no_cache \$cookie___prerender_bypass;   # draft previews
+    add_header X-Cache \$upstream_cache_status;
+  }
+}
 EOF
   done; } | $SUDO tee "$f" >/dev/null
+  $SUDO mkdir -p /var/cache/nginx
   $SUDO ln -sf "$f" /etc/nginx/sites-enabled/destin
   $SUDO nginx -t && $SUDO systemctl reload nginx
   if [ $CERTBOT -eq 1 ]; then

@@ -9,7 +9,7 @@ packages/core         framework-free TypeScript: types, seed content, catalog, c
 packages/db           MySQL/MariaDB access (mysql2), SQL migrations, scrypt passwords, TOTP, AES-GCM secrets at rest,
                       sessions, RBAC matrix, audit log, draft/publish workflow, inquiries, rate limiting,
                       mail adapter (SMTP / local sink), media storage pipeline (sharp), backup/restore
-packages/ui           shared React server/client components, page factory (createSite), route-handler factories,
+packages/ui           server-rendered React components, browser script, page factory (createSite), route-handler factories,
                       CSP proxy, base CSS
 apps/aloha            thin Next.js app: brand id, fonts, brand CSS, route files that call the factories
 apps/rent-boats       same, Modern Marine CSS
@@ -18,14 +18,22 @@ e2e/                  Playwright specs; scripts/ release gate + inventory genera
 ```
 
 ## Rendering & routing
-- One optional catch-all route per public app (`app/[[...slug]]/page.tsx`) renders pages from the **route manifest**
+- One optional catch-all route per public app (`app/[[...slug]]/route.ts`) renders pages from the **route manifest**
   in `packages/core/src/content/*.ts`. The same manifest drives navigation, metadata, canonicals, robots,
   JSON-LD, the search index, the sitemap and the redirect map — a single source of truth.
-- Pages are server-rendered per request (required for CSP nonces and for live admin overrides). Client JavaScript is
-  limited to progressive enhancements (nav disclosure, filters, compare toggles, planner live validation, lightbox,
-  contact form fetch, checklist, consent, click instrumentation). Core journeys work without JavaScript:
-  navigation (`<details>`), planner (GET form evaluated on the server), contact form (POST + 303 redirect), search
-  (server-side), FAQ (`<details>`).
+- The route handler (`packages/ui/src/app-factory.tsx`) returns finished HTML from `renderToStaticMarkup`. No React, Next.js
+  runtime or inline script reaches a visitor of the public sites. Components are server-only, so hooks (also `useId`) do
+  not work in them. `next dev` therefore has no hot reload on the public sites: reload the page.
+- One stylesheet, one deferred script (`src/browser/`, about 5 kB compressed) and the fonts are built by
+  `packages/ui/scripts/build-assets.mjs` (esbuild; part of each app's `build` and `dev`) with a content hash in the name.
+  After changing CSS or `src/browser` run the build (or restart `dev`).
+- The script only enhances: menus, filters, compare, lightbox, planner updates (it fetches `/plan/?…` and copies the
+  `[data-swap]` parts, so the rules exist only on the server), contact form fetch, checklist, consent, click events.
+  Navigation (`<details>`), planner (GET), contact form (POST + 303), search and FAQ work without JavaScript.
+- Caching: pages `max-age=0, s-maxage=60, stale-while-revalidate=300` + ETag (304 when unchanged); drafts, 404, database
+  outage and answers to a query (plan, contact, search) `private, no-store`; build assets one year; photos 30 days.
+  nginx keeps pages for a minute, so a published change is visible within about a minute. Chromium prefetches a page when
+  the visitor points at its link (`Speculation-Rules`, `/api/speculation/`).
 - `trailingSlash: true`; `.html` files from v0.21 308-redirect to clean routes. Unknown paths return a real 404.
 
 ## Content model
@@ -61,7 +69,7 @@ in this codebase, and no purchase event is ever emitted.
 - Media: magic-byte sniffing, size/dimension limits, decode validation, originals stored privately (0600), only
   rights-approved assets are served, variants are EXIF-stripped AVIF/WebP/JPEG at 480/960/1600 px, slot
   assignment enforces brand and eligible owner (no cross-brand or competitor imagery).
-- Headers: nonce-based CSP with `strict-dynamic` (no inline scripts), `frame-ancestors 'none'`, nosniff,
+- Headers: CSP `script-src 'self'` on the public sites (plus Google hosts when GA4 is set), nonce with `strict-dynamic` in the admin; no inline scripts, `frame-ancestors 'none'`, nosniff,
   Referrer-Policy, Permissions-Policy, COOP, HSTS (production), `X-Robots-Tag: noindex` until indexing is approved.
 
 ## Analytics & consent

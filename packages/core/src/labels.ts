@@ -222,7 +222,7 @@ export function fill(text: string, vars: Record<string, string | number>): strin
   return text.replace(/\{([a-z]+)\}/gi, (m, k: string) => (Object.hasOwn(vars, k) ? String(vars[k]) : m));
 }
 
-/** Labels of one group without the prefix — all a client component needs, so other texts are not sent to the browser. */
+/** Labels of one group without the prefix — all that one component needs. */
 export function labelGroup(labels: Labels, group: string): Labels {
   return Object.fromEntries(Object.entries(labels).filter(([k]) => groupOf(k) === group).map(([k, v]) => [k.slice(group.length + 1), v]));
 }

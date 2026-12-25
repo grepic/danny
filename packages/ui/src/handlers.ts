@@ -135,9 +135,17 @@ export function createMediaHandler(brand: BrandId) {
     const buf = await readVariant(brand, id, file);
     if (!buf) return new NextResponse('Not found', { status: 404 });
     return new NextResponse(new Uint8Array(buf), {
-      headers: { 'Content-Type': TYPES[file.split('.').pop()!]!, 'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800', 'X-Content-Type-Options': 'nosniff' },
+      headers: { 'Content-Type': TYPES[file.split('.').pop()!]!, 'Cache-Control': 'public, max-age=2592000, s-maxage=86400, stale-while-revalidate=604800', 'X-Content-Type-Options': 'nosniff' },
     });
   };
+}
+
+/* ---------------- Speculation rules ---------------- */
+
+/** Chromium fetches a page of this site when the visitor points at its link, so it opens at once. Others ignore this. */
+export function speculationHandler() {
+  const rules = { prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/api/*' } }, { not: { href_matches: '/*\\?*' } }] }, eagerness: 'moderate' }] };
+  return new NextResponse(JSON.stringify(rules), { headers: { 'Content-Type': 'application/speculationrules+json', 'Cache-Control': 'public, max-age=86400' } });
 }
 
 /* ---------------- SEO files ---------------- */

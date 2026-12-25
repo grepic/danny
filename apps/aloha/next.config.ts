@@ -24,6 +24,8 @@ const config: NextConfig = {
     return [
       { source: '/:path*', headers: staticSecurityHeaders() },
       { source: '/assets/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
+      // File names contain a hash of the content (packages/ui/scripts/build-assets.mjs).
+      { source: '/assets/build/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     ];
   },
 };

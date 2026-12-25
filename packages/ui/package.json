@@ -5,7 +5,6 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./client": "./src/client/index.ts",
     "./proxy": "./src/proxy.ts"
   },
   "scripts": {
@@ -22,10 +21,11 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "0.27.7",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0"
+    "react-dom": "19.3.1"
   }
 }

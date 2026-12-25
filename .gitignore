@@ -12,3 +12,4 @@ playwright-report/
 backups/
 *.tsbuildinfo
 next-env.d.ts
+apps/*/public/assets/build/

@@ -1,0 +1,4 @@
+/* Everything the public pages need. Built by packages/ui/scripts/build-assets.mjs. */
+@import './fonts.css';
+@import '../../../packages/ui/src/styles/base.css';
+@import './globals.css';

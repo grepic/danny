@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import { cookies, draftMode } from 'next/headers';
+import { draftMode } from 'next/headers';
 import { getRuntimeConfig, resolveSite, type BrandId, type ResolvedSite, type RuntimeConfig } from '@destin/core';
 import { getDraftOverrides, getPublishedOverrides, hasDatabase, publicGallery, publicSlotMedia, type PublicMedia } from '@destin/db';
 
@@ -35,7 +35,3 @@ export const getGallery = cache(async (brand: BrandId): Promise<PublicMedia[]> =
   if (!hasDatabase()) return [];
   return (await safe(() => publicGallery(brand), []))[0];
 });
-
-export async function getConsentCookie(): Promise<string | undefined> {
-  return (await cookies()).get('destin_consent')?.value;
-}

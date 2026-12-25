@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import type { LinkItem, Section } from '@destin/core';
-import { Checklist, CostSplit, MapLoader } from '../client/index.ts';
+import { Checklist, CostSplit, MapLoader } from './Widgets.tsx';
 import type { SiteData } from '../site.ts';
 import { fill, formatPhone, labelGroup } from '@destin/core';
 import { Arrow } from './icons.tsx';
@@ -144,13 +144,13 @@ export function SectionView({ section, site, pageSlug, index, inArticle }: { sec
     case 'checklist':
       return (
         <div className="wrap">
-          <Checklist heading={section.heading} intro={section.intro} eyebrow={section.eyebrow} items={section.items} storageKey={`${site.brand.id}.${pageSlug}`} t={tools} />
+          <Checklist id={hid} heading={section.heading} intro={section.intro} eyebrow={section.eyebrow} items={section.items} storageKey={`${site.brand.id}.${pageSlug}`} t={tools} />
         </div>
       );
     case 'cost-split':
       return (
         <div className="wrap">
-          <CostSplit heading={section.heading} intro={section.intro} t={tools} />
+          <CostSplit id={hid} heading={section.heading} intro={section.intro} t={tools} />
         </div>
       );
     case 'map': {

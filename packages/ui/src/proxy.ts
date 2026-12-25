@@ -4,15 +4,17 @@ export interface CspOptions {
   /** Always send noindex (private apps such as the admin). */
   alwaysNoindex?: boolean;
   ga4: boolean;
+  /** The app has inline scripts of the framework (admin). Public pages have none, so their policy is fixed and the HTML cacheable. */
+  nonce?: boolean;
   frames?: string[];
   extraConnect?: string[];
 }
 
-export function buildCsp(nonce: string, opts: CspOptions, dev: boolean): string {
+export function buildCsp(nonce: string | null, opts: CspOptions, dev: boolean): string {
   const ga = opts.ga4 ? ['https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com'] : [];
   return [
     `default-src 'self'`,
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${ga.join(' ')}${dev ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self' ${nonce ? `'nonce-${nonce}' 'strict-dynamic'` : ''} ${ga.join(' ')}${dev ? " 'unsafe-eval'" : ''}`,
     // Inline style attributes are used for focal points/CSS variables; no inline scripts are permitted.
     `style-src 'self' 'unsafe-inline'`,
     `img-src 'self' data: blob: ${ga.join(' ')}`,
@@ -31,11 +33,13 @@ export function buildCsp(nonce: string, opts: CspOptions, dev: boolean): string 
 
 export function createProxy(opts: CspOptions) {
   return function proxy(request: NextRequest) {
-    const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+    const nonce = opts.nonce ? Buffer.from(crypto.randomUUID()).toString('base64') : null;
     const csp = buildCsp(nonce, opts, process.env.NODE_ENV === 'development');
     const requestHeaders = new Headers(request.headers);
-    requestHeaders.set('x-nonce', nonce);
-    requestHeaders.set('Content-Security-Policy', csp);
+    if (nonce) {
+      requestHeaders.set('x-nonce', nonce);
+      requestHeaders.set('Content-Security-Policy', csp);
+    }
     const res = NextResponse.next({ request: { headers: requestHeaders } });
     res.headers.set('Content-Security-Policy', csp);
     // Evaluated per request (not at build time) so changing the environment never needs a rebuild

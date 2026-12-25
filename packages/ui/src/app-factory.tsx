@@ -1,17 +1,35 @@
 import 'server-only';
-import type { Metadata, Viewport } from 'next';
-import { notFound } from 'next/navigation';
-import { headers } from 'next/headers';
-import { buildJsonLd, buildSeo, isRoutePublic, labelGroup, type BrandId, getPage } from '@destin/core';
-import { getConsentCookie, getSiteData } from './site.ts';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { ReactElement, ReactNode } from 'react';
+import { buildJsonLd, buildSeo, getPage, isRoutePublic, labelGroup, routePath, type BrandId, type PageContent, type SeoMeta } from '@destin/core';
+import { getGallery, getSiteData, type SiteData } from './site.ts';
 import { Breadcrumbs, Footer, Header, PreviewBar, SkipLink, StickyCta } from './components/Chrome.tsx';
 import { JsonLd } from './components/Blocks.tsx';
 import { AlohaHome, RentBoatsHome } from './components/Home.tsx';
 import { ArticleBody, CompareBody, ContactBody, FleetBody, GalleryBody, LegalBody, PlanBody, RatesBody, SearchBody, ServiceBody, type SearchParams } from './components/Pages.tsx';
 import { DesignSystemBody } from './components/DesignSystem.tsx';
-import { ConsentManager, Tracker } from './client/index.ts';
+import { Consent } from './components/Widgets.tsx';
 
-type PageProps = { params: Promise<{ slug?: string[] }>; searchParams: Promise<SearchParams> };
+/**
+ * Public pages are finished HTML documents: rendered here, cacheable, with one stylesheet and one small deferred script.
+ * They are sent by a route handler instead of page.tsx because Next.js would add its browser runtime (about 180 kB of
+ * JavaScript) and a second copy of the content to every page.
+ */
+
+/** Browsers always ask whether a page changed (304 when not); a shared cache may answer for a minute by itself. */
+export const PAGE_CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=300';
+const NO_CACHE = 'private, no-store';
+/** Pages whose content depends on the query string (planner answers, form result, search). */
+const QUERY_KINDS = new Set(['plan', 'contact', 'search']);
+
+interface Assets { js: string; css: string; fonts: string[] }
+let assets: Assets | undefined;
+function getAssets(): Assets {
+  if (assets && process.env.NODE_ENV === 'production') return assets;
+  return (assets = JSON.parse(readFileSync(join(process.cwd(), 'public/assets/build/manifest.json'), 'utf8')) as Assets);
+}
 
 function slugOf(parts: string[] | undefined): string | null {
   if (!parts || parts.length === 0) return '';
@@ -19,125 +37,139 @@ function slugOf(parts: string[] | undefined): string | null {
   return parts[0]!;
 }
 
+function Head({ brand, title, seo }: { brand: BrandId; title: string; seo: SeoMeta | null }) {
+  const a = getAssets();
+  const og = seo?.openGraph;
+  return (
+    <head>
+      <meta charSet="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      <title>{title}</title>
+      {a.fonts.map((f) => <link key={f} rel="preload" href={`/assets/build/${f}`} as="font" type="font/woff2" crossOrigin="" />)}
+      <link rel="stylesheet" href={`/assets/build/${a.css}`} />
+      <script type="module" src={`/assets/build/${a.js}`} />
+      {seo && <meta name="description" content={seo.description} />}
+      <meta name="robots" content={seo ? `${seo.robots.index ? 'index' : 'noindex'}, ${seo.robots.follow ? 'follow' : 'nofollow'}` : 'noindex, nofollow'} />
+      {seo && <link rel="canonical" href={seo.canonical} />}
+      <meta name="application-name" content={brand === 'aloha' ? 'Aloha Pontoon Rentals' : 'Rent Boats Destin FL'} />
+      <meta name="theme-color" content={brand === 'aloha' ? '#123B39' : '#102B39'} />
+      <meta name="format-detection" content="telephone=no" />
+      {og && (
+        <>
+          <meta property="og:type" content={og.type} />
+          <meta property="og:url" content={og.url} />
+          <meta property="og:site_name" content={og.siteName} />
+          <meta property="og:title" content={og.title} />
+          <meta property="og:description" content={og.description} />
+          <meta property="og:locale" content={og.locale} />
+          {og.images.map((i) => (
+            <PropertyList key={i.url} prefix="og:image" values={[['', i.url], [':width', i.width], [':height', i.height], [':alt', i.alt], [':type', i.type]]} />
+          ))}
+        </>
+      )}
+      {seo && (
+        <>
+          <meta name="twitter:card" content={seo.twitter.card} />
+          <meta name="twitter:title" content={seo.twitter.title} />
+          <meta name="twitter:description" content={seo.twitter.description} />
+          <meta name="twitter:image" content={seo.twitter.images[0]!.url} />
+          <meta name="twitter:image:alt" content={seo.twitter.images[0]!.alt} />
+        </>
+      )}
+      <link rel="icon" href="/favicon.ico" sizes="any" />
+      <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32" type="image/png" />
+      <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml" />
+      <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180" />
+      <link rel="manifest" href="/manifest.webmanifest" />
+    </head>
+  );
+}
+
+const PropertyList = ({ prefix, values }: { prefix: string; values: [string, string | number][] }) => values.map(([k, v]) => <meta key={k} property={prefix + k} content={String(v)} />);
+
+function Document({ site, title, seo, path, children }: { site: SiteData; title: string; seo: SeoMeta | null; path: string; children: ReactNode }) {
+  return (
+    <html lang="en-US" data-brand={site.brand.id} data-analytics-debug={site.cfg.deployEnv !== 'production' ? 'true' : undefined}>
+      <Head brand={site.brand.id} title={title} seo={seo} />
+      <body>
+        <SkipLink />
+        <PreviewBar site={site} />
+        <Header site={site} path={path} />
+        {children}
+        <Footer site={site} />
+        <Consent cfg={site.cfg} />
+      </body>
+    </html>
+  );
+}
+
+function NotFound({ site }: { site: SiteData }) {
+  const t = labelGroup(site.labels, 'lost');
+  return (
+    <main id="main" tabIndex={-1} className="notfound wrap" data-page="404">
+      <p className="eyebrow">{t.eyebrow}</p>
+      <h1>{t.heading}</h1>
+      <p className="lead">{t.lead}</p>
+      <div className="actions">
+        <a className="btn" href="/">{t.home}</a>
+        <a className="btn btn--ghost" href="/fleet/">{t.fleet}</a>
+        <a className="btn btn--ghost" href="/search/">{t.search}</a>
+      </div>
+      <p className="note">{site.brand.name} · {getPage(site.brand.id, '')!.description}</p>
+    </main>
+  );
+}
+
+async function Body(site: SiteData, page: PageContent, sp: SearchParams): Promise<ReactElement> {
+  switch (page.kind) {
+    case 'home': return site.brand.id === 'aloha' ? <AlohaHome site={site} page={page} /> : <RentBoatsHome site={site} page={page} />;
+    case 'fleet': return <FleetBody site={site} page={page} />;
+    case 'service': return <ServiceBody site={site} page={page} />;
+    case 'rates': return <RatesBody site={site} page={page} />;
+    case 'compare': return <CompareBody site={site} page={page} />;
+    case 'plan': return <PlanBody site={site} page={page} params={sp} />;
+    case 'gallery': return <GalleryBody site={site} page={page} photos={await getGallery(site.brand.id)} />;
+    case 'contact': return <ContactBody site={site} page={page} params={sp} />;
+    case 'search': return <SearchBody site={site} page={page} params={sp} />;
+    case 'legal': return <LegalBody site={site} page={page} />;
+    case 'components': return <DesignSystemBody site={site} page={page} />;
+    default: return <ArticleBody site={site} page={page} />;
+  }
+}
+
 export function createSite(brand: BrandId) {
-  async function load(parts: string[] | undefined) {
-    const slug = slugOf(parts);
-    if (slug === null) return null;
-    const site = await getSiteData(brand);
-    const page = site.pages.find((p) => p.slug === slug);
-    if (!page || !isRoutePublic(page, site.cfg)) return null;
-    return { site, page };
-  }
-
-  async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const r = await load((await params).slug);
-    if (!r) return { title: 'Page not found', robots: { index: false, follow: false } };
-    const seo = buildSeo(brand, r.page, r.site.cfg);
-    return {
-      title: { absolute: seo.title },
-      description: seo.description,
-      alternates: { canonical: seo.canonical },
-      robots: seo.robots,
-      openGraph: seo.openGraph,
-      twitter: seo.twitter,
-    };
-  }
-
-  async function Page({ params, searchParams }: PageProps) {
-    const r = await load((await params).slug);
-    if (!r) notFound();
-    const { site, page } = r;
-    const sp = await searchParams;
-    let body: React.ReactNode;
-    switch (page.kind) {
-      case 'home': body = brand === 'aloha' ? <AlohaHome site={site} page={page} /> : <RentBoatsHome site={site} page={page} />; break;
-      case 'fleet': body = <FleetBody site={site} page={page} />; break;
-      case 'service': body = <ServiceBody site={site} page={page} />; break;
-      case 'rates': body = <RatesBody site={site} page={page} />; break;
-      case 'compare': body = <CompareBody site={site} page={page} />; break;
-      case 'plan': body = <PlanBody site={site} page={page} params={sp} />; break;
-      case 'gallery': body = <GalleryBody site={site} page={page} />; break;
-      case 'contact': body = <ContactBody site={site} page={page} params={sp} />; break;
-      case 'search': body = <SearchBody site={site} page={page} params={sp} />; break;
-      case 'legal': body = <LegalBody site={site} page={page} />; break;
-      case 'components': body = <DesignSystemBody site={site} page={page} />; break;
-      default: body = <ArticleBody site={site} page={page} />;
-    }
+  async function render(site: SiteData, page: PageContent | undefined, sp: SearchParams): Promise<string> {
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    if (!page) return renderToStaticMarkup(<Document site={site} title="Page not found" seo={null} path=""><NotFound site={site} /></Document>);
+    const seo = buildSeo(brand, page, site.cfg);
     const sticky = page.kind === 'home' || page.kind === 'service' || page.kind === 'fleet' || page.kind === 'rates';
-    return (
-      <>
+    return renderToStaticMarkup(
+      <Document site={site} title={seo.title} seo={seo} path={routePath(page.slug)}>
         <JsonLd data={buildJsonLd(brand, page, site.cfg.siteUrl)} />
         <Breadcrumbs brand={brand} page={page} />
         <main id="main" tabIndex={-1} data-page={page.slug || 'home'} data-kind={page.kind} className={sticky ? 'has-sticky' : undefined}>
-          {body}
+          {await Body(site, page, sp)}
         </main>
         {sticky && <StickyCta site={site} serviceId={page.kind === 'service' ? page.serviceId : undefined} />}
-      </>
+      </Document>,
     );
   }
 
-  async function Layout({ children, fontClass }: { children: React.ReactNode; fontClass?: string }) {
+  return async function GET(req: Request, ctx: { params: Promise<{ slug?: string[] }> }): Promise<Response> {
+    const slug = slugOf((await ctx.params).slug);
     const site = await getSiteData(brand);
-    const consent = await getConsentCookie();
-    await headers(); // ensure dynamic rendering so the CSP nonce is applied to framework scripts
-    return (
-      <html lang="en-US" className={fontClass} data-brand={brand} data-analytics-debug={site.cfg.deployEnv !== 'production' ? 'true' : undefined}>
-        <body>
-          <SkipLink />
-          <PreviewBar site={site} />
-          <Header site={site} />
-          {children}
-          <Footer site={site} />
-          <ConsentManager ga4Id={site.cfg.ga4Id} crossDomains={site.cfg.analyticsCrossDomains} initialConsent={consent} />
-          <Tracker />
-        </body>
-      </html>
-    );
-  }
+    const found = slug === null ? undefined : site.pages.find((p) => p.slug === slug);
+    const page = found && isRoutePublic(found, site.cfg) ? found : undefined;
+    const query = new URL(req.url).searchParams;
+    const html = `<!DOCTYPE html>${await render(site, page, Object.fromEntries(query))}`;
 
-  async function NotFound() {
-    const site = await getSiteData(brand);
-    const p = getPage(brand, '')!;
-    const t = labelGroup(site.labels, 'lost');
-    return (
-      <main id="main" tabIndex={-1} className="notfound wrap" data-page="404">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <h1>{t.heading}</h1>
-        <p className="lead">{t.lead}</p>
-        <div className="actions">
-          <a className="btn" href="/">{t.home}</a>
-          <a className="btn btn--ghost" href="/fleet/">{t.fleet}</a>
-          <a className="btn btn--ghost" href="/search/">{t.search}</a>
-        </div>
-        <p className="note">{site.brand.name} · {p.description}</p>
-      </main>
-    );
-  }
-
-  const viewport: Viewport = { themeColor: brand === 'aloha' ? '#123B39' : '#102B39', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
-
-  const baseMetadata = (): Metadata => {
-    const cfg = getSiteDataCfg(brand);
-    return {
-      metadataBase: new URL(cfg.siteUrl),
-      applicationName: brand === 'aloha' ? 'Aloha Pontoon Rentals' : 'Rent Boats Destin FL',
-      icons: {
-        icon: [
-          { url: '/assets/brand/favicon.svg', type: 'image/svg+xml' },
-          { url: '/assets/brand/icon-32.png', sizes: '32x32', type: 'image/png' },
-          { url: '/favicon.ico', sizes: 'any' },
-        ],
-        apple: [{ url: '/assets/brand/apple-touch-icon.png', sizes: '180x180' }],
-      },
-      manifest: '/manifest.webmanifest',
-      formatDetection: { telephone: false },
-    };
+    const cacheable = page && !site.preview && site.dataSource !== 'seed-fallback' && !(QUERY_KINDS.has(page.kind) && query.size > 0);
+    const headers: Record<string, string> = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': cacheable ? PAGE_CACHE : NO_CACHE, 'Speculation-Rules': '"/api/speculation/"' };
+    if (cacheable) {
+      // Weak: the same content may be sent with a different compression.
+      headers.ETag = `W/"${createHash('sha256').update(html).digest('base64url').slice(0, 22)}"`;
+      if (req.headers.get('if-none-match')?.split(/\s*,\s*/).includes(headers.ETag)) return new Response(null, { status: 304, headers });
+    }
+    return new Response(html, { status: page ? 200 : 404, headers });
   };
-
-  return { Page, generateMetadata, Layout, NotFound, viewport, baseMetadata };
-}
-
-import { getRuntimeConfig } from '@destin/core';
-function getSiteDataCfg(brand: BrandId) {
-  return getRuntimeConfig(brand);
 }

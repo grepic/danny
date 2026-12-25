@@ -26,7 +26,14 @@ describe('runtime security headers (never baked in at build time)', () => {
     expect(call().get('x-robots-tag')).toBeNull();
     expect(call({ ga4: false, alwaysNoindex: true }).get('x-robots-tag')).toContain('noindex');
   });
-  it('sends a nonce-based CSP', () => {
-    expect(call().get('content-security-policy')).toMatch(/script-src 'self' 'nonce-/);
+  it('public sites: only own script files, the same policy every time (cacheable)', () => {
+    const csp = call().get('content-security-policy')!;
+    expect(csp).toContain("script-src 'self';");
+    expect(call().get('content-security-policy')).toBe(csp);
+  });
+  it('admin: nonce-based CSP, new for every request', () => {
+    const csp = () => call({ ga4: false, nonce: true }).get('content-security-policy')!;
+    expect(csp()).toMatch(/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
+    expect(csp()).not.toBe(csp());
   });
 });

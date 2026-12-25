@@ -11,7 +11,7 @@ rozhraním. Všech 24 + 26 stránek z v0.21 převedeno na čisté URL s 308 pře
 FareHarbor pouze na registrované URL, kontaktní formulář se serverovou validací, ochranou proti spamu a uložením do
 MySQL/MariaDB (funguje i bez JavaScriptu), filtry, porovnání, vyhledávání, galerie s lightboxem, souhlas s cookies
 (GA4 vypnuto, dokud není schváleno), technické SEO (kanonické URL, OG, JSON-LD, robots/sitemap uzavřené do schválení),
-bezpečnostní hlavičky s CSP nonce. Admin: MFA (TOTP), role owner/editor/viewer, audit log, koncept → náhled →
+bezpečnostní hlavičky s CSP. Admin: MFA (TOTP), role owner/editor/viewer, audit log, koncept → náhled →
 publikace, knihovna médií s původem a schválením práv, poptávky, release gate, zálohy.
 
 **Testy:** ESLint 0 problémů, typová kontrola OK, 38/38 unit + DB testů, 3/3 buildy, Playwright 181 prošlo / 0 selhalo

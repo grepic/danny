@@ -1,5 +1,14 @@
 # QA report — 2026-12-06 (local, production builds)
 
+## 1.4.0-rc.1 run (public sites without a browser framework, caching) — 2026-12-25
+Lint 0, typecheck clean, build 3/3, Vitest 83/83 on MariaDB 10.11 and MySQL 8.0. Playwright: full suite on MariaDB 184 passed / 1 skipped; admin + features (desktop) on MySQL 22 passed.
+Lighthouse 12 (mobile, local server, placeholder or demo pictures): performance 99–100, accessibility 100, best practices 100 on both home pages, Aloha /pontoon/ and Rent Boats /plan/; LCP 1.7–1.9 s, CLS 0, 97–133 KiB in total (6 December: performance 91–96, 274–285 KiB). SEO 66–69 only because the sites are still `noindex` (release gate).
+Some home page runs failed with the tool error NO_NAVSTART and were repeated.
+HTML of all 50 public pages compared with 1.3.0: same texts, headings and SEO tags, except for the interactive parts that were rewritten.
+nginx 1.24 with the configuration from `install.sh` (HTTP, local): cache hit under 1 ms, 304, drafts bypass the cache, planner answers not stored, pages still served with the app stopped.
+Consent: with a test GA4 ID nothing is requested before "Allow", and nothing after "Keep analytics off".
+Not tested: a real hosting, HTTPS/certbot, a CDN, Safari and Firefox.
+
 ## 1.3.0-rc.1 run (new pages, section order, menu, labels, forgotten password) — 2026-12-25
 Lint 0, typecheck clean, build 3/3, Vitest 82/82 on MariaDB 10.11 and MySQL 8.0. Playwright: full suite on MariaDB 182 passed / 1 skipped; admin + features (desktop) on MySQL 22 passed.
 New E2E coverage: create, preview, publish and delete a page; section and home page order; menu, labels, comparison table; restore originals; axe on every new screen; viewer read-only; password reset link (unknown address, single use, two-step verification kept).
