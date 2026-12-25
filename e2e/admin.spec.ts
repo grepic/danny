@@ -31,6 +31,7 @@ test('admin requires authentication', async ({ page }) => {
 });
 
 test('owner: MFA enrolment, release gate, draft → publish → live on site', async ({ page, browser }) => {
+  test.slow();
   await login(page, 'owner@e2e.test', 'E2E-owner-password-123');
   const secret = await enrolMfa(page);
   await expect(page.getByText('BLOCKED')).toBeVisible();
@@ -102,7 +103,127 @@ test('owner: MFA enrolment, release gate, draft → publish → live on site', a
   expect((await page.request.get('http://localhost:4001/media/00000000-0000-0000-0000-000000000000/w960.jpg')).status()).toBe(404);
   await pricingFlow(page);
   await pageTextFlow(page);
+  await siteFlow(page);
 });
+
+const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+async function axe(page: Page) {
+  await expect(page).toHaveTitle(/.+/); // Next re-renders <head> after an action
+  const ax = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  expect(ax.violations.map((v) => `${v.id}: ${v.nodes[0]!.target.join(' ')}`)).toEqual([]);
+}
+async function save(page: Page) {
+  await page.getByRole('button', { name: 'Save draft' }).click();
+  await expect(page.getByText('Draft saved. It is not public yet.')).toBeVisible();
+}
+async function publish(page: Page) {
+  await save(page);
+  await page.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(page.getByText(/^Published\./)).toBeVisible();
+}
+
+/** New page, section order, menu, labels and comparison — each checked on the public site, then put back. */
+async function siteFlow(page: Page) {
+  const A = 'http://localhost:4001';
+  const html = async (path: string) => (await page.request.get(A + path)).text();
+  page.on('dialog', (d) => void d.accept());
+
+  await page.goto(ADMIN + '/pages?brand=aloha');
+  await page.getByLabel('Page name').fill('Dolphin tours');
+  await page.getByLabel('Address').fill('faq');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText('This address already belongs to a page.')).toBeVisible();
+  await page.getByLabel('Address').fill('e2e-dolphins');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dolphin tours');
+  await page.getByLabel('SEO title').fill('Dolphin tours in Destin by E2E');
+  await page.getByLabel('Meta description').fill('A test page created in the admin by the end-to-end test, then deleted.');
+  await page.getByLabel('Main heading (H1)').fill('Dolphins by E2E');
+  await page.getByLabel('Button text (optional)').fill('See the boats');
+  await page.getByLabel('Button opens page').selectOption('/fleet/');
+  for (const [type, heading] of [['local', 'First block'], ['prose', 'Second block']] as const) {
+    await page.getByLabel('New section').selectOption(type);
+    await page.getByRole('button', { name: '+ Add section' }).click();
+    const s = page.locator('section.card', { has: page.getByRole('heading', { name: type === 'local' ? /: Text block/ : /: Text with paragraphs/ }) });
+    await s.getByLabel('Heading', { exact: true }).fill(heading);
+    await s.getByRole('textbox', { name: 'Text', exact: true }).fill(`Body of ${heading}`);
+  }
+  await page.getByRole('button', { name: 'Move section 2 up' }).click();
+  await save(page);
+  await axe(page);
+  expect((await page.request.get(A + '/e2e-dolphins/')).status()).toBe(404);
+  const [pre] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: /Preview on site/ }).click()]);
+  await expect(pre.getByRole('heading', { level: 1 })).toHaveText('Dolphins by E2E');
+  await axe(pre);
+  await pre.goto(A + '/api/draft/?disable=1');
+  await pre.close();
+  await page.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(page.getByText('Published. The page is live.')).toBeVisible();
+  let out = await html('/e2e-dolphins/');
+  expect(out.indexOf('Second block</h2>')).toBeGreaterThan(0);
+  expect(out.indexOf('Second block</h2>')).toBeLessThan(out.indexOf('First block</h2>'));
+  expect(out).toContain('rel="canonical" href="http://localhost:4001/e2e-dolphins/"');
+
+  await page.goto(ADMIN + '/site?brand=aloha&tab=menu');
+  await page.getByRole('button', { name: '+ Add direct link' }).click();
+  const link = page.getByRole('group', { name: 'Direct link 2' });
+  await link.getByLabel('Link text').fill('Dolphins!');
+  await link.getByLabel('Opens page').selectOption('/e2e-dolphins/');
+  await publish(page);
+  await axe(page);
+  expect(await html('/')).toContain('Dolphins!</a>');
+
+  await page.goto(ADMIN + '/site?brand=aloha&tab=labels');
+  const group = (name: string) => page.locator('details', { has: page.getByRole('heading', { name, exact: true }) });
+  await group('Booking panel').locator('summary').click();
+  await group('Booking panel').getByLabel('Call button').fill('Ring us');
+  await page.getByRole('button', { name: 'Save draft' }).click();
+  await expect(page.locator('.msg--err')).toContainText('Keep {phone} in the text');
+  await group('Booking panel').getByLabel('Call button').fill('Ring {phone}');
+  await group('Contact form').locator('summary').click();
+  await group('Contact form').getByLabel('Send button', { exact: true }).fill('Send it by E2E');
+  await publish(page);
+  await axe(page);
+  expect(await html('/pontoon/')).toContain('>Ring 850-269-3333<');
+  expect(await html('/contact/')).toContain('>Send it by E2E<');
+  await page.getByRole('button', { name: 'Restore original version' }).click();
+  await expect(page.getByText('Original version restored.')).toBeVisible();
+
+  await page.goto(ADMIN + '/site?brand=aloha&tab=compare');
+  await page.getByRole('button', { name: 'Move row 5 up' }).click();
+  await page.getByLabel('Column 1 heading').fill('Quick E2E trip');
+  await publish(page);
+  await axe(page);
+  out = await html('/compare/');
+  expect(out).toContain('Quick E2E trip</h2>');
+  expect(out.indexOf('<dt>Booking</dt>')).toBeLessThan(out.indexOf('<dt>Price</dt>'));
+  await page.getByRole('button', { name: 'Restore original version' }).click();
+  await expect(page.getByText('Original version restored.')).toBeVisible();
+
+  // Deleting the page also takes it out of the menu
+  await page.goto(ADMIN + '/pages?brand=aloha&page=e2e-dolphins');
+  await page.getByText('Delete this page').click();
+  await page.getByRole('button', { name: 'Delete page' }).click();
+  await expect(page.getByText('Page deleted.')).toBeVisible();
+  expect((await page.request.get(A + '/e2e-dolphins/')).status()).toBe(404);
+  expect(await html('/')).not.toContain('Dolphins!');
+  await page.goto(ADMIN + '/site?brand=aloha&tab=menu');
+  await page.getByRole('button', { name: 'Restore original version' }).click();
+  await expect(page.getByText('Original version restored.')).toBeVisible();
+
+  // Home page: order and visibility of the fixed parts, removing a section
+  await page.goto(ADMIN + '/pages?brand=aloha&page=home');
+  await page.getByRole('button', { name: 'Move part 3 up' }).click();
+  await page.getByRole('checkbox', { name: 'Crab Island story' }).uncheck();
+  await page.getByRole('button', { name: 'Remove section 1' }).click();
+  await publish(page);
+  out = await html('/');
+  expect(out.indexOf('id="h-dine"')).toBeLessThan(out.indexOf('id="h-day"'));
+  expect(out).not.toContain('id="h-slow"');
+  await page.getByRole('button', { name: 'Restore original texts' }).click();
+  await expect(page.getByText('Original texts restored.')).toBeVisible();
+  expect(await html('/')).toContain('id="h-slow"');
+}
 
 async function pageTextFlow(page: Page) {
   const FAQ = 'http://localhost:4001/faq/';
@@ -222,10 +343,57 @@ test('viewer role is read-only', async ({ page }) => {
   await page.goto(ADMIN + '/pages?brand=aloha&page=faq');
   await expect(page.getByLabel('Main heading (H1)')).toBeDisabled();
   await expect(page.getByRole('button', { name: /Save draft|Publish|Restore/ })).toHaveCount(0);
+  for (const tab of ['menu', 'labels', 'compare']) {
+    await page.goto(ADMIN + '/site?brand=aloha&tab=' + tab);
+    await expect(page.getByRole('heading', { name: 'Menu & labels' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Save draft|Publish|Restore/ })).toHaveCount(0);
+  }
+  await page.goto(ADMIN + '/pages?brand=aloha');
+  await expect(page.getByRole('button', { name: 'Continue' })).toHaveCount(0);
   await page.goto(ADMIN + '/pricing?brand=aloha');
   await expect(page.getByRole('button', { name: 'Save draft' })).toHaveCount(0);
   await page.goto(ADMIN + '/media');
   await expect(page).toHaveURL(/denied=1/);
   await page.goto(ADMIN + '/users');
   await expect(page).toHaveURL(/denied=1/);
+});
+
+test('forgotten password: one-time e-mail link', async ({ page }) => {
+  await page.goto(ADMIN + '/login');
+  await page.getByRole('link', { name: 'Forgot your password?' }).click();
+  const answer = /If an account with this address exists/;
+  await page.getByLabel('Email').fill('nobody@e2e.test');
+  await page.getByRole('button', { name: 'Send the link' }).click();
+  await expect(page.getByText(answer)).toBeVisible();
+  await axe(page);
+  await page.reload();
+  await page.getByLabel('Email').fill('editor@e2e.test');
+  await page.getByRole('button', { name: 'Send the link' }).click();
+  await expect(page.getByText(answer)).toBeVisible();
+
+  process.env.DATABASE_URL = process.env.E2E_DATABASE_URL;
+  const db = await import('../packages/db/src/index.ts');
+  const mails = async () => (await db.listOutbox(20)).filter((m) => m.subject === db.RESET_SUBJECT);
+  await expect.poll(async () => (await mails()).length).toBe(1); // nothing for the unknown address
+  const mail = (await mails())[0]!;
+  expect(mail.recipient).toBe('editor@e2e.test');
+  const link = mail.body.match(/http:\/\/localhost:4010\/login\/reset\?token=\S+/)![0];
+  await db.closePool();
+
+  await page.goto(link);
+  await axe(page);
+  await page.getByLabel('New password (min 12)').fill('Brand-new-password-1');
+  await page.getByLabel('Confirm').fill('different');
+  await page.getByRole('button', { name: 'Set the password' }).click();
+  await expect(page.getByText('Passwords do not match.')).toBeVisible();
+  await page.getByLabel('New password (min 12)').fill('Brand-new-password-1');
+  await page.getByLabel('Confirm').fill('Brand-new-password-1');
+  await page.getByRole('button', { name: 'Set the password' }).click();
+  await expect(page.getByText('Your new password is set.')).toBeVisible();
+  await page.goto(link);
+  await expect(page.getByText('This link has expired or was already used.')).toBeVisible();
+  await login(page, 'editor@e2e.test', 'E2E-editor-password-123');
+  await expect(page.getByText('Email or password is incorrect.')).toBeVisible();
+  await login(page, 'editor@e2e.test', 'Brand-new-password-1');
+  await expect(page).toHaveURL(/\/account\/mfa/); // two-step verification still applies
 });

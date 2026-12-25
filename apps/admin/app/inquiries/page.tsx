@@ -1,5 +1,5 @@
 import { INQUIRY_TOPIC_LABELS } from '@destin/core';
-import { can, listInquiries, listOutbox, mailMode, type InquiryStatus } from '@destin/db';
+import { can, listInquiries, listOutbox, mailMode, RESET_SUBJECT, type InquiryStatus } from '@destin/db';
 import { requireUser } from '../../lib/auth';
 import { deleteInquiryAction, updateInquiryAction } from '../actions';
 
@@ -8,7 +8,7 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
   const st = (await searchParams).status;
   const status = ['new', 'in-progress', 'closed', 'spam'].includes(st ?? '') ? (st as InquiryStatus) : undefined;
   const rows = await listInquiries('all', status);
-  const outbox = mailMode() === 'sink' ? await listOutbox(10) : [];
+  const outbox = mailMode() === 'sink' ? (await listOutbox(10)).filter((m) => u.role === 'owner' || m.subject !== RESET_SUBJECT) : [];
   return (
     <>
       <h1>Inquiries</h1>

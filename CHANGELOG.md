@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0-rc.1 — new pages, section order, menu, labels, forgotten password (2026-12-25)
+**Upgrade: run `pnpm db:migrate`** (new table `password_resets`).
+- **New pages** can be created, published and deleted in Pages. They get their own address, breadcrumb, SEO, sitemap and search entry. Deleting one (or hiding a boat) also removes links to it from menus and texts.
+- **Sections** of every page can be added, removed and reordered; the home page's fixed parts can be reordered and hidden. Links below sections and the button under the introduction are editable.
+- **Menu & labels** (new): header menu, footer columns, about 130 button and form texts per site, comparison table (rows, order, column names; capacity, departure and operator still come from the verified facts).
+- **Forgotten password** by e-mail: one-time link, 30 minutes, stored only as a hash, same answer for unknown addresses, rate limited, signs out all devices, two-step verification stays on. Without SMTP: `pnpm admin:reset-password`.
+- New setting `ADMIN_PUBLIC_URL`. The admin stays English only.
+- Still fixed in code: legal and safety notices (FareHarbor disclosure, planner notices, cookie consent), form error messages, the look of each section, the order inside booking, rates, planner and contact blocks.
+- Default HTML of all 50 pages is unchanged; texts saved by 1.2.0 are still read.
+
 ## 1.2.0-rc.1 — page text editor in the admin (2026-12-25)
 - **New admin page “Pages”**: headings, introductions, cards, steps, FAQ, checklists, paragraphs, home page slogans and the SEO title/description of every page (23 Aloha, 25 Rent Boats). List items can be added, removed and reordered. One draft → preview → owner publish per page; “Restore original texts”.
 - Home, contact, gallery and planner-banner copy moved from components into `packages/core/src/content` (`blocks`). Rendered HTML of all 50 pages compared before/after: identical.

@@ -4,6 +4,10 @@ import { isRegisteredBookingUrl } from './booking.ts';
 import { getPages } from './routes.ts';
 import { brands } from './brands.ts';
 import { priceTableSchema } from './pricing.ts';
+import { customPageSchema, customPageSlug } from './custom-page.ts';
+import { menuSchema } from './menu.ts';
+import { compareSchema } from './compare.ts';
+import { labelsSchema } from './labels.ts';
 import { describePath, pageTextKey, pageTextSchema } from './page-text.ts';
 
 /**
@@ -15,7 +19,10 @@ export const FACT_STATUSES: FactStatus[] = ['approved', 'published-unverified', 
 const factOf = <T extends z.ZodTypeAny>(value: T) =>
   z.object({ value: value.nullable(), status: z.enum(FACT_STATUSES as [FactStatus, ...FactStatus[]]), source: z.string().max(300).optional(), note: z.string().max(500).optional() });
 
-export type FieldKind = 'text' | 'textarea' | 'fact-text' | 'fact-number' | 'booking-url' | 'boolean' | 'price-table' | 'page-text';
+export type FieldKind = 'text' | 'textarea' | 'fact-text' | 'fact-number' | 'booking-url' | 'boolean' | 'price-table' | StructuredKind;
+/** Whole documents with their own editor (Pages, Menu & labels). */
+export type StructuredKind = 'page-text' | 'custom-page' | 'menu' | 'labels' | 'compare';
+export const STRUCTURED_KINDS: readonly string[] = ['page-text', 'custom-page', 'menu', 'labels', 'compare'] satisfies StructuredKind[];
 
 export interface EditableField {
   key: string;
@@ -43,6 +50,9 @@ function buildFields(brand: BrandId): EditableField[] {
     { key: `brand.${brand}.openingHours`, label: 'Opening hours (human-readable)', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().max(200)) },
     { key: `brand.${brand}.legalName`, label: 'Legal name / DBA', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().max(200)) },
     { key: `brand.${brand}.announcement`, label: 'Site notice (e.g. seasonal message)', group: 'Business profile', kind: 'text', schema: z.string().max(160) },
+    { key: `menu.${brand}`, label: 'Menu and footer links', group: 'Site', kind: 'menu', schema: menuSchema(brand) },
+    { key: `labels.${brand}`, label: 'Buttons and form labels', group: 'Site', kind: 'labels', schema: labelsSchema(brand) },
+    { key: `compare.${brand}`, label: 'Comparison table', group: 'Site', kind: 'compare', schema: compareSchema(brand) },
   ];
   for (const id of b.serviceIds) {
     fields.push(
@@ -67,7 +77,31 @@ function buildFields(brand: BrandId): EditableField[] {
 }
 
 export function findField(brand: BrandId, key: string): EditableField | undefined {
+  const slug = customPageSlug(brand, key);
+  if (slug) return { key, label: `/${slug}: page created in the admin`, group: 'Pages', kind: 'custom-page', schema: customPageSchema(brand, slug) };
   return editableFields(brand).find((f) => f.key === key);
+}
+
+const SITE_PATH: Record<string, string> = { groups: 'Dropdown menu', links: 'link', footer: 'Footer column', columns: 'Column', rows: 'Row', values: 'value' };
+
+/** "Row 2, value 1" for menu and comparison issues. */
+function describeSitePath(path: PropertyKey[]): string {
+  const out: string[] = [];
+  for (let i = 0; i < path.length; i++) {
+    const k = String(path[i]);
+    if (SITE_PATH[k]) out.push(typeof path[i + 1] === 'number' ? `${SITE_PATH[k]} ${Number(path[++i]) + 1}` : SITE_PATH[k]!);
+    else out.push(k === 'label' ? 'name' : k === 'href' ? 'page' : k);
+  }
+  const s = out.join(', ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function where(kind: FieldKind, path: PropertyKey[]): string {
+  if (!path.length) return '';
+  if (kind === 'page-text') return `${describePath(path)}: `;
+  if (kind === 'custom-page') return `${path[0] === 'text' && path.length > 1 ? describePath(path.slice(1)) : { name: 'Page name', title: 'SEO title', description: 'Meta description' }[String(path[0])] ?? String(path[0])}: `;
+  if (kind === 'menu' || kind === 'compare') return `${describeSitePath(path)}: `;
+  return '';
 }
 
 export function validateOverride(brand: BrandId, key: string, value: unknown): { ok: true; value: unknown } | { ok: false; error: string } {
@@ -76,6 +110,5 @@ export function validateOverride(brand: BrandId, key: string, value: unknown): {
   const r = f.schema.safeParse(value);
   if (r.success) return { ok: true, value: r.data };
   const issue = r.error.issues[0];
-  const where = f.kind === 'page-text' && issue?.path.length ? `${describePath(issue.path)}: ` : '';
-  return { ok: false, error: where + (issue?.message ?? 'Invalid value') };
+  return { ok: false, error: (issue ? where(f.kind, issue.path) : '') + (issue?.message ?? 'Invalid value') };
 }

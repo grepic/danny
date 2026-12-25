@@ -57,3 +57,15 @@ code, pre { font-size: 12px; background: #eef3f3; padding: 2px 5px; border-radiu
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .savebar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; background: #f4f6f6; border-top: 1px solid #dde3e4; }
 .savebar .msg { margin: 0; }
+.tabs { flex-wrap: wrap; }
+h3 { font-size: 14px; margin: 18px 0 8px; }
+.row > .field { flex: 1 1 200px; margin: 0; min-width: 0; align-self: start; }
+.field select { width: 100%; min-width: 0; }
+.shell > main { min-width: 0; }
+@media (max-width: 760px) { table { display: block; overflow-x: auto; } }
+.list .list { margin-top: 10px; }
+.tick { display: flex; align-items: center; gap: 8px; } .tick input { min-height: 0; width: 18px; height: 18px; }
+.part { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; } .part .item__tools { margin: 0; }
+.card__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 14px; } .card__head h2, .card__head .item__tools { margin: 0; }
+summary { cursor: pointer; } summary h2 { display: inline; }
+.labels { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 16px; margin-top: 14px; }

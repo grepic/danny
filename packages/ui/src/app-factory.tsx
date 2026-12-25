@@ -2,7 +2,7 @@ import 'server-only';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
-import { buildJsonLd, buildSeo, isRoutePublic, type BrandId, getPage } from '@destin/core';
+import { buildJsonLd, buildSeo, isRoutePublic, labelGroup, type BrandId, getPage } from '@destin/core';
 import { getConsentCookie, getSiteData } from './site.ts';
 import { Breadcrumbs, Footer, Header, PreviewBar, SkipLink, StickyCta } from './components/Chrome.tsx';
 import { JsonLd } from './components/Blocks.tsx';
@@ -98,15 +98,16 @@ export function createSite(brand: BrandId) {
   async function NotFound() {
     const site = await getSiteData(brand);
     const p = getPage(brand, '')!;
+    const t = labelGroup(site.labels, 'lost');
     return (
       <main id="main" tabIndex={-1} className="notfound wrap" data-page="404">
-        <p className="eyebrow">404 / Lost at sea</p>
-        <h1>Let’s get you back on course.</h1>
-        <p className="lead">This page may have moved. Explore {brand === 'aloha' ? 'our pontoon rentals' : 'our experiences'} or contact the team.</p>
+        <p className="eyebrow">{t.eyebrow}</p>
+        <h1>{t.heading}</h1>
+        <p className="lead">{t.lead}</p>
         <div className="actions">
-          <a className="btn" href="/">Return home</a>
-          <a className="btn btn--ghost" href="/fleet/">Explore experiences</a>
-          <a className="btn btn--ghost" href="/search/">Search the site</a>
+          <a className="btn" href="/">{t.home}</a>
+          <a className="btn btn--ghost" href="/fleet/">{t.fleet}</a>
+          <a className="btn btn--ghost" href="/search/">{t.search}</a>
         </div>
         <p className="note">{site.brand.name} · {p.description}</p>
       </main>

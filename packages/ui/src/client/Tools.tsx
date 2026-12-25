@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useId, useState } from 'react';
-import { splitCost } from '@destin/core';
+import { fill, splitCost } from '@destin/core';
 import { track } from './analytics.ts';
 
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
-export function CostSplit({ heading, intro }: { heading: string; intro: string }) {
+export function CostSplit({ heading, intro, t }: { heading: string; intro: string; t: Record<string, string> }) {
   const [base, setBase] = useState('');
   const [extra, setExtra] = useState('');
   const [people, setPeople] = useState('');
@@ -18,25 +18,25 @@ export function CostSplit({ heading, intro }: { heading: string; intro: string }
   return (
     <section className="section tool" aria-labelledby={`${id}-h`}>
       <div className="tool__head">
-        <p className="eyebrow">Transparent planning</p>
+        <p className="eyebrow">{t.splitEyebrow}</p>
         <h2 id={`${id}-h`}>{heading}</h2>
         <p>{intro}</p>
       </div>
       <form className="tool__form" onSubmit={(ev) => ev.preventDefault()} noValidate>
-        <label htmlFor={`${id}-b`}>Quoted rental total (USD)<input id={`${id}-b`} inputMode="decimal" type="number" min="0" step="0.01" value={base} onChange={(ev) => setBase(ev.target.value)} /></label>
-        <label htmlFor={`${id}-e`}>Other confirmed costs (USD)<input id={`${id}-e`} inputMode="decimal" type="number" min="0" step="0.01" value={extra} onChange={(ev) => setExtra(ev.target.value)} /></label>
-        <label htmlFor={`${id}-p`}>People sharing<input id={`${id}-p`} inputMode="numeric" type="number" min="1" step="1" value={people} onChange={(ev) => setPeople(ev.target.value)} /></label>
+        <label htmlFor={`${id}-b`}>{t.splitTotal}<input id={`${id}-b`} inputMode="decimal" type="number" min="0" step="0.01" value={base} onChange={(ev) => setBase(ev.target.value)} /></label>
+        <label htmlFor={`${id}-e`}>{t.splitExtra}<input id={`${id}-e`} inputMode="decimal" type="number" min="0" step="0.01" value={extra} onChange={(ev) => setExtra(ev.target.value)} /></label>
+        <label htmlFor={`${id}-p`}>{t.splitPeople}<input id={`${id}-p`} inputMode="numeric" type="number" min="1" step="1" value={people} onChange={(ev) => setPeople(ev.target.value)} /></label>
         <output className="tool__result" htmlFor={`${id}-b ${id}-e ${id}-p`} aria-live="polite">
           {result !== null ? (
             <>
-              <span>Estimated split</span>
+              <span>{t.splitResult}</span>
               <b>{money.format(result)}</b>
-              <span>per person</span>
+              <span>{t.splitPer}</span>
             </>
           ) : invalid ? (
             <span>Enter non-negative amounts and at least 1 whole person.</span>
           ) : (
-            <span>Enter a quote and the number of people.</span>
+            <span>{t.splitEmpty}</span>
           )}
         </output>
       </form>
@@ -48,7 +48,7 @@ export function CostSplit({ heading, intro }: { heading: string; intro: string }
 
 const CHECK_KEY = 'destin.checklist.v1';
 
-export function Checklist({ heading, intro, eyebrow, items, storageKey }: { heading: string; intro?: string; eyebrow?: string; items: string[]; storageKey: string }) {
+export function Checklist({ heading, intro, eyebrow, items, storageKey, t }: { heading: string; intro?: string; eyebrow?: string; items: string[]; storageKey: string; t: Record<string, string> }) {
   const [done, setDone] = useState<boolean[]>(() => items.map(() => false));
   const id = useId();
   useEffect(() => {
@@ -78,7 +78,7 @@ export function Checklist({ heading, intro, eyebrow, items, storageKey }: { head
       {intro && <p>{intro}</p>}
       <div className="checklist__progress">
         <progress max={items.length} value={n} aria-labelledby={`${id}-p`} />
-        <span id={`${id}-p`} role="status" aria-live="polite">{n} of {items.length} ready</span>
+        <span id={`${id}-p`} role="status" aria-live="polite">{fill(t.checkCount!, { done: n, total: items.length })}</span>
       </div>
       <ul>
         {items.map((it, i) => (
@@ -90,12 +90,12 @@ export function Checklist({ heading, intro, eyebrow, items, storageKey }: { head
           </li>
         ))}
       </ul>
-      <button type="button" className="btn btn--ghost btn--sm" onClick={() => update(items.map(() => false))}>Reset checklist</button>
+      <button type="button" className="btn btn--ghost btn--sm" onClick={() => update(items.map(() => false))}>{t.checkReset}</button>
     </section>
   );
 }
 
-export function MapLoader({ query, address }: { query: string; address: string }) {
+export function MapLoader({ query, address, label }: { query: string; address: string; label: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <div className="map">
@@ -106,7 +106,7 @@ export function MapLoader({ query, address }: { query: string; address: string }
           <span className="map__pin" aria-hidden="true">⌖</span>
           <p>{address}</p>
           <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setLoaded(true); track('map_load', { placement: 'map' }); }}>
-            Load interactive map
+            {label}
           </button>
           <p className="note">Loads Google Maps only after you ask. Google’s privacy terms then apply.</p>
         </div>
@@ -115,7 +115,7 @@ export function MapLoader({ query, address }: { query: string; address: string }
   );
 }
 
-export function ShareButtons({ title, serviceId }: { title: string; serviceId?: string }) {
+export function ShareButtons({ title, serviceId, t }: { title: string; serviceId?: string; t: Record<string, string> }) {
   const [msg, setMsg] = useState('');
   const [url, setUrl] = useState('');
   useEffect(() => setUrl(location.href.split('#')[0]!.split('?')[0]!), []);
@@ -126,7 +126,7 @@ export function ShareButtons({ title, serviceId }: { title: string; serviceId?: 
         track('share', { method: 'native', service_id: serviceId ?? '' });
       } else {
         await navigator.clipboard.writeText(url);
-        setMsg('Link copied');
+        setMsg(t.copied!);
         track('share', { method: 'copy', service_id: serviceId ?? '' });
       }
     } catch {
@@ -136,8 +136,8 @@ export function ShareButtons({ title, serviceId }: { title: string; serviceId?: 
   const enc = encodeURIComponent(url);
   return (
     <div className="share">
-      <button type="button" className="linkbtn" onClick={share}>Share</button>
-      <a className="linkbtn" href={`mailto:?subject=${encodeURIComponent(title)}&body=${enc}`}>Email</a>
+      <button type="button" className="linkbtn" onClick={share}>{t.share}</button>
+      <a className="linkbtn" href={`mailto:?subject=${encodeURIComponent(title)}&body=${enc}`}>{t.email}</a>
       <a className="linkbtn" href={`https://www.facebook.com/sharer/sharer.php?u=${enc}`} target="_blank" rel="noopener noreferrer">Facebook<span className="sr-only"> (opens in a new tab)</span></a>
       <span role="status" aria-live="polite" className="share__msg">{msg}</span>
     </div>
@@ -154,7 +154,7 @@ function readSaved(): string[] {
   }
 }
 
-export function SaveButton({ id, title }: { id: string; title: string }) {
+export function SaveButton({ id, title, t }: { id: string; title: string; t: Record<string, string> }) {
   const [saved, setSaved] = useState(false);
   useEffect(() => setSaved(readSaved().includes(id)), [id]);
   const toggle = () => {
@@ -171,7 +171,7 @@ export function SaveButton({ id, title }: { id: string; title: string }) {
   };
   return (
     <button type="button" className="linkbtn save" aria-pressed={saved} onClick={toggle}>
-      <span aria-hidden="true">{saved ? '♥' : '♡'}</span> {saved ? 'Saved' : 'Save'}<span className="sr-only"> {title}</span>
+      <span aria-hidden="true">{saved ? '♥' : '♡'}</span> {saved ? t.saved : t.save}<span className="sr-only"> {title}</span>
     </button>
   );
 }

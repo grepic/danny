@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import type { LinkItem, Section } from '@destin/core';
 import { Checklist, CostSplit, MapLoader } from '../client/index.ts';
 import type { SiteData } from '../site.ts';
-import { formatPhone } from '@destin/core';
+import { fill, formatPhone, labelGroup } from '@destin/core';
 import { Arrow } from './icons.tsx';
 
 export function isExternal(href: string) {
@@ -35,7 +35,7 @@ function LinkRow({ links }: { links?: LinkItem[] }) {
   return (
     <ul className="linkrow">
       {links.map((l) => (
-        <li key={l.href}>
+        <li key={l.href + l.label}>
           <SmartLink href={l.href} className="textlink">
             {l.label} <Arrow />
           </SmartLink>
@@ -45,7 +45,9 @@ function LinkRow({ links }: { links?: LinkItem[] }) {
   );
 }
 
-export function SectionView({ section, site, pageSlug, index }: { section: Section; site: SiteData; pageSlug: string; index: number }) {
+export function SectionView({ section, site, pageSlug, index, inArticle }: { section: Section; site: SiteData; pageSlug: string; index: number; inArticle?: boolean }) {
+  const link = labelGroup(site.labels, 'link');
+  const tools = labelGroup(site.labels, 'tools');
   const hid = `s-${pageSlug || 'home'}-${index}`;
   switch (section.type) {
     case 'cards':
@@ -64,7 +66,7 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
                 {it.kicker && <span className="tile__kicker" aria-hidden="true">{it.kicker}</span>}
                 <h3>{it.title}</h3>
                 <p><Rich text={it.body} plain /></p>
-                {it.href && <SmartLink href={it.href} className="textlink">Learn more <Arrow /></SmartLink>}
+                {it.href && <SmartLink href={it.href} className="textlink">{link.more} <Arrow /></SmartLink>}
               </li>
             ))}
           </ol>
@@ -82,7 +84,7 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
                 <span className="step__num">{it.kicker}</span>
                 <h3>{it.title}</h3>
                 <p><Rich text={it.body} plain /></p>
-                {it.href && <SmartLink href={it.href} className="textlink">{isExternal(it.href) ? 'Visit website' : 'Details'} <Arrow /></SmartLink>}
+                {it.href && <SmartLink href={it.href} className="textlink">{isExternal(it.href) ? link.website : link.details} <Arrow /></SmartLink>}
               </li>
             ))}
           </ol>
@@ -119,13 +121,15 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
           </div>
         </section>
       );
-    case 'prose':
-      return (
-        <section className="prose__block" aria-labelledby={hid}>
+    case 'prose': {
+      const block = (
+        <section className={inArticle ? 'prose__block' : 'prose prose__block'} aria-labelledby={hid}>
           <h2 id={hid}>{section.heading}</h2>
           {section.body.map((p, i) => <p key={i}><Rich text={p} plain /></p>)}
         </section>
       );
+      return inArticle ? block : <div className="section wrap">{block}</div>;
+    }
     case 'resources':
       return (
         <section className="section wrap" aria-labelledby={hid}>
@@ -140,13 +144,13 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
     case 'checklist':
       return (
         <div className="wrap">
-          <Checklist heading={section.heading} intro={section.intro} eyebrow={section.eyebrow} items={section.items} storageKey={`${site.brand.id}.${pageSlug}`} />
+          <Checklist heading={section.heading} intro={section.intro} eyebrow={section.eyebrow} items={section.items} storageKey={`${site.brand.id}.${pageSlug}`} t={tools} />
         </div>
       );
     case 'cost-split':
       return (
         <div className="wrap">
-          <CostSplit heading={section.heading} intro={section.intro} />
+          <CostSplit heading={section.heading} intro={section.intro} t={tools} />
         </div>
       );
     case 'map': {
@@ -157,7 +161,7 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
         <section className="section wrap" aria-labelledby={hid} data-placement="map">
           <div className="mapblock">
             <div className="mapblock__copy">
-              <p className="eyebrow">On the map</p>
+              <p className="eyebrow">{tools.mapEyebrow}</p>
               <h2 id={hid}>{section.heading}</h2>
               <p className="mapblock__addr">{addr}</p>
               <p>{section.intro}</p>
@@ -165,11 +169,11 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
                 <p className="note">Published address. The exact dock and check-in point are confirmed in your booking confirmation.</p>
               )}
               <div className="actions">
-                <a className="btn" href={site.brand.mapsUrl} target="_blank" rel="noopener noreferrer">Get directions<span className="sr-only"> in Google Maps (opens in a new tab)</span> ↗</a>
-                {phone && <a className="btn btn--ghost" href={phone.href}>Call {phone.display}</a>}
+                <a className="btn" href={site.brand.mapsUrl} target="_blank" rel="noopener noreferrer">{tools.directions}<span className="sr-only"> in Google Maps (opens in a new tab)</span> ↗</a>
+                {phone && <a className="btn btn--ghost" href={phone.href}>{fill(tools.mapCall!, { phone: phone.display })}</a>}
               </div>
             </div>
-            <MapLoader query={addr} address={addr} />
+            <MapLoader query={addr} address={addr} label={tools.mapLoad!} />
           </div>
         </section>
       );
@@ -183,18 +187,18 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
               <h2 id={hid}>{section.heading}</h2>
               <p><Rich text={section.body} plain /></p>
             </div>
-            <a className="btn" href="/plan/">Open trip planner <span aria-hidden="true">→</span></a>
+            <a className="btn" href="/plan/">{link.planner} <span aria-hidden="true">→</span></a>
           </div>
         </section>
       );
   }
 }
 
-export function Sections({ sections, site, pageSlug }: { sections: Section[]; site: SiteData; pageSlug: string }) {
+export function Sections({ sections, site, pageSlug, inArticle }: { sections: Section[]; site: SiteData; pageSlug: string; inArticle?: boolean }) {
   return (
     <>
       {sections.map((s, i) => (
-        <SectionView key={i} index={i} section={s} site={site} pageSlug={pageSlug} />
+        <SectionView key={i} index={i} section={s} site={site} pageSlug={pageSlug} inArticle={inArticle} />
       ))}
     </>
   );

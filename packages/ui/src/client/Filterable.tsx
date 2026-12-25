@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
  * Progressive enhancement for a server-rendered list. Children are <li data-kind data-name data-text>.
  * Without JavaScript every item stays visible.
  */
-export function Filterable({ kinds, children, label = 'experiences' }: { kinds: { value: string; label: string }[]; children: ReactNode; label?: string }) {
+export function Filterable({ kinds, children, t, label = 'experiences' }: { kinds: { value: string; label: string }[]; children: ReactNode; t: Record<string, string>; label?: string }) {
   const [q, setQ] = useState('');
   const [kind, setKind] = useState('all');
   const [sort, setSort] = useState('featured');
@@ -42,27 +42,27 @@ export function Filterable({ kinds, children, label = 'experiences' }: { kinds: 
     <div className="filterable">
       <div className="filters" role="search" aria-label={`Filter ${label}`}>
         <label htmlFor={`${id}-q`}>
-          Search
-          <input id={`${id}-q`} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. slide, family, fishing" autoComplete="off" />
+          {t.search}
+          <input id={`${id}-q`} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.example} autoComplete="off" />
         </label>
         <label htmlFor={`${id}-k`}>
-          Type
+          {t.type}
           <select id={`${id}-k`} value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="all">All</option>
+            <option value="all">{t.all}</option>
             {kinds.map((k) => (
               <option key={k.value} value={k.value}>{k.label}</option>
             ))}
           </select>
         </label>
         <label htmlFor={`${id}-s`}>
-          Sort
+          {t.sort}
           <select id={`${id}-s`} value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="featured">Featured</option>
-            <option value="az">Name A–Z</option>
-            <option value="za">Name Z–A</option>
+            <option value="featured">{t.featured}</option>
+            <option value="az">{t.az}</option>
+            <option value="za">{t.za}</option>
           </select>
         </label>
-        <button type="button" className="btn btn--ghost btn--sm" onClick={reset}>Reset</button>
+        <button type="button" className="btn btn--ghost btn--sm" onClick={reset}>{t.reset}</button>
       </div>
       <p className="filters__status" role="status" aria-live="polite">
         {count === null ? '' : count === 0 ? '' : `${count} ${count === 1 ? 'option' : 'options'} shown`}
@@ -70,8 +70,8 @@ export function Filterable({ kinds, children, label = 'experiences' }: { kinds: 
       <ul className="cards cards--fleet" ref={list}>{children}</ul>
       {count === 0 && (
         <div className="empty">
-          <p><strong>No options match.</strong> Try a different word or clear the filters.</p>
-          <button type="button" className="btn btn--ghost btn--sm" onClick={reset}>Clear filters</button>
+          <p><strong>{t.none}</strong> {t.noneHelp}</p>
+          <button type="button" className="btn btn--ghost btn--sm" onClick={reset}>{t.clear}</button>
         </div>
       )}
     </div>

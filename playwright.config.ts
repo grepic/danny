@@ -12,6 +12,7 @@ const common = {
   ALOHA_PUBLIC_URL: 'http://localhost:4001',
   RENT_BOATS_PUBLIC_URL: 'http://localhost:4002',
   MEDIA_STORAGE_DIR: `${process.cwd()}/test-results/media-storage`,
+  ADMIN_PUBLIC_URL: 'http://localhost:4010',
   ADMIN_REQUIRE_MFA: 'true',
 };
 const chrome = process.env.PW_CHROME_PATH || '/usr/bin/google-chrome';

@@ -1,4 +1,4 @@
-import { formatPhone, type BrandId, type PageContent } from '@destin/core';
+import { fill, formatPhone, labelGroup, type BrandId, type PageContent } from '@destin/core';
 import { breadcrumbTrail } from '@destin/core';
 import { Nav, ConsentButton } from '../client/index.ts';
 import { BrandMark, Wordmark } from './icons.tsx';
@@ -39,7 +39,7 @@ export function Header({ site }: { site: SiteData }) {
           <Wordmark brand={b.id} />
           <span className="sr-only"> home</span>
         </a>
-        <Nav groups={b.nav} extra={[{ href: '/contact/', label: 'Contact' }]} />
+        <Nav groups={b.nav} extra={site.navLinks} openLabel={site.labels['menu.open']!} closeLabel={site.labels['menu.close']!} />
         <a
           className="btn site-header__cta"
           href={cta.href}
@@ -47,7 +47,7 @@ export function Header({ site }: { site: SiteData }) {
             ? { target: '_blank', rel: 'noopener noreferrer', 'data-track': 'booking_handoff', 'data-track-service-id': primaryService, 'data-track-operator': handoff.operatorName, 'data-track-target-id': handoff.targetId }
             : {})}
         >
-          {b.primaryCtaLabel}
+          {site.labels['menu.cta']}
           {cta.external && <span className="sr-only"> (opens FareHarbor in a new tab)</span>}
           <span aria-hidden="true"> ↗</span>
         </a>
@@ -86,14 +86,14 @@ export function Footer({ site }: { site: SiteData }) {
               </>
             )}
           </address>
-          {b.openingHours.status === 'approved' && b.openingHours.value && <p>Hours: {b.openingHours.value}</p>}
+          {b.openingHours.status === 'approved' && b.openingHours.value && <p>{fill(site.labels['menu.hours']!, { hours: b.openingHours.value })}</p>}
         </div>
-        {b.footer.map((g) => (
-          <nav key={g.label} aria-label={`Footer: ${g.label}`}>
+        {b.footer.map((g, i) => (
+          <nav key={i} aria-label={`Footer: ${g.label}`}>
             <h2>{g.label}</h2>
             <ul>
               {g.links.map((l) => (
-                <li key={l.href}><a href={l.href}>{l.label}</a></li>
+                <li key={l.href + l.label}><a href={l.href}>{l.label}</a></li>
               ))}
             </ul>
           </nav>
@@ -104,9 +104,9 @@ export function Footer({ site }: { site: SiteData }) {
             {b.id === 'rent-boats' ? ' Rent Boats Destin FL does not operate the listed boats.' : ''}
           </p>
           <p className="site-footer__links">
-            <a href="/search/">Search</a>
-            <ConsentButton />
-            <a href="/operator-disclosure/">Booking provider disclosure</a>
+            <a href="/search/">{site.labels['menu.search']}</a>
+            <ConsentButton label={site.labels['menu.cookies']!} />
+            <a href="/operator-disclosure/">{site.labels['menu.disclosure']}</a>
           </p>
         </div>
       </div>
@@ -131,6 +131,7 @@ export function Breadcrumbs({ brand, page }: { brand: BrandId; page: PageContent
 /** Mobile sticky booking bar. Plain links (no JS); body padding prevents overlap; respects safe-area insets. */
 export function StickyCta({ site, serviceId }: { site: SiteData; serviceId?: string }) {
   const b = site.brand;
+  const t = labelGroup(site.labels, 'menu');
   const sid = (serviceId ?? b.serviceIds[0]) as (typeof b.serviceIds)[number];
   const h = getBookingHandoff(sid, site.cfg, site.bookingUrlOverrides[sid]);
   const phone = b.phone.value ? formatPhone(b.phone.value) : null;
@@ -138,17 +139,17 @@ export function StickyCta({ site, serviceId }: { site: SiteData; serviceId?: str
     <div className="sticky-cta" data-placement="sticky-cta">
       {phone && (
         <a className="btn btn--ghost" href={phone.href}>
-          Call<span className="sr-only"> {phone.display}</span>
+          {t.call}<span className="sr-only"> {phone.display}</span>
         </a>
       )}
       {b.id === 'rent-boats' && !serviceId ? (
-        <a className="btn" href="/plan/">Find your boat</a>
+        <a className="btn" href="/plan/">{t.find}</a>
       ) : h.url ? (
         <a className="btn" href={h.url} target="_blank" rel="noopener noreferrer" data-track="booking_handoff" data-track-service-id={sid} data-track-operator={h.operatorName} data-track-target-id={h.targetId}>
-          Check availability<span className="sr-only"> with {h.operatorName} (opens FareHarbor in a new tab)</span> ↗
+          {t.book}<span className="sr-only"> with {h.operatorName} (opens FareHarbor in a new tab)</span> ↗
         </a>
       ) : (
-        <a className="btn" href="/contact/">Contact us</a>
+        <a className="btn" href="/contact/">{t.contact}</a>
       )}
     </div>
   );

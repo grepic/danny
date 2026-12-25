@@ -1,9 +1,13 @@
-import type { Brand, BrandId, Fact, PageContent, Service, ServiceKind } from './types.ts';
+import type { Brand, BrandId, Fact, NavLink, PageContent, Service, ServiceKind } from './types.ts';
 import { brands } from './brands.ts';
 import { services as baseServices } from './catalog.ts';
-import { getPages } from './routes.ts';
+import { getPages, routePath } from './routes.ts';
 import { validateOverride } from './overrides.ts';
-import { applyPageText, pageTextKey, type PageText } from './page-text.ts';
+import { applyPageText, dropDeadLinks, pageTextKey, type PageText } from './page-text.ts';
+import { buildCustomPage, customPageSlug, type CustomPage } from './custom-page.ts';
+import { defaultMenu, visibleMenu, type SiteMenu } from './menu.ts';
+import { defaultCompare, type CompareText } from './compare.ts';
+import { defaultLabels, type Labels } from './labels.ts';
 import type { PriceTable } from './pricing.ts';
 
 export type OverrideMap = Record<string, unknown>;
@@ -17,6 +21,10 @@ export interface ResolvedSite {
   pricingNotes: Partial<Record<ServiceKind, Fact<string>>>;
   /** Validated indicative price tables (visibility — approval/expiry — is decided at render time). */
   priceTables: Partial<Record<ServiceKind, PriceTable>>;
+  /** Links next to the dropdown menus (`brand.nav`) in the header. */
+  navLinks: NavLink[];
+  labels: Labels;
+  compare: CompareText;
 }
 
 /**
@@ -53,7 +61,7 @@ export function resolveSite(brandId: BrandId, overrides: OverrideMap = {}): Reso
     services.push({ ...s, tagline: get<string>(`service.${brandId}.${id}.tagline`) ?? s.tagline, capacity: get<Fact<number>>(`service.${brandId}.${id}.capacity`) ?? s.capacity });
   }
   const hidden = new Set(base.serviceIds.filter((id) => !services.some((s) => s.id === id)));
-  const pages = getPages(brandId)
+  const all = getPages(brandId)
     .filter((p) => !(p.kind === 'service' && p.serviceId && hidden.has(p.serviceId)))
     .map((p) => {
       const slug = p.slug || 'home';
@@ -64,6 +72,17 @@ export function resolveSite(brandId: BrandId, overrides: OverrideMap = {}): Reso
         description: get<string>(`page.${brandId}.${slug}.description`) ?? p.description,
       };
     });
+  for (const key of Object.keys(overrides).sort()) {
+    const slug = customPageSlug(brandId, key);
+    const v = slug ? get<CustomPage>(key) : undefined;
+    if (slug && v) all.push(buildCustomPage(brandId, slug, v));
+  }
+  const paths = new Set(all.map((p) => routePath(p.slug)));
+  const exists = (href: string) => !href.startsWith('/') || paths.has(href.replace(/[?#].*$/, ''));
+  const pages = all.map((p) => dropDeadLinks(p, exists));
+  const menu = visibleMenu(get<SiteMenu>(`menu.${brandId}`) ?? defaultMenu(brandId), exists);
+  const labels = { ...defaultLabels(brandId), ...get<Labels>(`labels.${brandId}`) };
+  const compare = get<CompareText>(`compare.${brandId}`) ?? defaultCompare(brandId);
   const announcement = get<string>(`brand.${brandId}.announcement`) || null;
-  return { brand, services, pages, announcement, bookingUrlOverrides, pricingNotes, priceTables };
+  return { brand: { ...brand, nav: menu.groups, footer: menu.footer }, services, pages, announcement, bookingUrlOverrides, pricingNotes, priceTables, navLinks: menu.links, labels, compare };
 }

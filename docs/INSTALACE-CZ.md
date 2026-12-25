@@ -16,14 +16,14 @@ návštěvník vidí telefon/e-mail.
 ./install.sh native --db-url 'mysql://UZIVATEL:HESLO@HOST:3306/DATABAZE' --owner-email vy@example.com
 ```
 Znaky jako `@ : / # %` v hesle zapište URL-kódovaně (`@` → `%40`, `#` → `%23`). Tabulky se vytvoří samy; ruční import souboru
-`packages/db/migrations/001_init.sql` přes phpMyAdmin je také možný a neškodí. Časy v tabulkách jsou v UTC.
+`packages/db/migrations/001_init.sql` a `002_password_resets.sql` (v tomto pořadí) přes phpMyAdmin je také možný a neškodí. Časy v tabulkách jsou v UTC.
 Je-li databáze na jiném stroji, přidejte `--db-ssl`; bez TLS na MySQL 8 jen v důvěryhodné síti (`DATABASE_ALLOW_PUBLIC_KEY=true`).
 Potřebná práva: SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES.
 
 ## Postup
 ```bash
 # 1) na serveru: rozbalit ZIP a vejít do složky
-unzip destin-complete-1.2.0-rc.1-source.zip && cd destin-complete
+unzip destin-complete-1.3.0-rc.1-source.zip && cd destin-complete
 
 # 2) zkontrolovat server (nic nemění)
 ./install.sh check
@@ -52,6 +52,8 @@ volitelně nastaví nginx a HTTPS. Opakované spuštění je bezpečné (existuj
 - `INDEXING_APPROVED=false` – web má `noindex`, `Disallow: /` a žádný sitemap, dokud majitel neschválí start (`OWNER-INPUTS.md`, `pnpm release:gate`).
 - Admin (port 3010) **není veřejný**. Připojení: `ssh -L 3010:127.0.0.1:3010 uzivatel@server` → http://localhost:3010. Po přihlášení nastavíte dvoufázové ověření.
 - E-mail z formuláře nefunguje, dokud nevyplníte `SMTP_URL` a příjemce v `.env`.
+- Odkaz „Forgot your password?“ posílá e-mail, potřebuje tedy `SMTP_URL`, `MAIL_FROM` a `ADMIN_PUBLIC_URL` (adresa, na které admin otevíráte). Bez e-mailu vypíše jednorázový odkaz na serveru `pnpm admin:reset-password -- --email vy@example.com`.
+- **Aktualizace ze starší verze:** zkopírujte svůj `.env`, spusťte `pnpm install`, **`pnpm db:migrate`** (přidá tabulku `password_resets`) a `pnpm build`.
 
 ## Co je skutečně vyzkoušeno
 **Otestováno** (čistá kopie, lokální MariaDB 10.11, Node 22): `native --create-db` (instalace, build, migrace, založení vlastníka),

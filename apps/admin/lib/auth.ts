@@ -44,7 +44,7 @@ export async function clientKey(): Promise<string> {
   return process.env.TRUST_PROXY === 'true' ? h.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown' : h.get('x-real-ip') || 'direct';
 }
 
-export const actor = (u: User) => ({ id: u.id, email: u.email });
+export const actor = (u: Pick<User, 'id' | 'email'>) => ({ id: u.id, email: u.email });
 
 export function publicUrl(brand: 'aloha' | 'rent-boats'): string {
   return (brand === 'aloha' ? process.env.ALOHA_PUBLIC_URL || 'http://localhost:3001' : process.env.RENT_BOATS_PUBLIC_URL || 'http://localhost:3002').replace(/\/$/, '');

@@ -1,15 +1,17 @@
 'use server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { brands, destinToday, findField, getPages, getPageText, pageTextKey, validateOverride, parsePriceTableForm, REQUIRED_SIGNOFFS, type BrandId } from '@destin/core';
+import { brands, defaultCompare, defaultMenu, destinToday, findField, routePath, slugProblem, STRUCTURED_KINDS, validateOverride, parsePriceTableForm, REQUIRED_SIGNOFFS, type BrandId, type CustomPage } from '@destin/core';
 import {
-  assignSlot, audit, authenticate, changePassword, createSession, createUser, deleteAsset, deleteInquiry, deleteSession, discardDraft,
-  enableTotp, listOverrides, generateTotpSecret, getSession, keyedHash, publishDraft, rateLimit, recordSignoff, restoreBackup, revokeSignoff,
+  adminUrl, assignSlot, audit, authenticate, changePassword, createPasswordReset, createSession, createUser, deleteAsset, deleteInquiry, deleteSession, deliverInternal, discardDraft,
+  enableTotp, generateTotpSecret, getSession, keyedHash, publishDraft, rateLimit, recordSignoff, resetLink, resetPassword, restoreBackup, revokeSignoff,
   saveDraft, setPendingTotp, setRights, setUserDisabled, setUserRole, unpublish, updateAssetMeta, updateInquiry, uploadAsset, verifyUserTotp,
-  type InquiryStatus, type Role,
+  mailMode, RESET_MINUTES, RESET_SUBJECT, type InquiryStatus, type Role,
 } from '@destin/db';
 import { actor, clientKey, requireUser, sessionToken, setSessionCookie } from '../lib/auth';
+import { adminPages, findAdminPage, hrefsIn, overrideRows, sameValue } from '../lib/pages';
 import { cookies } from 'next/headers';
+import { after } from 'next/server';
 import { COOKIE } from '../lib/auth';
 
 const str = (fd: FormData, k: string, max = 500) => String(fd.get(k) ?? '').trim().slice(0, max);
@@ -46,6 +48,40 @@ export async function mfaAction(_: unknown, fd: FormData): Promise<{ error?: str
   await setSessionCookie(await createSession(s.user.id, true, null));
   await audit(actor(s.user), 'auth.mfa.passed', s.user.id);
   redirect('/');
+}
+
+/** The answer is the same whether the account exists or not, and the e-mail is sent after the response (no timing hint). */
+export async function requestReset(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  if (mailMode() === 'none' || !adminUrl()) return { error: 'E-mail is not set up on this server.' };
+  const email = str(fd, 'email', 200).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: 'Enter a valid email address.' };
+  if (!(await rateLimit('admin-reset-ip', keyedHash(await clientKey()), 10, 3600)).allowed) return { error: 'Too many requests. Try again in an hour.' };
+  if ((await rateLimit('admin-reset-mail', keyedHash(email), 3, 3600)).allowed) {
+    after(async () => {
+      try {
+        const r = await createPasswordReset(email);
+        if (!r) return;
+        const sent = await deliverInternal(r.user.email, RESET_SUBJECT, `Someone asked for a new password for the Destin admin.\n\nChoose a new password here (the link works once, for ${RESET_MINUTES} minutes):\n${resetLink(r.token)}\n\nIf it was not you, ignore this e-mail. Your password stays the same.`);
+        await audit(null, 'auth.reset.request', r.user.id, { delivery: sent });
+      } catch (e) {
+        console.error('[admin] password reset e-mail failed:', (e as Error).message.split('\n')[0]);
+      }
+    });
+  }
+  return { ok: 'If an account with this address exists, we have sent it a link. Check your inbox and spam folder.' };
+}
+
+export async function finishReset(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  if (!(await rateLimit('admin-reset-use', keyedHash(await clientKey()), 20, 3600)).allowed) return { error: 'Too many requests. Try again in an hour.' };
+  const pw = String(fd.get('password') ?? '');
+  if (pw.length < 12) return { error: 'Use at least 12 characters.' };
+  if (pw.length > 200) return { error: 'Use at most 200 characters.' };
+  if (pw !== String(fd.get('confirm') ?? '')) return { error: 'Passwords do not match.' };
+  const user = await resetPassword(String(fd.get('token') ?? ''), pw);
+  if (!user) return { error: 'This link has expired or was already used. Ask for a new one.' };
+  await audit(actor(user), 'auth.reset.done', user.id);
+  if (mailMode() !== 'none') after(() => deliverInternal(user.email, 'Your Destin admin password was changed', 'The password of your Destin admin account was just changed and all devices were signed out.\n\nIf it was not you, tell the website owner immediately.').then(() => {}, () => {}));
+  redirect('/login?reset=1');
 }
 
 export async function startMfaEnrolment(): Promise<void> {
@@ -87,7 +123,7 @@ export async function changeOwnPassword(_: unknown, fd: FormData): Promise<{ err
 
 function parseFieldValue(brand: BrandId, key: string, fd: FormData): unknown {
   const f = findField(brand, key);
-  if (!f) return undefined;
+  if (!f || STRUCTURED_KINDS.includes(f.kind)) return undefined; // edited on their own pages
   switch (f.kind) {
     case 'boolean':
       return fd.get('value') === 'true';
@@ -98,9 +134,8 @@ function parseFieldValue(brand: BrandId, key: string, fd: FormData): unknown {
       const value = raw === '' ? null : f.kind === 'fact-number' ? Number(raw) : raw;
       return { value, status, ...(str(fd, 'source') ? { source: str(fd, 'source', 300) } : {}), ...(str(fd, 'note') ? { note: str(fd, 'note', 500) } : {}) };
     }
-    case 'page-text':
     case 'price-table':
-      return undefined; // edited on their own pages
+      return undefined;
     default:
       return str(fd, 'value', 500);
   }
@@ -133,50 +168,50 @@ export async function revertContent(fd: FormData): Promise<void> {
   revalidatePath('/content');
 }
 
-/** One page = three stored fields: page texts, SEO title, meta description. */
-async function pageFields(fd: FormData) {
+function readValue(fd: FormData): Record<string, unknown> | null {
+  try {
+    const v = JSON.parse(String(fd.get('value') ?? '').slice(0, 400_000)) as unknown;
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+const UNREADABLE = 'The form could not be read. Reload the page and try again.';
+
+async function pageOf(fd: FormData) {
   const brand = brandOf(fd);
-  const slug = str(fd, 'page', 60);
-  const page = getPages(brand).find((p) => (p.slug || 'home') === slug && p.indexing !== 'private');
-  if (!page) return null;
-  const rows = new Map((await listOverrides(brand)).map((r) => [r.key, r]));
-  const fields = [
-    { name: 'title' as const, key: `page.${brand}.${slug}.title`, label: 'SEO title', seed: page.title as unknown },
-    { name: 'description' as const, key: `page.${brand}.${slug}.description`, label: 'Meta description', seed: page.description as unknown },
-    { name: 'text' as const, key: pageTextKey(brand, page), label: '', seed: getPageText(page) as unknown },
-  ].map((f) => ({ ...f, draft: rows.get(f.key)?.draft ?? null, published: rows.get(f.key)?.published ?? null }));
-  return { brand, slug, fields, url: (done: string) => `/pages?brand=${brand}&page=${slug}&done=${done}&v=${Date.now()}` };
+  const pages = await adminPages(brand);
+  const p = findAdminPage(brand, pages, str(fd, 'page', 60));
+  return p && { ...p, brand, pages, url: (done: string) => `/pages?brand=${brand}&page=${p.slug}&done=${done}&v=${Date.now()}` };
 }
 
-/** Compare values ignoring the edit date. */
-const sameValue = (a: unknown, b: unknown) => {
-  const s = (x: unknown) => JSON.stringify(x, (k, v) => (k === 'edited' ? undefined : v));
-  return s(a) === s(b);
-};
+function deadLink(value: unknown, pages: Awaited<ReturnType<typeof adminPages>>, self?: string): string | undefined {
+  return hrefsIn(value).find((h) => h.startsWith('/') && h !== self && !pages.some((p) => routePath(p.page.slug) === h));
+}
 
 /** Validates the whole page first, then stores drafts only for what really changed. */
 export async function savePage(fd: FormData): Promise<{ error?: string; ok?: string }> {
   const u = await requireUser('content.edit');
-  const p = await pageFields(fd);
+  const p = await pageOf(fd);
   if (!p) return { error: 'Unknown page.' };
-  let input: Record<string, unknown>;
-  try {
-    input = JSON.parse(String(fd.get('value') ?? '').slice(0, 400_000)) as Record<string, unknown>;
-  } catch {
-    return { error: 'The form could not be read. Reload the page and try again.' };
-  }
+  const input = readValue(fd);
+  if (!input) return { error: UNREADABLE };
   const todo: { key: string; value: unknown; live: unknown; draft: unknown }[] = [];
   for (const f of p.fields) {
-    const raw = input?.[f.name];
+    const raw = f.name === 'page' ? input : input[f.name];
     const r = validateOverride(p.brand, f.key, typeof raw === 'string' ? raw.trim() : raw);
     if (!r.ok) return { error: `${f.label ? `${f.label}: ` : ''}${r.error}` };
+    const dead = deadLink(r.value, p.pages, routePath(p.page.slug));
+    if (dead) return { error: `The page ${dead} does not exist. Choose another link.` };
     todo.push({ key: f.key, value: r.value, live: f.published ?? f.seed, draft: f.draft });
   }
+  const edited = destinToday();
   for (const t of todo) {
     if (sameValue(t.value, t.live)) {
       if (t.draft !== null) await discardDraft(actor(u), p.brand, t.key);
     } else if (!sameValue(t.value, t.draft)) {
-      const value = t.key.endsWith('.text') ? { ...(t.value as object), edited: destinToday() } : t.value;
+      const v = t.value as CustomPage;
+      const value = t.key.endsWith('.text') ? { ...(t.value as object), edited } : p.custom ? { ...v, text: { ...v.text, edited } } : t.value;
       const r = await saveDraft(actor(u), p.brand, t.key, value);
       if (!r.ok) return { error: r.error };
     }
@@ -187,7 +222,7 @@ export async function savePage(fd: FormData): Promise<{ error?: string; ok?: str
 
 export async function publishPage(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
   const u = await requireUser('content.publish');
-  const p = await pageFields(fd);
+  const p = await pageOf(fd);
   if (!p) return { error: 'Unknown page.' };
   const drafts = p.fields.filter((f) => f.draft !== null);
   for (const f of drafts) {
@@ -198,23 +233,94 @@ export async function publishPage(_: unknown, fd: FormData): Promise<{ error?: s
   redirect(p.url('published'));
 }
 
+/** The draft of a page that was never published is the page itself, so discarding it goes back to the list. */
 export async function discardPage(fd: FormData): Promise<void> {
   const u = await requireUser('content.edit');
-  const p = await pageFields(fd);
+  const p = await pageOf(fd);
   if (!p) return;
   for (const f of p.fields) if (f.draft !== null) await discardDraft(actor(u), p.brand, f.key);
-  redirect(p.url('discarded'));
+  redirect(p.custom && !p.published ? `/pages?brand=${p.brand}&done=deleted` : p.url('discarded'));
 }
 
+/** Own pages of the website: back to the original texts. Pages created here: delete (kept in content history). */
 export async function revertPage(fd: FormData): Promise<void> {
   const u = await requireUser('content.publish');
-  const p = await pageFields(fd);
+  const p = await pageOf(fd);
   if (!p) return;
   for (const f of p.fields) {
     if (f.draft !== null) await discardDraft(actor(u), p.brand, f.key);
     if (f.published !== null) await unpublish(actor(u), p.brand, f.key);
   }
-  redirect(p.url('reverted'));
+  redirect(p.custom ? `/pages?brand=${p.brand}&done=deleted` : p.url('reverted'));
+}
+
+export async function newPage(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  await requireUser('content.edit');
+  const brand = brandOf(fd);
+  const name = str(fd, 'name', 40);
+  const slug = str(fd, 'slug', 60).replace(/^\/+|\/+$/g, '');
+  if (!name) return { error: 'Enter the page name.' };
+  const problem = slugProblem(brand, slug) ?? ((await adminPages(brand)).some((p) => p.slug === slug) ? 'This address already belongs to a page.' : null);
+  if (problem) return { error: problem };
+  redirect(`/pages?brand=${brand}&page=${slug}&name=${encodeURIComponent(name)}`);
+}
+
+/* ---------------- Menu, buttons & labels, comparison ---------------- */
+
+const SITE_KINDS = ['menu', 'labels', 'compare'];
+async function siteField(fd: FormData) {
+  const brand = brandOf(fd);
+  const kind = str(fd, 'kind', 20);
+  if (!SITE_KINDS.includes(kind)) return null;
+  const key = `${kind}.${brand}`;
+  const row = (await overrideRows(brand)).get(key);
+  const seed: unknown = kind === 'menu' ? defaultMenu(brand) : kind === 'compare' ? defaultCompare(brand) : {};
+  return { brand, kind, key, seed, draft: row?.draft ?? null, published: row?.published ?? null, url: (done: string) => `/site?brand=${brand}&tab=${kind}&done=${done}&v=${Date.now()}` };
+}
+
+export async function saveSite(fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser('content.edit');
+  const f = await siteField(fd);
+  const input = readValue(fd);
+  if (!f || !input) return { error: UNREADABLE };
+  const r = validateOverride(f.brand, f.key, input);
+  if (!r.ok) return { error: r.error };
+  const dead = f.kind === 'menu' && deadLink(r.value, await adminPages(f.brand));
+  if (dead) return { error: `The page ${dead} does not exist. Choose another link.` };
+  if (sameValue(r.value, f.published ?? f.seed)) {
+    if (f.draft !== null) await discardDraft(actor(u), f.brand, f.key);
+  } else if (!sameValue(r.value, f.draft)) {
+    const s = await saveDraft(actor(u), f.brand, f.key, r.value);
+    if (!s.ok) return { error: s.error };
+  }
+  revalidatePath('/site');
+  return { ok: 'Draft saved. It is not public yet.' };
+}
+
+export async function publishSite(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser('content.publish');
+  const f = await siteField(fd);
+  if (!f) return { error: UNREADABLE };
+  const r = await publishDraft(actor(u), f.brand, f.key);
+  if (!r.ok) return { error: r.error };
+  redirect(f.url('published'));
+}
+
+export async function discardSite(fd: FormData): Promise<void> {
+  const u = await requireUser('content.edit');
+  const f = await siteField(fd);
+  if (!f) return;
+  if (f.draft !== null) await discardDraft(actor(u), f.brand, f.key);
+  redirect(f.url('discarded'));
+}
+
+export async function revertSite(fd: FormData): Promise<void> {
+  const u = await requireUser('content.publish');
+  const f = await siteField(fd);
+  if (!f) return;
+  if (f.draft !== null) await discardDraft(actor(u), f.brand, f.key);
+  if (f.published !== null) await unpublish(actor(u), f.brand, f.key);
+  redirect(f.url('reverted'));
 }
 
 /** Saves the structured indicative price table as a draft (validated server-side; publish is a separate owner step). */

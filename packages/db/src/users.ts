@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { query } from './client.ts';
+import { query, tx } from './client.ts';
 import { DUMMY_HASH, decryptSecret, encryptSecret, hashPassword, randomToken, sha256, verifyPassword, verifyTotp } from './crypto.ts';
 
 export type Role = 'owner' | 'editor' | 'viewer';
@@ -72,6 +72,40 @@ export async function setUserRole(id: string, role: Role): Promise<void> {
 export async function changePassword(id: string, password: string): Promise<void> {
   await query('UPDATE users SET password_hash=$2 WHERE id=$1', [id, await hashPassword(password)]);
   await query('DELETE FROM sessions WHERE user_id=$1', [id]);
+  await query('DELETE FROM password_resets WHERE user_id=$1', [id]);
+}
+
+/* ---------------- Forgotten password ---------------- */
+export const RESET_MINUTES = 30;
+
+/** A new link replaces the previous one. Returns null for unknown or disabled accounts (never tell the visitor). */
+export async function createPasswordReset(email: string): Promise<{ user: Pick<User, 'id' | 'email'>; token: string } | null> {
+  const user = (await query<{ id: string; email: string }>('SELECT id, email FROM users WHERE email=$1 AND disabled=false', [email.trim().toLowerCase()])).rows[0];
+  if (!user) return null;
+  const token = randomToken(32);
+  await query('DELETE FROM password_resets WHERE user_id=$1 OR expires_at < NOW(3)', [user.id]);
+  await query(`INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES ($1,$2, NOW(3) + INTERVAL ${RESET_MINUTES} MINUTE)`, [sha256(token), user.id]);
+  return { user, token };
+}
+
+const VALID_RESET = 'SELECT u.id, u.email FROM password_resets r JOIN users u ON u.id=r.user_id WHERE r.token_hash=$1 AND r.expires_at > NOW(3) AND u.disabled=false';
+
+export async function isPasswordResetValid(token: string): Promise<boolean> {
+  return token.length > 0 && token.length <= 100 && (await query(VALID_RESET, [sha256(token)])).rows.length === 1;
+}
+
+/** Uses the link once: sets the password, lifts a lock-out and signs the user out everywhere. Two-step verification stays on. */
+export async function resetPassword(token: string, password: string): Promise<Pick<User, 'id' | 'email'> | null> {
+  if (!token || token.length > 100) return null;
+  const hash = await hashPassword(password);
+  return tx(async (c) => {
+    const user = (await c.query<{ id: string; email: string }>(`${VALID_RESET} FOR UPDATE`, [sha256(token)])).rows[0];
+    if (!user) return null;
+    await c.query('DELETE FROM password_resets WHERE user_id=$1', [user.id]);
+    await c.query('UPDATE users SET password_hash=$2, failed_attempts=0, locked_until=NULL WHERE id=$1', [user.id, hash]);
+    await c.query('DELETE FROM sessions WHERE user_id=$1', [user.id]);
+    return user;
+  });
 }
 
 export type LoginResult = { ok: true; user: User; needsMfa: boolean } | { ok: false; reason: 'invalid' | 'locked' };

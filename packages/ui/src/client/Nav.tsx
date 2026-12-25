@@ -7,7 +7,7 @@ import type { NavGroup } from '@destin/core';
  * Primary navigation. Groups are native <details> disclosures, so they work without
  * JavaScript; JS adds single-open behaviour, Escape/outside-click closing and the mobile drawer.
  */
-export function Nav({ groups, extra }: { groups: NavGroup[]; extra: { href: string; label: string }[] }) {
+export function Nav({ groups, extra, openLabel, closeLabel }: { groups: NavGroup[]; extra: { href: string; label: string }[]; openLabel: string; closeLabel: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -60,12 +60,12 @@ export function Nav({ groups, extra }: { groups: NavGroup[]; extra: { href: stri
     <div className="nav" ref={ref} data-open={open || undefined}>
       <button ref={toggleRef} type="button" className="nav__toggle" aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpen((v) => !v)}>
         <span className="nav__toggle-bars" aria-hidden="true" />
-        <span>{open ? 'Close' : 'Menu'}</span>
+        <span>{open ? closeLabel : openLabel}</span>
       </button>
       <nav id="primary-nav" className="nav__panel" aria-label="Main">
         <ul className="nav__list">
-          {groups.map((g) => (
-            <li key={g.label} className="nav__group">
+          {groups.map((g, i) => (
+            <li key={i} className="nav__group">
               <details>
                 <summary>
                   {g.label}
@@ -73,7 +73,7 @@ export function Nav({ groups, extra }: { groups: NavGroup[]; extra: { href: stri
                 </summary>
                 <ul className="nav__menu">
                   {g.links.map((l) => (
-                    <li key={l.href}>
+                    <li key={l.href + l.label}>
                       <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                         {l.label}
                       </a>

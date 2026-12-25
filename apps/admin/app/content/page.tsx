@@ -1,4 +1,4 @@
-import { editableFields, FACT_STATUSES, resolveSite, type BrandId, type Fact } from '@destin/core';
+import { editableFields, FACT_STATUSES, STRUCTURED_KINDS, resolveSite, type BrandId, type Fact } from '@destin/core';
 import { can, listOverrides } from '@destin/db';
 import { requireUser } from '../../lib/auth';
 import { ActionForm } from '../forms';
@@ -17,7 +17,7 @@ export default async function Content({ searchParams }: { searchParams: Promise<
   const u = await requireUser('content.read');
   const sp = await searchParams;
   const brand: BrandId = sp.brand === 'rent-boats' ? 'rent-boats' : 'aloha';
-  const fields = editableFields(brand).filter((f) => f.kind !== 'price-table' && f.kind !== 'page-text');
+  const fields = editableFields(brand).filter((f) => f.kind !== 'price-table' && !STRUCTURED_KINDS.includes(f.kind));
   const groups = [...new Set(fields.map((f) => f.group))];
   const group = groups.includes(sp.group ?? '') ? sp.group! : groups[0]!;
   const rows = Object.fromEntries((await listOverrides(brand)).map((r) => [r.key, r]));

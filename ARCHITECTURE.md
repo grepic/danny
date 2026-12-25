@@ -44,6 +44,10 @@ in this codebase, and no purchase event is ever emitted.
 - Page copy: `packages/core/src/page-text.ts` derives an editable text model from the content files; one override per page
   (`page.<brand>.<slug>.text`) is validated against the page's layout and merged in `resolveSite`. If the layout changes in
   code, an old override is ignored (seed text shows) and the admin asks the editor to check and save again.
+- Other admin documents, one override each: `custom.<brand>.<slug>` (page created in the admin, `custom-page.ts`),
+  `menu.<brand>` (`menu.ts`), `labels.<brand>` (changed labels only, `labels.ts`), `compare.<brand>` (`compare.ts`).
+  `resolveSite` merges them and drops links to pages that are not public.
+- Password reset: `password_resets` keeps a SHA-256 of the token; links use `ADMIN_PUBLIC_URL`, never the request host.
 - MySQL/MariaDB schema in `packages/db/migrations/` (users, sessions, content_overrides + history, media_assets,
   media_slot_assignments, inquiries, mail_outbox, audit_log, rate_limits, signoffs).
 - Admin auth: scrypt (N=2^15) password hashes, lockout after 5 failures, per-IP login rate limit, session tokens

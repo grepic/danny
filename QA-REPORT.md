@@ -1,5 +1,11 @@
 # QA report — 2026-12-06 (local, production builds)
 
+## 1.3.0-rc.1 run (new pages, section order, menu, labels, forgotten password) — 2026-12-25
+Lint 0, typecheck clean, build 3/3, Vitest 82/82 on MariaDB 10.11 and MySQL 8.0. Playwright: full suite on MariaDB 182 passed / 1 skipped; admin + features (desktop) on MySQL 22 passed.
+New E2E coverage: create, preview, publish and delete a page; section and home page order; menu, labels, comparison table; restore originals; axe on every new screen; viewer read-only; password reset link (unknown address, single use, two-step verification kept).
+Default HTML of all 50 public pages compared with 1.2.0 (no database): no differences.
+Not tested: delivery through a real SMTP server (tests read the local mail sink).
+
 ## 1.2.0-rc.1 run (page text editor) — 2026-12-25
 Lint 0, typecheck clean, build 3/3, Vitest 70/70 on MariaDB 10.11 and MySQL 8.0. Playwright: full suite on MariaDB 181 passed / 1 skipped; admin spec on MySQL passed 3× in a row.
 The owner test now edits a page end to end (validation message, add + reorder a question, draft not public, preview, publish, HTML escaped, search, restore) with axe on the editor; viewer is read-only.

@@ -1,4 +1,4 @@
-import { destinToday, formatPhone, formatUsd, fromPrice, getBookingHandoff, isPriceTableVisible, getOperator, type PageContent, type Service, type ServiceKind } from '@destin/core';
+import { destinToday, fill, formatPhone, labelGroup, formatUsd, fromPrice, getBookingHandoff, isPriceTableVisible, getOperator, type PageContent, type Service, type ServiceKind } from '@destin/core';
 import { SaveButton, ShareButtons } from '../client/index.ts';
 import type { SiteData } from '../site.ts';
 import { Media } from './Media.tsx';
@@ -41,6 +41,7 @@ export function ServiceCard({ s, site, slot, headingLevel = 3 }: { s: Service; s
   const op = getOperator(s.operatorId);
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const cap = capacityText(s);
+  const t = labelGroup(site.labels, 'card');
   return (
     <article className="card">
       <Media slot={slot} media={site.media} sizes="(min-width: 900px) 33vw, 100vw" className="card__media" />
@@ -51,12 +52,12 @@ export function ServiceCard({ s, site, slot, headingLevel = 3 }: { s: Service; s
         </H>
         <p>{s.tagline}</p>
         <dl className="card__facts">
-          <div><dt>Capacity</dt><dd>{cap.value}</dd></div>
-          <div><dt>Price</dt><dd>Live rate at checkout</dd></div>
+          <div><dt>{t.capacity}</dt><dd>{cap.value}</dd></div>
+          <div><dt>{t.price}</dt><dd>{t.priceValue}</dd></div>
         </dl>
         <div className="card__foot">
-          <span className="textlink" aria-hidden="true">Explore details <Arrow /></span>
-          <SaveButton id={s.id} title={s.name} />
+          <span className="textlink" aria-hidden="true">{t.more} <Arrow /></span>
+          <SaveButton id={s.id} title={s.name} t={labelGroup(site.labels, 'link')} />
         </div>
       </div>
     </article>
@@ -73,50 +74,52 @@ export function BookingPanel({ serviceId, site }: { serviceId: ServiceKind; site
   const pricing = site.pricingNotes[serviceId];
   const pt = site.priceTables[serviceId];
   const from = isPriceTableVisible(pt, destinToday()) ? fromPrice(pt) : null;
+  const t = labelGroup(site.labels, 'book');
   return (
     <aside className="booking" aria-labelledby={`book-${serviceId}`} data-placement="booking-panel">
-      <p className="eyebrow">Book with the operator</p>
-      <h2 id={`book-${serviceId}`}>Check live availability</h2>
+      <p className="eyebrow">{t.eyebrow}</p>
+      <h2 id={`book-${serviceId}`}>{t.heading}</h2>
       <p className="booking__price">
-        {from !== null ? `Indicative rates from ${formatUsd(from)} — varies by season, weekend and holiday. Final price in checkout.` : pricing?.status === 'approved' && pricing.value ? pricing.value : 'Rates, fees and open dates are shown in the operator’s booking system.'}
+        {from !== null ? `Indicative rates from ${formatUsd(from)} — varies by season, weekend and holiday. Final price in checkout.` : pricing?.status === 'approved' && pricing.value ? pricing.value : t.noPrice}
       </p>
       {h.url ? (
         <a className="btn btn--block" href={h.url} target="_blank" rel="noopener noreferrer" data-track="booking_handoff" data-track-service-id={serviceId} data-track-operator={op.name} data-track-target-id={h.targetId}>
-          Check availability<span className="sr-only"> with {op.name} (opens FareHarbor in a new tab)</span> ↗
+          {t.button}<span className="sr-only"> with {op.name} (opens FareHarbor in a new tab)</span> ↗
         </a>
       ) : (
         <p className="note">Online booking links are temporarily disabled. Please call or send an enquiry.</p>
       )}
       <p className="note">{h.disclosure}</p>
       <div className="booking__alt">
-        {phone && <a className="btn btn--ghost btn--block" href={phone.href} data-operator={op.name}>Call {phone.display}</a>}
-        <a className="btn btn--ghost btn--block" href={`/plan/?service=${serviceId}`}>Plan date &amp; group first</a>
+        {phone && <a className="btn btn--ghost btn--block" href={phone.href} data-operator={op.name}>{fill(t.call!, { phone: phone.display })}</a>}
+        <a className="btn btn--ghost btn--block" href={`/plan/?service=${serviceId}`}>{t.plan}</a>
       </div>
       <div className="booking__social">
-        <SaveButton id={s.id} title={s.name} />
-        <ShareButtons title={s.name} serviceId={s.id} />
+        <SaveButton id={s.id} title={s.name} t={labelGroup(site.labels, 'link')} />
+        <ShareButtons title={s.name} serviceId={s.id} t={labelGroup(site.labels, 'link')} />
       </div>
     </aside>
   );
 }
 
-export function ServiceFacts({ s }: { s: Service }) {
+export function ServiceFacts({ s, site }: { s: Service; site: SiteData }) {
+  const t = labelGroup(site.labels, 'facts') as Record<string, string>;
   const op = getOperator(s.operatorId);
   const cap = capacityText(s);
   const rows: [string, string][] = [
-    ['Activity', s.name],
-    ['Operator', op.name],
-    ['Departure', s.departure.value ? `${s.departure.value}${s.departure.status === 'approved' ? '' : ' (confirm at booking)'}` : 'Confirm at booking'],
-    ['Published capacity', cap.value],
-    ['Durations', s.durations.status === 'approved' && s.durations.value ? s.durations.value.join(', ') : 'Shown in the booking system'],
-    ['Price', 'Live rate in the operator’s checkout'],
+    [t.activity!, s.name],
+    [t.operator!, op.name],
+    [t.departure!, s.departure.value ? `${s.departure.value}${s.departure.status === 'approved' ? '' : ' (confirm at booking)'}` : 'Confirm at booking'],
+    [t.capacity!, cap.value],
+    [t.durations!, s.durations.status === 'approved' && s.durations.value ? s.durations.value.join(', ') : t.durationsValue!],
+    [t.price!, t.priceValue!],
   ];
-  if (s.inclusions.value) rows.push(['Published inclusions', `${s.inclusions.value.join(', ')}${s.inclusions.status === 'approved' ? '' : '*'}`]);
+  if (s.inclusions.value) rows.push([t.inclusions!, `${s.inclusions.value.join(', ')}${s.inclusions.status === 'approved' ? '' : '*'}`]);
   return (
     <div className="facts">
       <dl>
-        {rows.map(([k, v]) => (
-          <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+        {rows.map(([k, v], i) => (
+          <div key={i}><dt>{k}</dt><dd>{v}</dd></div>
         ))}
       </dl>
       {(cap.note || s.inclusions.note) && (

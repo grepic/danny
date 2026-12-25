@@ -111,10 +111,10 @@ export function ConsentManager({ ga4Id, crossDomains, initialConsent }: Props) {
   );
 }
 
-export function ConsentButton() {
+export function ConsentButton({ label }: { label: string }) {
   return (
     <button type="button" className="linkbtn" onClick={() => document.dispatchEvent(new Event('destin:open-consent'))}>
-      Cookie preferences
+      {label}
     </button>
   );
 }

@@ -38,6 +38,13 @@ export const alohaPages: PageContent[] = [
       { key: 'slowHeading', label: 'Local perspective – heading', text: 'Out here, time slows down.' },
       { key: 'slowBody', label: 'Local perspective – text', text: 'Make space for the things that matter: turquoise water, good company and a day away from the ordinary.' },
     ],
+    parts: [
+      { key: 'planner', label: 'Quick trip planner' },
+      { key: 'day', label: 'Boats and Crab Island cards' },
+      { key: 'dine', label: 'Boat & Dine feature' },
+      { key: 'slow', label: 'Crab Island story' },
+      { key: 'sections', label: 'Sections edited below' },
+    ],
     sections: [
       {
         type: 'cards',

@@ -53,6 +53,15 @@ export const rentBoatsPages: PageContent[] = [
       { key: 'a3', label: 'Answer 3', text: 'Yes — in each operator’s FareHarbor booking page. We don’t publish unconfirmed prices.' },
       { key: 'ctaHeading', label: 'Closing banner – heading', text: 'See you on the water.' },
     ],
+    parts: [
+      { key: 'planner', label: 'Quick trip planner' },
+      { key: 'collection', label: 'Boat cards' },
+      { key: 'crab', label: 'Crab Island feature' },
+      { key: 'steps', label: 'How it works – three steps' },
+      { key: 'dine', label: 'Dining and questions' },
+      { key: 'sections', label: 'Sections edited below' },
+      { key: 'cta', label: 'Large closing banner' },
+    ],
     sections: [
       {
         type: 'cards',

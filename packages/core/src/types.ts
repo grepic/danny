@@ -173,7 +173,7 @@ export type Section =
   | { type: 'faq'; eyebrow?: string; heading: string; intro?: string; items: { q: string; a: string }[] }
   | { type: 'local'; eyebrow?: string; heading: string; body: string; links?: LinkItem[] }
   | { type: 'prose'; heading: string; body: string[] }
-  | { type: 'resources'; eyebrow?: string; heading: string; body: string[]; links: LinkItem[] }
+  | { type: 'resources'; eyebrow?: string; heading: string; body: string[]; links?: LinkItem[] }
   | { type: 'checklist'; eyebrow?: string; heading: string; intro?: string; items: string[] }
   | { type: 'cost-split'; heading: string; intro: string }
   | { type: 'map'; heading: string; intro: string }
@@ -184,6 +184,13 @@ export interface TextBlock {
   key: string;
   label: string;
   text: string;
+}
+
+/** A fixed layout part of a page (home page) that the admin can reorder or hide. */
+export interface PagePart {
+  key: string;
+  label: string;
+  hidden?: boolean;
 }
 
 export interface PageContent {
@@ -205,6 +212,10 @@ export interface PageContent {
   sections: Section[];
   /** Texts of the page's fixed layout parts (hero slogan, home page features …). */
   blocks?: TextBlock[];
+  /** Order of the layout parts below the hero; the part "sections" stands for `sections`. */
+  parts?: PagePart[];
+  /** Created in the admin (not part of the content files). */
+  custom?: boolean;
   ogImage: string;
   ogImageAlt: string;
   /** Last substantive content review (ISO date). */

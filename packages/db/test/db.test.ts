@@ -56,6 +56,31 @@ d('database integration (TEST_DATABASE_URL)', () => {
     expect((await db.authenticate(u.email, 'another long password')).ok).toBe(false);
   });
 
+  it('resets a forgotten password once, with a link stored only as a hash', async () => {
+    const u = await db.createUser({ email: 'forgot@test.dev', name: 'F', role: 'editor', password: 'old-password-123' });
+    const session = await db.createSession(u.id, true, null);
+    for (let i = 0; i < 5; i++) await db.authenticate(u.email, 'wrong');
+    expect(await db.createPasswordReset('nobody@test.dev')).toBeNull();
+    const first = (await db.createPasswordReset(' Forgot@Test.dev '))!;
+    const second = (await db.createPasswordReset(u.email))!;
+    expect(JSON.stringify((await db.query('SELECT * FROM password_resets')).rows)).not.toContain(second.token);
+    expect(await db.isPasswordResetValid(first.token)).toBe(false); // replaced by the newer link
+    expect(await db.isPasswordResetValid(second.token)).toBe(true);
+    const both = await Promise.all([db.resetPassword(second.token, 'new-password-123'), db.resetPassword(second.token, 'new-password-456')]);
+    expect(both.filter(Boolean)).toHaveLength(1);
+    expect(await db.getSession(session)).toBeNull();
+    const pw = both[0] ? 'new-password-123' : 'new-password-456';
+    expect(await db.authenticate(u.email, pw)).toMatchObject({ ok: true }); // lock-out lifted
+    expect(await db.authenticate(u.email, 'old-password-123')).toMatchObject({ ok: false });
+    const late = (await db.createPasswordReset(u.email))!;
+    await db.query('UPDATE password_resets SET expires_at = NOW(3) - INTERVAL 1 SECOND');
+    expect(await db.resetPassword(late.token, 'new-password-789')).toBeNull();
+    const off = (await db.createPasswordReset(u.email))!;
+    await db.setUserDisabled(u.id, true);
+    expect(await db.resetPassword(off.token, 'new-password-789')).toBeNull();
+    expect(await db.createPasswordReset(u.email)).toBeNull();
+  });
+
   it('enforces the RBAC matrix', () => {
     expect(db.can('owner', 'content.publish')).toBe(true);
     expect(db.can('editor', 'content.publish')).toBe(false);
@@ -124,7 +149,7 @@ d('database integration (TEST_DATABASE_URL)', () => {
     expect((await db.getSignoffs())['rb']).toBeUndefined();
     expect(await db.migrate()).toEqual([]);
     await db.query('DELETE FROM schema_migrations');
-    expect(await db.migrate()).toEqual(['001_init.sql']);
+    expect(await db.migrate()).toEqual(['001_init.sql', '002_password_resets.sql']);
   });
 
   it('rejects expired sessions and sessions of disabled users', async () => {

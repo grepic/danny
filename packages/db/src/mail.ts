@@ -35,6 +35,20 @@ export async function deliverInternal(recipient: string, subject: string, body: 
   return 'failed';
 }
 
+export const RESET_SUBJECT = 'Reset your Destin admin password';
+
+/** Link to the admin for e-mails. Configured, never taken from the request, so a forged Host header cannot redirect a reset link. */
+export function adminUrl(): string | null {
+  const url = process.env.ADMIN_PUBLIC_URL || (process.env.DEPLOY_ENV === 'production' ? '' : 'http://localhost:3010');
+  return url ? url.replace(/\/+$/, '') : null;
+}
+
+export function resetLink(token: string): string {
+  const base = adminUrl();
+  if (!base) throw new Error('ADMIN_PUBLIC_URL is not set');
+  return `${base}/login/reset?token=${encodeURIComponent(token)}`;
+}
+
 export async function listOutbox(limit = 50): Promise<{ id: string; created_at: Date; mode: string; recipient: string; subject: string; body: string; status: string }[]> {
   return (await query('SELECT id, created_at, mode, recipient, subject, body, status FROM mail_outbox ORDER BY created_at DESC LIMIT ' + Math.max(1, Math.trunc(limit)))).rows as never;
 }
