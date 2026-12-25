@@ -41,6 +41,9 @@ FareHarbor URLs can ever be linked (override URLs must match the registry exactl
 in this codebase, and no purchase event is ever emitted.
 
 ## Data & security
+- Page copy: `packages/core/src/page-text.ts` derives an editable text model from the content files; one override per page
+  (`page.<brand>.<slug>.text`) is validated against the page's layout and merged in `resolveSite`. If the layout changes in
+  code, an old override is ignored (seed text shows) and the admin asks the editor to check and save again.
 - MySQL/MariaDB schema in `packages/db/migrations/` (users, sessions, content_overrides + history, media_assets,
   media_slot_assignments, inquiries, mail_outbox, audit_log, rate_limits, signoffs).
 - Admin auth: scrypt (N=2^15) password hashes, lockout after 5 failures, per-IP login rate limit, session tokens

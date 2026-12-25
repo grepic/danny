@@ -27,22 +27,21 @@ function sectionText(s: Section): string {
     case 'cost-split':
     case 'map':
       return `${s.heading} ${s.intro}`;
-    case 'feature':
-      return `${s.heading} ${s.body}`;
-    default:
+    case 'planner-cta':
       return '';
   }
 }
 
-export function buildSearchIndex(brand: BrandId): SearchDoc[] {
-  return getPages(brand)
+/** Pass the resolved pages so edited copy is searchable and hidden pages are not. */
+export function buildSearchIndex(brand: BrandId, pages: PageContent[] = getPages(brand)): SearchDoc[] {
+  return pages
     .filter((p) => p.indexing !== 'private' && p.kind !== 'search')
     .map((p) => ({
       path: routePath(p.slug),
       title: p.breadcrumb === 'Home' ? 'Home' : p.breadcrumb,
       heading: p.h1,
       description: p.description,
-      text: [p.lead ?? '', ...(p.keywords ?? []), ...p.sections.map(sectionText)].join(' '),
+      text: [p.lead ?? '', ...(p.keywords ?? []), ...(p.blocks ?? []).map((b) => b.text.replace(/\*/g, '')), ...p.sections.map(sectionText)].join(' '),
       kind: p.kind,
     }));
 }

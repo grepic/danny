@@ -1,5 +1,11 @@
 # QA report — 2026-12-06 (local, production builds)
 
+## 1.2.0-rc.1 run (page text editor) — 2026-12-25
+Lint 0, typecheck clean, build 3/3, Vitest 70/70 on MariaDB 10.11 and MySQL 8.0. Playwright: full suite on MariaDB 181 passed / 1 skipped; admin spec on MySQL passed 3× in a row.
+The owner test now edits a page end to end (validation message, add + reorder a question, draft not public, preview, publish, HTML escaped, search, restore) with axe on the editor; viewer is read-only.
+HTML of all 50 public pages (no database) compared before/after moving copy out of components: no differences.
+One earlier full run failed on `document-title`: Next.js briefly re-renders `<head>` after a server action; the test now waits for the title before running axe.
+
 ## 1.1.0-rc.1 run (MySQL / MariaDB) — 2026-12-24
 Both servers ran with a deliberately awkward setup (server time zone +05:00, empty `sql_mode`).
 | Check | MariaDB 10.11.14 | MySQL 8.0.46 |

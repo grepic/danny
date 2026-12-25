@@ -82,7 +82,7 @@ export function Checklist({ heading, intro, eyebrow, items, storageKey }: { head
       </div>
       <ul>
         {items.map((it, i) => (
-          <li key={it}>
+          <li key={i}>
             <label>
               <input type="checkbox" checked={done[i] ?? false} onChange={() => update(done.map((d, j) => (j === i ? !d : d)))} />
               <span>{it}</span>

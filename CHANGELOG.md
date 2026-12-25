@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0-rc.1 — page text editor in the admin (2026-12-25)
+- **New admin page “Pages”**: headings, introductions, cards, steps, FAQ, checklists, paragraphs, home page slogans and the SEO title/description of every page (23 Aloha, 25 Rent Boats). List items can be added, removed and reordered. One draft → preview → owner publish per page; “Restore original texts”.
+- Home, contact, gallery and planner-banner copy moved from components into `packages/core/src/content` (`blocks`). Rendered HTML of all 50 pages compared before/after: identical.
+- Site search, FAQ structured data and sitemap `lastmod` now follow the edited texts; pages of hidden services no longer appear in the sitemap.
+- Texts are plain text (HTML is escaped); item links may only point to pages of the same site or links already on that page.
+- Services: the short text on boat cards is editable (Content → Services).
+- Not editable: page list, order and type of sections, menus, button and form labels, comparison table rows, link labels.
+
 ## 1.1.0-rc.1 — MySQL / MariaDB instead of PostgreSQL (2026-12-24)
 - **Database is now MySQL 8 / MariaDB 10.6+** (hosting databases, phpMyAdmin). `pg` replaced by `mysql2`; schema, queries, migrations, installer (`--create-db`, `--db-url mysql://…`), docker-compose (MariaDB 11.4) and backup script converted. `POSTGRES_PASSWORD` is now `DB_PASSWORD`.
 - Every connection forces UTC and strict SQL mode, so host defaults cannot shift dates or silently cut text. JSON is stored as validated LONGTEXT.

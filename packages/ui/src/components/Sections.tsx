@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { LinkItem, Section } from '@destin/core';
 import { Checklist, CostSplit, MapLoader } from '../client/index.ts';
 import type { SiteData } from '../site.ts';
@@ -17,6 +18,16 @@ export function SmartLink({ href, children, className, track }: { href: string; 
       {ext && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   );
+}
+
+/** Plain text with line breaks; *words* become emphasis unless `plain`. Never interprets HTML. */
+export function Rich({ text, plain }: { text: string; plain?: boolean }) {
+  return text.split('\n').map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br />}
+      {plain ? line : line.split(/\*([^*]+)\*/).map((part, j) => (j % 2 ? <em key={j}>{part}</em> : part))}
+    </Fragment>
+  ));
 }
 
 function LinkRow({ links }: { links?: LinkItem[] }) {
@@ -48,11 +59,11 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
             {section.intro && <p className="section-head__intro">{section.intro}</p>}
           </div>
           <ol className={`tiles tiles--${Math.min(section.items.length, 4)}`}>
-            {section.items.map((it) => (
-              <li className="tile" key={it.title}>
+            {section.items.map((it, i) => (
+              <li className="tile" key={i}>
                 {it.kicker && <span className="tile__kicker" aria-hidden="true">{it.kicker}</span>}
                 <h3>{it.title}</h3>
-                <p>{it.body}</p>
+                <p><Rich text={it.body} plain /></p>
                 {it.href && <SmartLink href={it.href} className="textlink">Learn more <Arrow /></SmartLink>}
               </li>
             ))}
@@ -66,11 +77,11 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
           {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
           <h2 id={hid} className="display">{section.heading}</h2>
           <ol className="steps">
-            {section.items.map((it) => (
-              <li className="step" key={it.title}>
+            {section.items.map((it, i) => (
+              <li className="step" key={i}>
                 <span className="step__num">{it.kicker}</span>
                 <h3>{it.title}</h3>
-                <p>{it.body}</p>
+                <p><Rich text={it.body} plain /></p>
                 {it.href && <SmartLink href={it.href} className="textlink">{isExternal(it.href) ? 'Visit website' : 'Details'} <Arrow /></SmartLink>}
               </li>
             ))}
@@ -88,10 +99,10 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
             {section.intro && <p className="section-head__intro">{section.intro}</p>}
           </div>
           <div className="faq__list">
-            {section.items.map((it) => (
-              <details key={it.q}>
+            {section.items.map((it, i) => (
+              <details key={i}>
                 <summary><span>{it.q}</span></summary>
-                <p>{it.a}</p>
+                <p><Rich text={it.a} plain /></p>
               </details>
             ))}
           </div>
@@ -103,7 +114,7 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
           <div className="local">
             {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
             <h2 id={hid}>{section.heading}</h2>
-            <p>{section.body}</p>
+            <p><Rich text={section.body} plain /></p>
             <LinkRow links={section.links} />
           </div>
         </section>
@@ -112,7 +123,7 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
       return (
         <section className="prose__block" aria-labelledby={hid}>
           <h2 id={hid}>{section.heading}</h2>
-          {section.body.map((p) => <p key={p}>{p}</p>)}
+          {section.body.map((p, i) => <p key={i}><Rich text={p} plain /></p>)}
         </section>
       );
     case 'resources':
@@ -121,7 +132,7 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
           <div className="panel">
             {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
             <h2 id={hid}>{section.heading}</h2>
-            {section.body.map((p) => <p key={p}>{p}</p>)}
+            {section.body.map((p, i) => <p key={i}><Rich text={p} plain /></p>)}
             <LinkRow links={section.links} />
           </div>
         </section>
@@ -163,16 +174,14 @@ export function SectionView({ section, site, pageSlug, index }: { section: Secti
         </section>
       );
     }
-    case 'feature':
-      return null;
     case 'planner-cta':
       return (
         <section className="section wrap" aria-labelledby={hid}>
           <div className="cta-band">
             <div>
-              <p className="eyebrow">Plan before you book</p>
-              <h2 id={hid}>Make the day yours.</h2>
-              <p>Check your date and group against the published limits, review any quote, then continue to the operator.</p>
+              {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
+              <h2 id={hid}>{section.heading}</h2>
+              <p><Rich text={section.body} plain /></p>
             </div>
             <a className="btn" href="/plan/">Open trip planner <span aria-hidden="true">→</span></a>
           </div>

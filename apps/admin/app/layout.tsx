@@ -14,6 +14,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const links: [string, string, boolean][] = u
     ? [
         ['/', 'Dashboard', true],
+        ['/pages', 'Pages', can(u.role, 'content.read')],
         ['/content', 'Content', can(u.role, 'content.read')],
         ['/pricing', 'Pricing', can(u.role, 'content.read')],
         ['/media', 'Media', can(u.role, 'media.upload')],

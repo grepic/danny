@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { draftMode } from 'next/headers';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { MIN_FORM_FILL_MS, destinToday, flattenZodErrors, getRuntimeConfig, inquirySchema, INQUIRY_TOPIC_LABELS, robotsTxt, sitemapEntries, type BrandId } from '@destin/core';
+import { getSiteData } from './site.ts';
 import { createInquiry, deliverInternal, hasDatabase, isPublicAsset, keyedHash, mailMode, rateLimit, readVariant, setDeliveryStatus } from '@destin/db';
 
 const MAX_BODY = 24 * 1024;
@@ -152,11 +153,11 @@ function xmlEscape(s: string) {
 }
 
 export function createSitemapHandler(brand: BrandId) {
-  return function GET() {
+  return async function GET() {
     const cfg = getRuntimeConfig(brand);
     // Fail closed: no public sitemap until the release gate passes and indexing is approved.
     if (!cfg.indexingEnabled) return new NextResponse('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
-    const urls = sitemapEntries(brand, cfg)
+    const urls = sitemapEntries(brand, cfg, (await getSiteData(brand)).pages)
       .map((e) => `  <url><loc>${xmlEscape(e.url)}</loc><lastmod>${e.lastModified}</lastmod></url>`)
       .join('\n');
     return new NextResponse(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, {

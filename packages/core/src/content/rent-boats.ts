@@ -1,5 +1,5 @@
 import type { PageContent } from '../types.ts';
-import { REVIEWED, bookingFaq, conditionsResources, legalPage, officialBoatingResources, SAFETY_VIDEO } from './shared.ts';
+import { REVIEWED, bookingFaq, conditionsResources, legalPage, officialBoatingResources, plannerCta, SAFETY_VIDEO } from './shared.ts';
 
 const B = 'Rent Boats Destin FL';
 const og = (s: string) => `/assets/og/${s}.jpg`;
@@ -21,6 +21,38 @@ export const rentBoatsPages: PageContent[] = [
     ogImageAlt: 'Rent Boats Destin FL — Boat rentals in Destin, Florida',
     reviewed: REVIEWED,
     keywords: ['boat rental', 'Destin', 'pontoon', 'waterslide', 'fishing charter', 'Crab Island'],
+    blocks: [
+      { key: 'slogan', label: 'Large slogan (the *marked* words are coloured)', text: 'Go beyond the *shore.*' },
+      { key: 'collectionEyebrow', label: 'Experiences – small heading', text: '01 / The collection' },
+      { key: 'collectionHeading', label: 'Experiences – heading', text: 'Three ways to *get out there.*' },
+      { key: 'collectionIntro', label: 'Experiences – introduction', text: 'Choose the experience first. Each named operator handles its own booking, conditions and departure details.' },
+      { key: 'crabEyebrow', label: 'Crab Island – small heading', text: '02 / Destination' },
+      { key: 'crabHeading', label: 'Crab Island – heading', text: 'Meet me at Crab Island.' },
+      { key: 'crabBody', label: 'Crab Island – text', text: 'Compare a pontoon and a slide boat for the sandbar, check local conditions and confirm the details with your operator.' },
+      { key: 'stepsEyebrow', label: 'Steps – small heading', text: '03 / Your day, made simple' },
+      { key: 'stepsHeading', label: 'Steps – heading', text: 'Less planning.\n*More water.*' },
+      { key: 'step1Label', label: 'Step 1 – label', text: '01 / Explore' },
+      { key: 'step1Title', label: 'Step 1 – title', text: 'Choose your experience.' },
+      { key: 'step1Body', label: 'Step 1 – text', text: 'Pick a pontoon, waterslide boat or fishing charter.' },
+      { key: 'step2Label', label: 'Step 2 – label', text: '02 / Confirm' },
+      { key: 'step2Title', label: 'Step 2 – title', text: 'Book with the operator.' },
+      { key: 'step2Body', label: 'Step 2 – text', text: 'Check live prices, availability, capacity and terms before paying.' },
+      { key: 'step3Label', label: 'Step 3 – label', text: '03 / Arrive' },
+      { key: 'step3Title', label: 'Step 3 – title', text: 'Meet at the harbor.' },
+      { key: 'step3Body', label: 'Step 3 – text', text: 'Confirm the departure point and arrival instructions with your provider.' },
+      { key: 'dineEyebrow', label: 'Dining – small heading', text: '04 / Beyond the boat' },
+      { key: 'dineHeading', label: 'Dining – heading', text: 'Water by day.\nDine by sunset.' },
+      { key: 'dineBody', label: 'Dining – text', text: 'Explore waterfront dining at Marina Cafe after your day on the water. Independent reservations apply.' },
+      { key: 'faqEyebrow', label: 'Questions – small heading', text: '05 / Good to know' },
+      { key: 'faqHeading', label: 'Questions – heading', text: 'Before you go.' },
+      { key: 'q1', label: 'Question 1', text: 'How many people can join?' },
+      { key: 'a1', label: 'Answer 1', text: 'Published maximums are up to 12 (Aloha pontoon) and up to 14 (Double Fun). Fishing limits depend on the charter. Confirm for your boat.' },
+      { key: 'q2', label: 'Question 2', text: 'Where do we meet?' },
+      { key: 'a2', label: 'Answer 2', text: 'Each operator sets its own departure point; your confirmation names the dock.' },
+      { key: 'q3', label: 'Question 3', text: 'Can I see prices and availability?' },
+      { key: 'a3', label: 'Answer 3', text: 'Yes — in each operator’s FareHarbor booking page. We don’t publish unconfirmed prices.' },
+      { key: 'ctaHeading', label: 'Closing banner – heading', text: 'See you on the water.' },
+    ],
     sections: [
       {
         type: 'cards',
@@ -111,7 +143,7 @@ export const rentBoatsPages: PageContent[] = [
           { href: '/crab-island/', label: 'Crab Island' },
         ],
       },
-      { type: 'planner-cta' },
+      plannerCta,
       {
         type: 'local',
         eyebrow: 'Useful local information',
@@ -153,7 +185,7 @@ export const rentBoatsPages: PageContent[] = [
           { href: '/arrival/', label: 'Departure points' },
         ],
       },
-      { type: 'planner-cta' },
+      plannerCta,
       {
         type: 'local',
         eyebrow: 'Useful local information',
@@ -195,7 +227,7 @@ export const rentBoatsPages: PageContent[] = [
           { href: '/contact/', label: 'Contact' },
         ],
       },
-      { type: 'planner-cta' },
+      plannerCta,
       {
         type: 'local',
         eyebrow: 'Useful local information',
@@ -491,6 +523,10 @@ export const rentBoatsPages: PageContent[] = [
     ogImage: og('gallery'),
     ogImageAlt: 'Rent Boats Destin FL — Gallery',
     reviewed: REVIEWED,
+    blocks: [
+      { key: 'emptyHeading', label: 'Shown while there are no photos – heading', text: 'Original photography is on its way.' },
+      { key: 'emptyBody', label: 'Shown while there are no photos – text', text: 'We only publish photos of the operators’ own boats and departure points, with written permission. The first approved images will appear here — until then, nothing on this site is a stock or AI image.' },
+    ],
     sections: [
       {
         type: 'local',
@@ -612,6 +648,11 @@ export const rentBoatsPages: PageContent[] = [
     ogImage: og('contact'),
     ogImageAlt: 'Rent Boats Destin FL — Contact',
     reviewed: REVIEWED,
+    blocks: [
+      { key: 'teamEyebrow', label: 'Contact card – small heading', text: 'Destin Harbor' },
+      { key: 'teamHeading', label: 'Contact card – heading', text: 'Talk to the team' },
+      { key: 'formHeading', label: 'Form – heading', text: 'Send an enquiry' },
+    ],
     sections: [
       {
         type: 'cards',

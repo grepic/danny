@@ -1,10 +1,10 @@
 'use server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { brands, findField, parsePriceTableForm, REQUIRED_SIGNOFFS, type BrandId } from '@destin/core';
+import { brands, destinToday, findField, getPages, getPageText, pageTextKey, validateOverride, parsePriceTableForm, REQUIRED_SIGNOFFS, type BrandId } from '@destin/core';
 import {
   assignSlot, audit, authenticate, changePassword, createSession, createUser, deleteAsset, deleteInquiry, deleteSession, discardDraft,
-  enableTotp, generateTotpSecret, getSession, keyedHash, publishDraft, rateLimit, recordSignoff, restoreBackup, revokeSignoff,
+  enableTotp, listOverrides, generateTotpSecret, getSession, keyedHash, publishDraft, rateLimit, recordSignoff, restoreBackup, revokeSignoff,
   saveDraft, setPendingTotp, setRights, setUserDisabled, setUserRole, unpublish, updateAssetMeta, updateInquiry, uploadAsset, verifyUserTotp,
   type InquiryStatus, type Role,
 } from '@destin/db';
@@ -98,6 +98,9 @@ function parseFieldValue(brand: BrandId, key: string, fd: FormData): unknown {
       const value = raw === '' ? null : f.kind === 'fact-number' ? Number(raw) : raw;
       return { value, status, ...(str(fd, 'source') ? { source: str(fd, 'source', 300) } : {}), ...(str(fd, 'note') ? { note: str(fd, 'note', 500) } : {}) };
     }
+    case 'page-text':
+    case 'price-table':
+      return undefined; // edited on their own pages
     default:
       return str(fd, 'value', 500);
   }
@@ -128,6 +131,90 @@ export async function revertContent(fd: FormData): Promise<void> {
   const u = await requireUser('content.publish');
   await unpublish(actor(u), brandOf(fd), str(fd, 'key', 200));
   revalidatePath('/content');
+}
+
+/** One page = three stored fields: page texts, SEO title, meta description. */
+async function pageFields(fd: FormData) {
+  const brand = brandOf(fd);
+  const slug = str(fd, 'page', 60);
+  const page = getPages(brand).find((p) => (p.slug || 'home') === slug && p.indexing !== 'private');
+  if (!page) return null;
+  const rows = new Map((await listOverrides(brand)).map((r) => [r.key, r]));
+  const fields = [
+    { name: 'title' as const, key: `page.${brand}.${slug}.title`, label: 'SEO title', seed: page.title as unknown },
+    { name: 'description' as const, key: `page.${brand}.${slug}.description`, label: 'Meta description', seed: page.description as unknown },
+    { name: 'text' as const, key: pageTextKey(brand, page), label: '', seed: getPageText(page) as unknown },
+  ].map((f) => ({ ...f, draft: rows.get(f.key)?.draft ?? null, published: rows.get(f.key)?.published ?? null }));
+  return { brand, slug, fields, url: (done: string) => `/pages?brand=${brand}&page=${slug}&done=${done}&v=${Date.now()}` };
+}
+
+/** Compare values ignoring the edit date. */
+const sameValue = (a: unknown, b: unknown) => {
+  const s = (x: unknown) => JSON.stringify(x, (k, v) => (k === 'edited' ? undefined : v));
+  return s(a) === s(b);
+};
+
+/** Validates the whole page first, then stores drafts only for what really changed. */
+export async function savePage(fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser('content.edit');
+  const p = await pageFields(fd);
+  if (!p) return { error: 'Unknown page.' };
+  let input: Record<string, unknown>;
+  try {
+    input = JSON.parse(String(fd.get('value') ?? '').slice(0, 400_000)) as Record<string, unknown>;
+  } catch {
+    return { error: 'The form could not be read. Reload the page and try again.' };
+  }
+  const todo: { key: string; value: unknown; live: unknown; draft: unknown }[] = [];
+  for (const f of p.fields) {
+    const raw = input?.[f.name];
+    const r = validateOverride(p.brand, f.key, typeof raw === 'string' ? raw.trim() : raw);
+    if (!r.ok) return { error: `${f.label ? `${f.label}: ` : ''}${r.error}` };
+    todo.push({ key: f.key, value: r.value, live: f.published ?? f.seed, draft: f.draft });
+  }
+  for (const t of todo) {
+    if (sameValue(t.value, t.live)) {
+      if (t.draft !== null) await discardDraft(actor(u), p.brand, t.key);
+    } else if (!sameValue(t.value, t.draft)) {
+      const value = t.key.endsWith('.text') ? { ...(t.value as object), edited: destinToday() } : t.value;
+      const r = await saveDraft(actor(u), p.brand, t.key, value);
+      if (!r.ok) return { error: r.error };
+    }
+  }
+  revalidatePath('/pages');
+  return { ok: 'Draft saved. It is not public yet.' };
+}
+
+export async function publishPage(_: unknown, fd: FormData): Promise<{ error?: string; ok?: string }> {
+  const u = await requireUser('content.publish');
+  const p = await pageFields(fd);
+  if (!p) return { error: 'Unknown page.' };
+  const drafts = p.fields.filter((f) => f.draft !== null);
+  for (const f of drafts) {
+    const r = validateOverride(p.brand, f.key, f.draft);
+    if (!r.ok) return { error: `${f.label ? `${f.label}: ` : ''}${r.error}` };
+  }
+  for (const f of drafts) await publishDraft(actor(u), p.brand, f.key);
+  redirect(p.url('published'));
+}
+
+export async function discardPage(fd: FormData): Promise<void> {
+  const u = await requireUser('content.edit');
+  const p = await pageFields(fd);
+  if (!p) return;
+  for (const f of p.fields) if (f.draft !== null) await discardDraft(actor(u), p.brand, f.key);
+  redirect(p.url('discarded'));
+}
+
+export async function revertPage(fd: FormData): Promise<void> {
+  const u = await requireUser('content.publish');
+  const p = await pageFields(fd);
+  if (!p) return;
+  for (const f of p.fields) {
+    if (f.draft !== null) await discardDraft(actor(u), p.brand, f.key);
+    if (f.published !== null) await unpublish(actor(u), p.brand, f.key);
+  }
+  redirect(p.url('reverted'));
 }
 
 /** Saves the structured indicative price table as a draft (validated server-side; publish is a separate owner step). */

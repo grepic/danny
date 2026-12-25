@@ -177,8 +177,14 @@ export type Section =
   | { type: 'checklist'; eyebrow?: string; heading: string; intro?: string; items: string[] }
   | { type: 'cost-split'; heading: string; intro: string }
   | { type: 'map'; heading: string; intro: string }
-  | { type: 'feature'; eyebrow: string; heading: string; body: string; cta: LinkItem; mediaSlot?: string }
-  | { type: 'planner-cta' };
+  | { type: 'planner-cta'; eyebrow?: string; heading: string; body: string };
+
+/** A text that belongs to a fixed layout position. A line break in `text` is kept; *asterisks* mark emphasised words. */
+export interface TextBlock {
+  key: string;
+  label: string;
+  text: string;
+}
 
 export interface PageContent {
   slug: string; // '' for home
@@ -197,6 +203,8 @@ export interface PageContent {
   heroSlot?: string;
   primaryCta?: LinkItem;
   sections: Section[];
+  /** Texts of the page's fixed layout parts (hero slogan, home page features …). */
+  blocks?: TextBlock[];
   ogImage: string;
   ogImageAlt: string;
   /** Last substantive content review (ISO date). */

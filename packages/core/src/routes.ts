@@ -35,8 +35,8 @@ export function isRoutePublic(page: PageContent, cfg: Pick<RuntimeConfig, 'desig
   return page.indexing !== 'private' || cfg.designReviewEnabled;
 }
 
-export function sitemapEntries(brand: BrandId, cfg: RuntimeConfig): { url: string; lastModified: string }[] {
-  return getPages(brand)
+export function sitemapEntries(brand: BrandId, cfg: RuntimeConfig, pages: PageContent[] = getPages(brand)): { url: string; lastModified: string }[] {
+  return pages
     .filter((p) => isIndexable(p, cfg))
     .map((p) => ({ url: absoluteUrl(cfg.siteUrl, routePath(p.slug)), lastModified: p.reviewed }));
 }

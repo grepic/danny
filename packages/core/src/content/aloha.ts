@@ -1,5 +1,5 @@
 import type { PageContent } from '../types.ts';
-import { REVIEWED, bookingFaq, conditionsResources, legalPage, officialBoatingResources, SAFETY_VIDEO } from './shared.ts';
+import { REVIEWED, bookingFaq, conditionsResources, legalPage, officialBoatingResources, plannerCta, SAFETY_VIDEO } from './shared.ts';
 
 const B = 'Aloha Pontoon Rentals';
 const og = (s: string) => `/assets/og/${s}.jpg`;
@@ -22,6 +22,22 @@ export const alohaPages: PageContent[] = [
     ogImageAlt: 'Aloha Pontoon Rentals — Pontoon rentals in Destin, Florida',
     reviewed: REVIEWED,
     keywords: ['pontoon', 'Destin', 'Crab Island', 'family boat rental', 'Bentley pontoon'],
+    blocks: [
+      { key: 'slogan', label: 'Slogan under the main heading', text: 'A little more paradise.' },
+      { key: 'heroNoteSmall', label: 'Label on the main photo – small line', text: 'The Emerald Coast' },
+      { key: 'heroNote', label: 'Label on the main photo', text: 'Your day. Your pace.' },
+      { key: 'ribbon', label: 'Ribbon below the photo (one item per line)', text: 'Destin Harbor\nCrab Island\nFamily & friends\nBook direct with Aloha' },
+      { key: 'dayEyebrow', label: 'Boats – small heading', text: 'On the water' },
+      { key: 'dayHeading', label: 'Boats – heading', text: 'Your kind of day.' },
+      { key: 'crabTitle', label: 'Crab Island card – title', text: 'Crab Island' },
+      { key: 'crabBody', label: 'Crab Island card – text', text: 'Plan a day on the emerald shallows near Destin Pass.' },
+      { key: 'dineEyebrow', label: 'Dining – small heading', text: 'Make a day of it' },
+      { key: 'dineHeading', label: 'Dining – heading', text: 'Cruise by day.\nDine by sunset.' },
+      { key: 'dineBody', label: 'Dining – text', text: 'Continue your Destin day with waterfront dining at Marina Cafe — a separate reservation, made directly with the restaurant.' },
+      { key: 'slowEyebrow', label: 'Local perspective – small heading', text: 'A local perspective' },
+      { key: 'slowHeading', label: 'Local perspective – heading', text: 'Out here, time slows down.' },
+      { key: 'slowBody', label: 'Local perspective – text', text: 'Make space for the things that matter: turquoise water, good company and a day away from the ordinary.' },
+    ],
     sections: [
       {
         type: 'cards',
@@ -75,6 +91,10 @@ export const alohaPages: PageContent[] = [
     ogImage: og('fleet'),
     ogImageAlt: 'Aloha Pontoon Rentals — Explore the fleet',
     reviewed: REVIEWED,
+    blocks: [
+      { key: 'crabTitle', label: 'Crab Island card – title', text: 'Crab Island' },
+      { key: 'crabBody', label: 'Crab Island card – text', text: 'Plan a family pontoon visit to the sandbar.' },
+    ],
     sections: [
       {
         type: 'cards',
@@ -127,7 +147,7 @@ export const alohaPages: PageContent[] = [
           { href: '/crab-island/', label: 'Crab Island' },
         ],
       },
-      { type: 'planner-cta' },
+      plannerCta,
       {
         type: 'local',
         eyebrow: 'Useful local information',
@@ -465,6 +485,10 @@ export const alohaPages: PageContent[] = [
     ogImage: og('gallery'),
     ogImageAlt: 'Aloha Pontoon Rentals — Gallery',
     reviewed: REVIEWED,
+    blocks: [
+      { key: 'emptyHeading', label: 'Shown while there are no photos – heading', text: 'Original photography is on its way.' },
+      { key: 'emptyBody', label: 'Shown while there are no photos – text', text: 'We only publish photos of the operators’ own boats and departure points, with written permission. The first approved images will appear here — until then, nothing on this site is a stock or AI image.' },
+    ],
     sections: [
       {
         type: 'local',
@@ -595,6 +619,11 @@ export const alohaPages: PageContent[] = [
     ogImage: og('contact'),
     ogImageAlt: 'Aloha Pontoon Rentals — Contact',
     reviewed: REVIEWED,
+    blocks: [
+      { key: 'teamEyebrow', label: 'Contact card – small heading', text: 'Destin Harbor' },
+      { key: 'teamHeading', label: 'Contact card – heading', text: 'Talk to the team' },
+      { key: 'formHeading', label: 'Form – heading', text: 'Send an enquiry' },
+    ],
     sections: [
       { type: 'map', heading: 'Find the harbor.', intro: 'Use the published address for directions and confirm the exact meeting point with Aloha.' },
     ],

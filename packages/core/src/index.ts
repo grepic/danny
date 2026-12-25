@@ -11,6 +11,7 @@ export * from './jsonld.ts';
 export * from './seo.ts';
 export * from './search.ts';
 export * from './schemas.ts';
+export * from './page-text.ts';
 export * from './overrides.ts';
 export * from './media.ts';
 export * from './resolve.ts';

@@ -4,6 +4,7 @@ import { isRegisteredBookingUrl } from './booking.ts';
 import { getPages } from './routes.ts';
 import { brands } from './brands.ts';
 import { priceTableSchema } from './pricing.ts';
+import { describePath, pageTextKey, pageTextSchema } from './page-text.ts';
 
 /**
  * Admin-editable fields. Every value is validated with the same schema on save
@@ -14,7 +15,7 @@ export const FACT_STATUSES: FactStatus[] = ['approved', 'published-unverified', 
 const factOf = <T extends z.ZodTypeAny>(value: T) =>
   z.object({ value: value.nullable(), status: z.enum(FACT_STATUSES as [FactStatus, ...FactStatus[]]), source: z.string().max(300).optional(), note: z.string().max(500).optional() });
 
-export type FieldKind = 'text' | 'textarea' | 'fact-text' | 'fact-number' | 'booking-url' | 'boolean' | 'price-table';
+export type FieldKind = 'text' | 'textarea' | 'fact-text' | 'fact-number' | 'booking-url' | 'boolean' | 'price-table' | 'page-text';
 
 export interface EditableField {
   key: string;
@@ -25,7 +26,16 @@ export interface EditableField {
   help?: string;
 }
 
+const cache = new Map<BrandId, EditableField[]>();
+
+/** Fields derive only from static content, so they are built once per brand. */
 export function editableFields(brand: BrandId): EditableField[] {
+  let f = cache.get(brand);
+  if (!f) cache.set(brand, (f = buildFields(brand)));
+  return f;
+}
+
+function buildFields(brand: BrandId): EditableField[] {
   const b = brands[brand];
   const fields: EditableField[] = [
     { key: `brand.${brand}.phone`, label: 'Public phone', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().regex(/^\+1-\d{3}-\d{3}-\d{4}$/, 'Format +1-850-555-0100')), help: 'E.164 style +1-850-555-0100.' },
@@ -36,6 +46,7 @@ export function editableFields(brand: BrandId): EditableField[] {
   ];
   for (const id of b.serviceIds) {
     fields.push(
+      { key: `service.${brand}.${id}.tagline`, label: `${id}: short text on the boat card`, group: 'Services', kind: 'text', schema: z.string().trim().min(5).max(160) },
       { key: `service.${brand}.${id}.capacity`, label: `${id}: passenger capacity`, group: 'Services', kind: 'fact-number', schema: factOf(z.number().int().min(1).max(150)), help: 'Approved per-vessel maximum including crew rules.' },
       { key: `service.${brand}.${id}.pricingNote`, label: `${id}: pricing reference`, group: 'Services', kind: 'fact-text', schema: factOf(z.string().max(200)), help: 'Only an owner-approved reference (e.g. “from $X, see checkout”). Leave unknown otherwise.' },
       { key: `service.${brand}.${id}.priceTable`, label: `${id}: indicative price table`, group: 'Pricing', kind: 'price-table', schema: priceTableSchema, help: 'Seasons × weekday/weekend/holiday. Edited on the Pricing page; shown publicly only when approved and not expired.' },
@@ -49,6 +60,7 @@ export function editableFields(brand: BrandId): EditableField[] {
     fields.push(
       { key: `page.${brand}.${slug}.title`, label: `/${p.slug}: SEO title`, group: 'SEO metadata', kind: 'text', schema: z.string().min(10).max(70) },
       { key: `page.${brand}.${slug}.description`, label: `/${p.slug}: meta description`, group: 'SEO metadata', kind: 'textarea', schema: z.string().min(50).max(170) },
+      { key: pageTextKey(brand, p), label: `/${p.slug}: page texts`, group: 'Pages', kind: 'page-text', schema: pageTextSchema(brand, p) },
     );
   }
   return fields;
@@ -62,5 +74,8 @@ export function validateOverride(brand: BrandId, key: string, value: unknown): {
   const f = findField(brand, key);
   if (!f) return { ok: false, error: 'Unknown field' };
   const r = f.schema.safeParse(value);
-  return r.success ? { ok: true, value: r.data } : { ok: false, error: r.error.issues[0]?.message ?? 'Invalid value' };
+  if (r.success) return { ok: true, value: r.data };
+  const issue = r.error.issues[0];
+  const where = f.kind === 'page-text' && issue?.path.length ? `${describePath(issue.path)}: ` : '';
+  return { ok: false, error: where + (issue?.message ?? 'Invalid value') };
 }

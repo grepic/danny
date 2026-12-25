@@ -17,7 +17,7 @@ export default async function Content({ searchParams }: { searchParams: Promise<
   const u = await requireUser('content.read');
   const sp = await searchParams;
   const brand: BrandId = sp.brand === 'rent-boats' ? 'rent-boats' : 'aloha';
-  const fields = editableFields(brand).filter((f) => f.kind !== 'price-table');
+  const fields = editableFields(brand).filter((f) => f.kind !== 'price-table' && f.kind !== 'page-text');
   const groups = [...new Set(fields.map((f) => f.group))];
   const group = groups.includes(sp.group ?? '') ? sp.group! : groups[0]!;
   const rows = Object.fromEntries((await listOverrides(brand)).map((r) => [r.key, r]));
@@ -28,6 +28,7 @@ export default async function Content({ searchParams }: { searchParams: Promise<
     if (kind === 'service') {
       const s = seed.services.find((x) => x.id === a);
       if (b === 'capacity') return s?.capacity;
+      if (b === 'tagline') return s?.tagline;
       if (b === 'published') return true;
       return undefined;
     }

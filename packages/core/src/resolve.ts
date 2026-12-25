@@ -3,6 +3,7 @@ import { brands } from './brands.ts';
 import { services as baseServices } from './catalog.ts';
 import { getPages } from './routes.ts';
 import { validateOverride } from './overrides.ts';
+import { applyPageText, pageTextKey, type PageText } from './page-text.ts';
 import type { PriceTable } from './pricing.ts';
 
 export type OverrideMap = Record<string, unknown>;
@@ -49,15 +50,16 @@ export function resolveSite(brandId: BrandId, overrides: OverrideMap = {}): Reso
     if (pn) pricingNotes[id] = pn;
     const pt = get<PriceTable>(`service.${brandId}.${id}.priceTable`);
     if (pt) priceTables[id] = pt;
-    services.push({ ...s, capacity: get<Fact<number>>(`service.${brandId}.${id}.capacity`) ?? s.capacity });
+    services.push({ ...s, tagline: get<string>(`service.${brandId}.${id}.tagline`) ?? s.tagline, capacity: get<Fact<number>>(`service.${brandId}.${id}.capacity`) ?? s.capacity });
   }
   const hidden = new Set(base.serviceIds.filter((id) => !services.some((s) => s.id === id)));
   const pages = getPages(brandId)
     .filter((p) => !(p.kind === 'service' && p.serviceId && hidden.has(p.serviceId)))
     .map((p) => {
       const slug = p.slug || 'home';
+      const text = get<PageText>(pageTextKey(brandId, p));
       return {
-        ...p,
+        ...(text ? applyPageText(p, text) : p),
         title: get<string>(`page.${brandId}.${slug}.title`) ?? p.title,
         description: get<string>(`page.${brandId}.${slug}.description`) ?? p.description,
       };

@@ -1,8 +1,8 @@
-import { destinToday, getBookingHandoff, type PageContent } from '@destin/core';
+import { blockText, destinToday, getBookingHandoff, type PageContent } from '@destin/core';
 import type { SiteData } from '../site.ts';
 import { Media } from './Media.tsx';
 import { ServiceCard } from './Blocks.tsx';
-import { Sections } from './Sections.tsx';
+import { Rich, Sections } from './Sections.tsx';
 import { Arrow } from './icons.tsx';
 
 function QuickPlanner({ site, placement }: { site: SiteData; placement: string }) {
@@ -40,14 +40,15 @@ function QuickPlanner({ site, placement }: { site: SiteData; placement: string }
 export function AlohaHome({ site, page }: { site: SiteData; page: PageContent }) {
   const s = site.services[0]!;
   const h = getBookingHandoff(s.id, site.cfg, site.bookingUrlOverrides[s.id]);
+  const t = (k: string) => blockText(page, k);
   return (
     <>
       <section className="hero-a wrap" aria-labelledby="hero-title">
         <div className="hero-a__copy">
-          <p className="eyebrow">{page.eyebrow}</p>
+          {page.eyebrow && <p className="eyebrow">{page.eyebrow}</p>}
           <h1 id="hero-title">{page.h1}</h1>
-          <p className="hero-a__tag">{site.brand.tagline}</p>
-          <p className="lead">{page.lead}</p>
+          <p className="hero-a__tag"><Rich text={t('slogan')} /></p>
+          {page.lead && <p className="lead">{page.lead}</p>}
           <div className="actions" data-placement="hero">
             {h.url && (
               <a className="btn" href={h.url} target="_blank" rel="noopener noreferrer" data-track="booking_handoff" data-track-service-id={s.id} data-track-operator={h.operatorName} data-track-target-id={h.targetId}>
@@ -59,15 +60,15 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
         </div>
         <div className="hero-a__visual">
           <Media slot="aloha/index/01" media={site.media} priority className="hero-a__media" sizes="(min-width: 900px) 50vw, 100vw" />
-          <div className="hero-a__label" aria-hidden="true"><small>The Emerald Coast</small><b>Your day. Your pace.</b></div>
+          <div className="hero-a__label" aria-hidden="true"><small>{t('heroNoteSmall')}</small><b>{t('heroNote')}</b></div>
         </div>
       </section>
-      <div className="ribbon" aria-hidden="true"><span>Destin Harbor</span><span>Crab Island</span><span>Family &amp; friends</span><span>Book direct with Aloha</span></div>
+      <div className="ribbon" aria-hidden="true">{t('ribbon').split('\n').filter(Boolean).map((x, i) => <span key={i}>{x}</span>)}</div>
       <div className="wrap"><QuickPlanner site={site} placement="home-planner" /></div>
 
       <section className="section wrap" aria-labelledby="h-day">
         <div className="section-head">
-          <div><p className="eyebrow">On the water</p><h2 id="h-day">Your kind of day.</h2></div>
+          <div><p className="eyebrow">{t('dayEyebrow')}</p><h2 id="h-day"><Rich text={t('dayHeading')} /></h2></div>
           <a className="textlink" href="/fleet/">View all options <Arrow /></a>
         </div>
         <div className="duo">
@@ -76,8 +77,8 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
             <Media slot="aloha/index/03" media={site.media} className="card__media" sizes="(min-width: 900px) 50vw, 100vw" />
             <div className="card__body">
               <p className="card__operator">Destination guide</p>
-              <h3 className="card__title"><a className="card__link" href="/crab-island/">Crab Island</a></h3>
-              <p>Plan a day on the emerald shallows near Destin Pass.</p>
+              <h3 className="card__title"><a className="card__link" href="/crab-island/">{t('crabTitle')}</a></h3>
+              <p><Rich text={t('crabBody')} plain /></p>
               <div className="card__foot"><span className="textlink" aria-hidden="true">Read the guide <Arrow /></span></div>
             </div>
           </article>
@@ -88,9 +89,9 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
         <div className="feature">
           <Media slot="aloha/index/04" media={site.media} className="feature__media" sizes="(min-width: 900px) 50vw, 100vw" />
           <div className="feature__copy">
-            <p className="eyebrow">Make a day of it</p>
-            <h2 id="h-dine">Cruise by day.<br />Dine by sunset.</h2>
-            <p>Continue your Destin day with waterfront dining at Marina Cafe — a separate reservation, made directly with the restaurant.</p>
+            <p className="eyebrow">{t('dineEyebrow')}</p>
+            <h2 id="h-dine"><Rich text={t('dineHeading')} /></h2>
+            <p><Rich text={t('dineBody')} plain /></p>
             <a className="btn btn--light" href="/boat-and-dine/">Discover Boat &amp; Dine</a>
           </div>
         </div>
@@ -100,9 +101,9 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
         <div className="editorial">
           <Media slot="aloha/index/05" media={site.media} className="editorial__media" sizes="(min-width: 900px) 40vw, 100vw" />
           <div>
-            <p className="eyebrow">A local perspective</p>
-            <h2 id="h-slow" className="display">Out here, time slows down.</h2>
-            <p className="lead">Make space for the things that matter: turquoise water, good company and a day away from the ordinary.</p>
+            <p className="eyebrow">{t('slowEyebrow')}</p>
+            <h2 id="h-slow" className="display"><Rich text={t('slowHeading')} /></h2>
+            <p className="lead"><Rich text={t('slowBody')} plain /></p>
             <div className="actions"><a className="btn" href="/crab-island/">Explore Crab Island</a><a className="btn btn--ghost" href="/guide/">Read the trip guide</a></div>
           </div>
         </div>
@@ -115,17 +116,18 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
 
 export function RentBoatsHome({ site, page }: { site: SiteData; page: PageContent }) {
   const cardSlots: Record<string, string> = { pontoon: 'rent-boats/index/02', 'double-decker': 'rent-boats/index/03', fishing: 'rent-boats/index/04' };
+  const t = (k: string) => blockText(page, k);
   return (
     <>
       <section className="hero-m" aria-labelledby="hero-title">
         <div className="hero-m__grid">
           <div className="hero-m__copy">
-            <p className="eyebrow">{page.eyebrow}</p>
+            {page.eyebrow && <p className="eyebrow">{page.eyebrow}</p>}
             <h1 id="hero-title">
               <span className="hero-m__kicker">{page.h1}</span>
-              <span className="hero-m__display">Go beyond the <em>shore.</em></span>
+              <span className="hero-m__display"><Rich text={t('slogan')} /></span>
             </h1>
-            <p className="lead">{page.lead}</p>
+            {page.lead && <p className="lead">{page.lead}</p>}
             <div className="actions">
               <a className="btn" href="#experiences">Explore the boats <Arrow /></a>
               <a className="btn btn--ghost-light" href="/compare/">Compare activities</a>
@@ -141,8 +143,8 @@ export function RentBoatsHome({ site, page }: { site: SiteData; page: PageConten
 
       <section className="section wrap" id="experiences" aria-labelledby="h-collection">
         <div className="section-head">
-          <div><p className="eyebrow">01 / The collection</p><h2 id="h-collection" className="display">Three ways to <em>get out there.</em></h2></div>
-          <p className="section-head__intro">Choose the experience first. Each named operator handles its own booking, conditions and departure details.</p>
+          <div><p className="eyebrow">{t('collectionEyebrow')}</p><h2 id="h-collection" className="display"><Rich text={t('collectionHeading')} /></h2></div>
+          <p className="section-head__intro"><Rich text={t('collectionIntro')} plain /></p>
         </div>
         <div className="bento">
           {site.services.map((s) => <ServiceCard key={s.id} s={s} site={site} slot={cardSlots[s.id]!} />)}
@@ -153,39 +155,39 @@ export function RentBoatsHome({ site, page }: { site: SiteData; page: PageConten
         <div className="destination">
           <Media slot="rent-boats/index/06" media={site.media} className="destination__media" sizes="(min-width: 900px) 50vw, 100vw" />
           <div className="destination__copy">
-            <p className="eyebrow">02 / Destination</p>
-            <h2 id="h-crab" className="display">Meet me at Crab Island.</h2>
-            <p>Compare a pontoon and a slide boat for the sandbar, check local conditions and confirm the details with your operator.</p>
+            <p className="eyebrow">{t('crabEyebrow')}</p>
+            <h2 id="h-crab" className="display"><Rich text={t('crabHeading')} /></h2>
+            <p><Rich text={t('crabBody')} plain /></p>
             <a className="btn" href="/crab-island/">Plan your Crab Island day <Arrow /></a>
           </div>
         </div>
       </section>
 
       <section className="section wrap" aria-labelledby="h-steps">
-        <p className="eyebrow">03 / Your day, made simple</p>
-        <h2 id="h-steps" className="display">Less planning.<br /><em>More water.</em></h2>
+        <p className="eyebrow">{t('stepsEyebrow')}</p>
+        <h2 id="h-steps" className="display"><Rich text={t('stepsHeading')} /></h2>
         <ol className="steps">
-          <li className="step"><span className="step__num">01 / Explore</span><h3>Choose your experience.</h3><p>Pick a pontoon, waterslide boat or fishing charter.</p></li>
-          <li className="step"><span className="step__num">02 / Confirm</span><h3>Book with the operator.</h3><p>Check live prices, availability, capacity and terms before paying.</p></li>
-          <li className="step"><span className="step__num">03 / Arrive</span><h3>Meet at the harbor.</h3><p>Confirm the departure point and arrival instructions with your provider.</p></li>
+          {[1, 2, 3].map((n) => (
+            <li className="step" key={n}><span className="step__num">{t(`step${n}Label`)}</span><h3>{t(`step${n}Title`)}</h3><p><Rich text={t(`step${n}Body`)} plain /></p></li>
+          ))}
         </ol>
       </section>
 
       <section className="section wrap" aria-label="Dining and questions">
         <div className="split">
           <div className="dine">
-            <p className="eyebrow">04 / Beyond the boat</p>
-            <h2>Water by day.<br />Dine by sunset.</h2>
-            <p>Explore waterfront dining at Marina Cafe after your day on the water. Independent reservations apply.</p>
+            <p className="eyebrow">{t('dineEyebrow')}</p>
+            <h2><Rich text={t('dineHeading')} /></h2>
+            <p><Rich text={t('dineBody')} plain /></p>
             <a className="btn btn--ghost" href="/boat-and-dine/">Boat &amp; Dine <Arrow /></a>
           </div>
           <div className="faq faq--compact">
-            <p className="eyebrow">05 / Good to know</p>
-            <h2>Before you go.</h2>
+            <p className="eyebrow">{t('faqEyebrow')}</p>
+            <h2><Rich text={t('faqHeading')} /></h2>
             <div className="faq__list">
-              <details><summary><span>How many people can join?</span></summary><p>Published maximums are up to 12 (Aloha pontoon) and up to 14 (Double Fun). Fishing limits depend on the charter. Confirm for your boat.</p></details>
-              <details><summary><span>Where do we meet?</span></summary><p>Each operator sets its own departure point; your confirmation names the dock.</p></details>
-              <details><summary><span>Can I see prices and availability?</span></summary><p>Yes — in each operator’s FareHarbor booking page. We don’t publish unconfirmed prices.</p></details>
+              {[1, 2, 3].map((n) => (
+                <details key={n}><summary><span>{t(`q${n}`)}</span></summary><p><Rich text={t(`a${n}`)} plain /></p></details>
+              ))}
             </div>
             <a className="textlink" href="/faq/">All questions <Arrow /></a>
           </div>
@@ -196,7 +198,7 @@ export function RentBoatsHome({ site, page }: { site: SiteData; page: PageConten
 
       <section className="section wrap" aria-labelledby="h-cta">
         <div className="cta-big">
-          <h2 id="h-cta" className="display">See you on the water.</h2>
+          <h2 id="h-cta" className="display"><Rich text={t('ctaHeading')} /></h2>
           <a className="btn btn--dark" href="/plan/">Find your boat <Arrow /></a>
         </div>
       </section>

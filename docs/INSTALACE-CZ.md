@@ -23,7 +23,7 @@ Potřebná práva: SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFEREN
 ## Postup
 ```bash
 # 1) na serveru: rozbalit ZIP a vejít do složky
-unzip destin-complete-1.1.0-rc.1-source.zip && cd destin-complete
+unzip destin-complete-1.2.0-rc.1-source.zip && cd destin-complete
 
 # 2) zkontrolovat server (nic nemění)
 ./install.sh check

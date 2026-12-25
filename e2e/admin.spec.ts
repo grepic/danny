@@ -101,7 +101,65 @@ test('owner: MFA enrolment, release gate, draft → publish → live on site', a
   // unknown asset ids are not served
   expect((await page.request.get('http://localhost:4001/media/00000000-0000-0000-0000-000000000000/w960.jpg')).status()).toBe(404);
   await pricingFlow(page);
+  await pageTextFlow(page);
 });
+
+async function pageTextFlow(page: Page) {
+  const FAQ = 'http://localhost:4001/faq/';
+  const html = async (url: string) => (await page.request.get(url)).text();
+  await page.goto(ADMIN + '/pages?brand=aloha');
+  await page.getByRole('link', { name: 'FAQ', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Save draft' })).toBeDisabled();
+
+  await page.getByLabel('Main heading (H1)').fill('');
+  await page.getByRole('button', { name: 'Save draft' }).click();
+  await expect(page.locator('.msg--err')).toContainText('Main heading: Required');
+  await page.getByLabel('Main heading (H1)').fill('Pontoon answers by E2E');
+  const faq = page.locator('section.card', { has: page.getByRole('heading', { name: /Questions & answers/ }) }).first();
+  await faq.getByRole('button', { name: '+ Add question' }).click();
+  const added = faq.getByRole('group').last();
+  await added.getByRole('textbox', { name: 'Question' }).fill('Can <b>E2E</b> ask a question?');
+  await added.getByRole('textbox', { name: 'Answer' }).fill('First line\nSecond line');
+  await faq.getByRole('button', { name: /^Move question \d+ up$/ }).last().click();
+  await expect(page.getByRole('link', { name: /Preview on site/ })).toHaveCount(0); // only after saving
+  await page.getByRole('button', { name: 'Save draft' }).click();
+  await expect(page.getByText('Draft saved. It is not public yet.')).toBeVisible();
+  await expect(page).toHaveTitle('Destin admin'); // Next re-renders <head> after the action
+  const ax = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(ax.violations.map((v) => `${v.id}: ${v.nodes[0]!.target.join(' ')}`)).toEqual([]);
+
+  // draft: visible in preview, not in public
+  expect(await html(FAQ)).not.toContain('Pontoon answers by E2E');
+  const [preview] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: /Preview on site/ }).click()]);
+  await expect(preview).toHaveURL(FAQ);
+  await expect(preview.getByRole('heading', { level: 1 })).toHaveText('Pontoon answers by E2E');
+  await preview.goto('http://localhost:4001/api/draft/?disable=1');
+  await preview.close();
+
+  await page.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(page.getByText('Published. The page is live.')).toBeVisible();
+  const live = await html(FAQ);
+  expect(live).toContain('Pontoon answers by E2E</h1>');
+  expect(live).toContain('Can &lt;b&gt;E2E&lt;/b&gt; ask a question?'); // escaped, never HTML
+  expect(live).toContain('First line<br/>Second line');
+  expect(await html('http://localhost:4001/search/?q=answers+by+E2E')).toContain('Pontoon answers by E2E');
+
+  await page.getByRole('button', { name: 'Restore original texts' }).click();
+  await expect(page.getByText('Original texts restored.')).toBeVisible();
+  expect(await html(FAQ)).not.toContain('E2E');
+  await expect(page.getByLabel('Main heading (H1)')).not.toHaveValue(/E2E/);
+
+  // home page: texts that belong to the layout
+  await page.goto(ADMIN + '/pages?brand=rent-boats&page=home');
+  await page.getByLabel(/Large slogan/).fill('Hello *E2E sea.*');
+  await page.getByRole('button', { name: 'Save draft' }).click();
+  await expect(page.getByText('Draft saved. It is not public yet.')).toBeVisible();
+  await page.getByRole('button', { name: 'Publish', exact: true }).click();
+  await expect(page.getByText('Published. The page is live.')).toBeVisible();
+  expect(await html('http://localhost:4002/')).toContain('Hello <em>E2E sea.</em>');
+  await page.getByRole('button', { name: 'Restore original texts' }).click();
+  await expect(page.getByText('Original texts restored.')).toBeVisible();
+}
 
 async function pricingFlow(page: Page) {
   const date = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
@@ -161,6 +219,9 @@ test('viewer role is read-only', async ({ page }) => {
   // viewer RBAC: content read-only, media forbidden
   await page.goto(ADMIN + '/content?brand=aloha');
   await expect(page.getByRole('button', { name: 'Save draft' })).toHaveCount(0);
+  await page.goto(ADMIN + '/pages?brand=aloha&page=faq');
+  await expect(page.getByLabel('Main heading (H1)')).toBeDisabled();
+  await expect(page.getByRole('button', { name: /Save draft|Publish|Restore/ })).toHaveCount(0);
   await page.goto(ADMIN + '/pricing?brand=aloha');
   await expect(page.getByRole('button', { name: 'Save draft' })).toHaveCount(0);
   await page.goto(ADMIN + '/media');

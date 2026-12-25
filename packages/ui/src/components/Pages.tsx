@@ -1,10 +1,10 @@
-import { buildSearchIndex, destinToday, formatPhone, formatUsd, fromPrice, isPriceTableVisible, getBookingHandoff, getOperator, getPages, routePath, searchDocs, type PageContent, type ServiceKind } from '@destin/core';
+import { blockText, buildSearchIndex, destinToday, formatPhone, formatUsd, fromPrice, isPriceTableVisible, getBookingHandoff, getOperator, getPages, routePath, searchDocs, type PageContent, type ServiceKind } from '@destin/core';
 import { CompareToggles, ContactForm, Filterable, Lightbox, Planner, type LightboxItem, type PlannerService } from '../client/index.ts';
 import { getGallery, type SiteData } from '../site.ts';
 import { BookingPanel, PageHero, ServiceCard, ServiceFacts, capacityText } from './Blocks.tsx';
 import { Media, Picture } from './Media.tsx';
 import { PriceTableView } from './PriceTableView.tsx';
-import { Sections } from './Sections.tsx';
+import { Rich, Sections } from './Sections.tsx';
 import { Arrow } from './icons.tsx';
 import { hasDatabase, mailMode } from '@destin/db';
 
@@ -31,13 +31,13 @@ export function FleetBody({ site, page }: { site: SiteData; page: PageContent })
             </li>
           ))}
           {b === 'aloha' && (
-            <li data-kind="guide" data-name="Crab Island" data-order={9} data-text="Crab Island sandbar destination guide tides family">
+            <li data-kind="guide" data-name={blockText(page, 'crabTitle')} data-order={9} data-text="Crab Island sandbar destination guide tides family">
               <article className="card">
                 <Media slot="aloha/fleet/02" media={site.media} className="card__media" sizes="(min-width: 900px) 33vw, 100vw" />
                 <div className="card__body">
                   <p className="card__operator">Destination guide</p>
-                  <h3 className="card__title"><a className="card__link" href="/crab-island/">Crab Island</a></h3>
-                  <p>Plan a family pontoon visit to the sandbar.</p>
+                  <h3 className="card__title"><a className="card__link" href="/crab-island/">{blockText(page, 'crabTitle')}</a></h3>
+                  <p>{blockText(page, 'crabBody')}</p>
                   <div className="card__foot"><span className="textlink" aria-hidden="true">Read the guide <Arrow /></span></div>
                 </div>
               </article>
@@ -215,8 +215,8 @@ export async function GalleryBody({ site, page }: { site: SiteData; page: PageCo
           />
         ) : (
           <div className="empty empty--large">
-            <h2>Original photography is on its way.</h2>
-            <p>We only publish photos of the operators’ own boats and departure points, with written permission. The first approved images will appear here — until then, nothing on this site is a stock or AI image.</p>
+            <h2>{blockText(page, 'emptyHeading')}</h2>
+            <p><Rich text={blockText(page, 'emptyBody')} plain /></p>
             <a className="btn btn--ghost" href="/fleet/">Explore the experiences</a>
           </div>
         )}
@@ -237,8 +237,8 @@ export function ContactBody({ site, page, params }: { site: SiteData; page: Page
       <PageHero page={page} site={site} />
       <section className="section wrap contact" aria-label="Contact options" data-placement="contact">
         <div className="contact__card">
-          <p className="eyebrow">Destin Harbor</p>
-          <h2>Talk to the team</h2>
+          <p className="eyebrow">{blockText(page, 'teamEyebrow')}</p>
+          <h2>{blockText(page, 'teamHeading')}</h2>
           {phone && <p className="contact__big"><a href={phone.href}>{phone.display}</a></p>}
           {b.email.value && <p><a href={`mailto:${b.email.value}`}>{b.email.value}</a></p>}
           {b.id === 'rent-boats' && (
@@ -248,7 +248,7 @@ export function ContactBody({ site, page, params }: { site: SiteData; page: Page
           <p className="note">{b.openingHours.status === 'approved' && b.openingHours.value ? `Hours: ${b.openingHours.value}` : 'Confirm your exact check-in location and time in your booking confirmation.'}</p>
         </div>
         <div className="contact__form" id="contact-form">
-          <h2>Send an enquiry</h2>
+          <h2>{blockText(page, 'formHeading')}</h2>
           {formAvailable ? (
             <ContactForm
               services={site.services.map((s) => ({ id: s.id, label: s.shortName }))}
@@ -272,7 +272,7 @@ export function ContactBody({ site, page, params }: { site: SiteData; page: Page
 
 export function SearchBody({ site, page, params }: { site: SiteData; page: PageContent; params: SearchParams }) {
   const q = sp(params, 'q') ?? '';
-  const hits = q ? searchDocs(buildSearchIndex(site.brand.id).filter((d) => site.pages.some((p) => routePath(p.slug) === d.path)), q) : [];
+  const hits = q ? searchDocs(buildSearchIndex(site.brand.id, site.pages), q) : [];
   return (
     <>
       <PageHero page={page} site={site} />

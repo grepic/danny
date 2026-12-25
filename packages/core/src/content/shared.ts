@@ -38,6 +38,13 @@ export const conditionsResources: Section = {
   links: [...CONDITIONS_LINKS, { href: '/arrival/', label: 'Arrival and parking' }],
 };
 
+export const plannerCta: Section = {
+  type: 'planner-cta',
+  eyebrow: 'Plan before you book',
+  heading: 'Make the day yours.',
+  body: 'Check your date and group against the published limits, review any quote, then continue to the operator.',
+};
+
 export const bookingFaq: Section = {
   type: 'faq',
   eyebrow: 'Good to know',
