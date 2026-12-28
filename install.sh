@@ -289,7 +289,8 @@ summary() {
   echo "  Aloha:       $(envval ALOHA_PUBLIC_URL)"
   echo "  Rent Boats:  $(envval RENT_BOATS_PUBLIC_URL)"
   if [ -n "$(envval SITE_PASSWORD)" ]; then echo "  Password:    $(envval SITE_PASSWORD)   (both sites ask for it; any user name. SITE_PASSWORD in .env)"; fi
-  echo "  Backups:     /var/backups/destin every night; copy them to another place too — docs/OPERATIONS.md"
+  if [ -f /etc/cron.d/destin ]; then echo "  Backups:     /var/backups/destin every night; copy them to another place too — docs/OPERATIONS.md"
+  else echo "  Backups:     NOT scheduled — run deploy/daily.sh every night (docs/OPERATIONS.md)"; fi
   echo "  Admin:       http://127.0.0.1:3010 on the server (SSH tunnel: ssh -L 3010:127.0.0.1:3010 user@server)"
   echo "  Indexing:    OFF (INDEXING_APPROVED=false) — sites carry noindex until 'pnpm release:gate' passes and the owner approves."
   echo "  Next steps:  OWNER-INPUTS.md (photos, facts, SMTP, FareHarbor) · docs/NASAZENI-CZ.md"

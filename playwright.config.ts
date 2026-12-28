@@ -14,6 +14,7 @@ const common = {
   MEDIA_STORAGE_DIR: `${process.cwd()}/test-results/media-storage`,
   ADMIN_PUBLIC_URL: 'http://localhost:4010',
   ADMIN_REQUIRE_MFA: 'true',
+  PREVIEW_SECRET: 'e2e-only-preview-secret-never-used-elsewhere', // the tests must not depend on a local .env
 };
 const chrome = process.env.PW_CHROME_PATH || '/usr/bin/google-chrome';
 const launchOptions = { executablePath: chrome, args: ['--no-sandbox'] };
