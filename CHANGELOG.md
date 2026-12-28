@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0-rc.1 — reliability, privacy and image sharpness (2026-12-28)
+**Upgrade:** `pnpm install`, `pnpm build`, restart; no database change. Then run `./install.sh` again or add the nightly job (docs/OPERATIONS.md).
+- **Structured data follows the admin:** phone, legal name and approved opening hours; the disputed address is left out until approved.
+- **Database outage:** the sites keep the last published texts, prices and photos instead of falling back to the original ones; without such a copy they answer 503.
+- **Maintenance page** (`deploy/maintenance.sh`), **health check** (`/healthz/`), `deploy/check.sh`.
+- **Backups** rewritten for Docker and native: photos included, verified, optional encryption and copy elsewhere; new `deploy/restore.sh`; nightly job from the installer.
+- **Enquiries:** automatic deletion after `INQUIRY_RETENTION_DAYS` (off until the owner sets it); the form is shown only when its recipient is set; the dashboard warns about undelivered notifications.
+- **Private preview:** `SITE_PASSWORD`; set by the installer when no domains are given.
+- **Photos:** two more sizes (720, 1280) and exact size hints. Photos uploaded earlier keep three sizes until uploaded again. Photo addresses no longer redirect.
+- **SEO:** old addresses reach the page in one redirect; www redirects to the main domain (installer); robots.txt no longer hides `noindex` from search engines; an empty gallery is not indexed; `lastmod` follows every published change.
+- HSTS starts at one day (`HSTS_MAX_AGE`, `HSTS_SUBDOMAINS`). The header fits when text is enlarged to 200 %.
+- CI workflow, SBOM (`pnpm sbom`), `GREPIC-STANDARD.md`.
+
 ## 1.4.0-rc.1 — public sites without a browser framework, cacheable pages (2026-12-25)
 - **JavaScript** on every public page: about 5 kB compressed instead of about 187 kB (React, Next.js runtime and the validation library are no longer sent). HTML of the Aloha home page: 5.7 kB compressed instead of 12.9 kB. Texts, headings and SEO tags are unchanged.
 - **Caching:** pages can be cached (before: `no-store`), 304 when unchanged, one year for hashed CSS/JS/fonts, 30 days for photos. The nginx set-up of `install.sh` and the example keep pages for a minute and serve them even while the app is down.

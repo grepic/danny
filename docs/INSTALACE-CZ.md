@@ -23,7 +23,7 @@ Potřebná práva: SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFEREN
 ## Postup
 ```bash
 # 1) na serveru: rozbalit ZIP a vejít do složky
-unzip destin-complete-1.4.0-rc.1-source.zip && cd destin-complete
+unzip destin-complete-1.5.0-rc.1-source.zip && cd destin-complete
 
 # 2) zkontrolovat server (nic nemění)
 ./install.sh check
@@ -38,7 +38,7 @@ unzip destin-complete-1.4.0-rc.1-source.zip && cd destin-complete
 ./install.sh native --create-db --domain-aloha alohapontoonrentals.com --domain-rent rentboatsdestinfl.com \
   --owner-email vy@example.com --nginx --certbot --email vy@example.com
 ```
-**C) Soukromý náhled bez domén** (jen IP serveru, vždy `noindex`): vynechte `--domain-*` a `--nginx`:
+**C) Soukromý náhled bez domén** (jen IP serveru, vždy `noindex`, weby chrání heslo, které instalátor vypíše): vynechte `--domain-*` a `--nginx`:
 ```bash
 ./install.sh native --create-db --owner-email vy@example.com
 ```
@@ -60,6 +60,14 @@ volitelně nastaví nginx a HTTPS. Opakované spuštění je bezpečné (existuj
 spuštění všech tří aplikací, přihlášení vlastníka s vynuceným MFA, režim `--no-db` (ve starší verzi rc.4). Databázová vrstva a admin navíc na MySQL 8.0.
 **Neotestováno:** skutečný sdílený hosting, vzdálená databáze přes TLS, MySQL 5.7, režim `docker` (v dostupném prostředí neběžel Docker démon), generování služeb systemd a certbot.
 Při prvním použití na serveru počítejte s drobnými opravami a pošlete mi případný výpis chyby.
+
+## Zálohy, údržba, hlídání
+- Instalátor nastaví noční úlohu `/etc/cron.d/destin`: záloha databáze i fotek do `/var/backups/destin`, promazání starých poptávek, kontrola. Poprvé si ji spusťte ručně: `sudo ./deploy/daily.sh`.
+- **Nastavte kopii mimo server** (`BACKUP_COPY_TO`) a šifrování (`BACKUP_PASSPHRASE_FILE`), jinak o zálohy přijdete spolu se serverem.
+- Obnova: `sudo ./deploy/restore.sh` vypíše zálohy, `sudo ./deploy/restore.sh <datum> --yes` obnoví.
+- Staré poptávky se mažou až po vyplnění `INQUIRY_RETENTION_DAYS` (dobu schvaluje majitel).
+- Údržba: `sudo ./deploy/maintenance.sh on` a `off`. Zdraví webu: `/healthz/`.
+- Náhled s heslem: `SITE_PASSWORD` v `.env`, při ostrém startu smazat a restartovat.
 
 ## Rychlost a keš
 - `--nginx` nastaví i serverovou keš: stránky se drží minutu, takže zveřejněná změna je vidět zhruba do minuty. Bez nginx je vidět hned.

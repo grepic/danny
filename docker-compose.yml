@@ -1,5 +1,7 @@
 # Local / private-staging stack: MariaDB (MySQL-compatible) + the three apps.
 # Secrets come from a git-ignored .env file (see .env.example). Do not expose the admin publicly.
+# Fixed name: the volumes are always destin_dbdata and destin_media, whatever the folder is called (deploy/backup.sh relies on it).
+name: destin
 services:
   db:
     image: mariadb:11.4
@@ -22,6 +24,7 @@ services:
     environment: { DATABASE_URL: 'mysql://destin:${DB_PASSWORD}@db:3306/destin', SITE_URL: '${ALOHA_PUBLIC_URL:-http://localhost:3001}', MEDIA_STORAGE_DIR: /data/media }
     volumes: [media:/data/media]
     ports: ['${BIND_ADDR:-127.0.0.1}:3001:3000']
+    healthcheck: { test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/healthz/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 30s, timeout: 6s, retries: 3, start_period: 20s }
     depends_on: { migrate: { condition: service_completed_successfully } }
   rent-boats:
     build: { context: ., args: { APP: rent-boats } }
@@ -29,6 +32,7 @@ services:
     environment: { DATABASE_URL: 'mysql://destin:${DB_PASSWORD}@db:3306/destin', SITE_URL: '${RENT_BOATS_PUBLIC_URL:-http://localhost:3002}', MEDIA_STORAGE_DIR: /data/media }
     volumes: [media:/data/media]
     ports: ['${BIND_ADDR:-127.0.0.1}:3002:3000']
+    healthcheck: { test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/healthz/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 30s, timeout: 6s, retries: 3, start_period: 20s }
     depends_on: { migrate: { condition: service_completed_successfully } }
   admin:
     build: { context: ., args: { APP: admin } }
@@ -36,6 +40,7 @@ services:
     environment: { DATABASE_URL: 'mysql://destin:${DB_PASSWORD}@db:3306/destin', MEDIA_STORAGE_DIR: /data/media }
     volumes: [media:/data/media]
     ports: ['127.0.0.1:3010:3000']
+    healthcheck: { test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 30s, timeout: 6s, retries: 3, start_period: 20s }
     depends_on: { migrate: { condition: service_completed_successfully } }
 volumes:
   dbdata: {}

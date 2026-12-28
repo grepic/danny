@@ -16,7 +16,7 @@ export type MediaRightsStatus = (typeof MEDIA_RIGHTS_STATUSES)[number];
 
 export const ALLOWED_UPLOAD_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as const;
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
-export const RESPONSIVE_WIDTHS = [480, 960, 1600] as const;
+export const RESPONSIVE_WIDTHS = [480, 720, 960, 1280, 1600] as const;
 
 /** Detect image type from magic bytes — never trust the client-provided MIME type. */
 export function sniffImageType(buf: Uint8Array): keyof typeof ALLOWED_UPLOAD_TYPES | null {

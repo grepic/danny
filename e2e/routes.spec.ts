@@ -84,7 +84,25 @@ for (const b of BRANDS) {
   });
 }
 
-test('Rent Boats legacy /boatrentals redirects to the experiences page', async ({ request }) => {
-  const r = await request.get('http://localhost:4002/boatrentals', { maxRedirects: 0 });
-  expect([308, 301]).toContain(r.status());
+test('old and incomplete addresses redirect in one hop', async ({ request }) => {
+  for (const [from, to] of [['http://localhost:4002/boatrentals', '/fleet/'], ['http://localhost:4002/boatrentals/', '/fleet/'], ['http://localhost:4001/faq?a=1', '/faq/?a=1']] as const) {
+    const r = await request.get(from, { maxRedirects: 0 });
+    expect(r.status(), from).toBe(308);
+    expect(r.headers()['location'], from).toMatch(new RegExp(`${to.replace('?', '\\?')}$`));
+  }
+});
+
+test('health check reports the database', async ({ request }) => {
+  const r = await request.get('http://localhost:4001/healthz/');
+  expect(await r.json()).toEqual({ ok: true, database: 'up', maintenance: false });
+});
+
+test('header fits when only the text is enlarged to 200 %', async ({ page }) => {
+  await blockExternal(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const b of BRANDS) {
+    await page.goto(b.base + '/');
+    await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), b.id).toBeLessThanOrEqual(0);
+  }
 });

@@ -23,3 +23,4 @@ export * from './release-gate.ts';
 export * from './pricing.ts';
 export * from './pricing-form.ts';
 export * from './split.ts';
+export * from './hours.ts';

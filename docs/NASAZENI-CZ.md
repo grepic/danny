@@ -53,19 +53,19 @@ docker compose run --rm admin node --experimental-strip-types packages/db/script
 Admin je dostupný i bez veřejné domény přes SSH tunel: `ssh -L 3010:127.0.0.1:3010 uzivatel@server` → http://localhost:3010.
 
 ## 6. Soukromý staging (doporučeno jako první)
-Použij pomocné domény (např. `aloha.staging.tvoje-domena.cz`), nastav `ALOHA_PUBLIC_URL`/`RENT_BOATS_PUBLIC_URL` na ně a do nginx
-přidej `auth_basic` (htpasswd). Projdi web, formulář (SMTP), plánovač, admin. Teprve potom ostré domény.
+Použij pomocné domény (např. `aloha.staging.tvoje-domena.cz`), nastav `ALOHA_PUBLIC_URL`/`RENT_BOATS_PUBLIC_URL` na ně a v `.env`
+vyplň `SITE_PASSWORD` (oba weby se ptají na heslo). Projdi web, formulář (SMTP), plánovač, admin. Teprve potom ostré domény.
 
 ## 7. Ostrý start – pořadí (nikdy dřív, než jsou splněné podmínky)
 1. `docker compose run --rm admin node --experimental-strip-types scripts/release-gate.ts` → musí hlásit **READY** (dnes 0/35 owner items (+ `demo.removed`, passes only after `pnpm demo:clear`),
    potřebné vstupy viz `OWNER-INPUTS.md`: fotky, adresa, právní texty, FareHarbor ověření, SMTP, GA4, podpisy).
 2. Zálohuj (`./deploy/backup.sh`) a připrav přesměrování starých URL (`packages/core/src/redirects.ts`) z exportu Search Console.
-3. V `.env` nastav `INDEXING_APPROVED=true` (a `LEGAL_APPROVED=true` po schválení textů) → `docker compose up -d aloha rent-boats`
+3. V `.env` smaž `SITE_PASSWORD` a nastav `INDEXING_APPROVED=true` (a `LEGAL_APPROVED=true` po schválení textů) → `docker compose up -d aloha rent-boats`
    (**bez rebuildu** – hlavičky a robots se vyhodnocují za běhu). Ověř: `curl -I https://…/` bez `X-Robots-Tag`, `/robots.txt`, `/sitemap.xml`.
 4. Search Console: ověř doménu, odešli sitemap. Analytika: viz `docs/ANALYTICS.md`.
 
 ## Zálohy, rollback
-- Cron: `15 3 * * * cd /opt/destin && ./deploy/backup.sh >> /var/log/destin-backup.log 2>&1`
+- Cron (`/etc/cron.d/destin`): `15 3 * * * root cd /opt/destin && ./deploy/daily.sh >> /var/log/destin-daily.log 2>&1`; obnova `./deploy/restore.sh`
 - Rollback: vrátit předchozí image/ZIP + `docker compose up -d`; DB migrace jsou pouze přidávací. Podrobnosti `docs/OPERATIONS.md`.
 
 ## Co je opravdu otestováno a co ne

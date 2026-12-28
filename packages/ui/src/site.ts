@@ -1,37 +1,41 @@
 import 'server-only';
 import { cache } from 'react';
 import { draftMode } from 'next/headers';
-import { getRuntimeConfig, resolveSite, type BrandId, type ResolvedSite, type RuntimeConfig } from '@destin/core';
-import { getDraftOverrides, getPublishedOverrides, hasDatabase, publicGallery, publicSlotMedia, type PublicMedia } from '@destin/db';
+import { getRuntimeConfig, resolveSite, withPublishedDates, type BrandId, type ResolvedSite, type RuntimeConfig } from '@destin/core';
+import { getDraftOverrides, getPublishedDates, getPublishedOverrides, hasDatabase, publicGallery, publicSlotMedia, type PublicMedia } from '@destin/db';
+import { recallSnapshot, rememberSnapshot, type Snapshot } from './snapshot.ts';
 
 export interface SiteData extends ResolvedSite {
   cfg: RuntimeConfig;
   preview: boolean;
   media: Record<string, PublicMedia>;
-  dataSource: 'database' | 'seed' | 'seed-fallback';
+  gallery: PublicMedia[];
+  /** 'snapshot' = database unavailable, last published copy; 'seed-fallback' = no copy either, built-in content. */
+  dataSource: 'database' | 'seed' | 'snapshot' | 'seed-fallback';
 }
 
-async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<[T, boolean]> {
-  try {
-    return [await fn(), true];
-  } catch (e) {
-    // Never leak DB errors to visitors; log a redacted line for operators.
-    console.error('[site-data] database unavailable, falling back to seed content:', (e as Error).message.split('\n')[0]);
-    return [fallback, false];
-  }
-}
+const EMPTY: Snapshot = { overrides: {}, dates: {}, media: {}, gallery: [] };
 
 /** Per-request site data: seed content merged with published (or, in draft mode, draft) overrides. */
 export const getSiteData = cache(async (brand: BrandId): Promise<SiteData> => {
   const cfg = getRuntimeConfig(brand);
+  const build = (s: Snapshot, dataSource: SiteData['dataSource'], preview = false): SiteData => {
+    const site = resolveSite(brand, s.overrides);
+    // A gallery without photos has nothing to offer in search results.
+    const pages = withPublishedDates(brand, site.pages, s.dates).map((p) => (p.kind === 'gallery' && !s.gallery.length ? { ...p, indexing: 'utility' as const } : p));
+    return { ...site, pages, cfg, preview, media: s.media, gallery: s.gallery, dataSource };
+  };
+  if (!hasDatabase()) return build(EMPTY, 'seed');
   const preview = (await draftMode()).isEnabled;
-  if (!hasDatabase()) return { ...resolveSite(brand), cfg, preview: false, media: {}, dataSource: 'seed' };
-  const [overrides, ok1] = await safe(() => (preview ? getDraftOverrides(brand) : getPublishedOverrides(brand)), {});
-  const [media, ok2] = await safe(() => publicSlotMedia(brand), {});
-  return { ...resolveSite(brand, overrides), cfg, preview, media, dataSource: ok1 && ok2 ? 'database' : 'seed-fallback' };
-});
-
-export const getGallery = cache(async (brand: BrandId): Promise<PublicMedia[]> => {
-  if (!hasDatabase()) return [];
-  return (await safe(() => publicGallery(brand), []))[0];
+  try {
+    const [overrides, dates, media, gallery] = await Promise.all([preview ? getDraftOverrides(brand) : getPublishedOverrides(brand), getPublishedDates(brand), publicSlotMedia(brand), publicGallery(brand)]);
+    const s: Snapshot = { overrides, dates, media, gallery };
+    if (!preview) await rememberSnapshot(brand, s);
+    return build(s, 'database', preview);
+  } catch (e) {
+    // Never leak DB errors to visitors; log a redacted line for operators. /healthz/ reports the outage to monitoring.
+    const s = await recallSnapshot(brand);
+    console.error(`[site-data] database unavailable, showing ${s ? 'the last published copy' : 'built-in content'}:`, (e as Error).message.split('\n')[0]);
+    return s ? build(s, 'snapshot') : build(EMPTY, 'seed-fallback');
+  }
 });

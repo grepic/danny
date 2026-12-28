@@ -53,8 +53,13 @@ export async function deleteInquiry(actor: Actor, id: string): Promise<void> {
   await audit(actor, 'inquiry.delete', id);
 }
 
-/** Retention: delete enquiries older than N days (run from a scheduled job). */
+const OLD = 'FROM inquiries WHERE created_at < NOW(3) - INTERVAL $1 DAY';
+/** Retention: delete enquiries older than N days (scripts/purge-inquiries.ts, daily). */
 export async function purgeOldInquiries(days: number): Promise<number> {
-  const r = await query('DELETE FROM inquiries WHERE created_at < NOW(3) - INTERVAL $1 DAY', [Math.trunc(days)]);
-  return r.rowCount;
+  const n = (await query(`DELETE ${OLD}`, [Math.trunc(days)])).rowCount;
+  if (n) await audit(null, 'inquiry.purge', `${n} older than ${Math.trunc(days)} days`);
+  return n;
+}
+export async function countOldInquiries(days: number): Promise<number> {
+  return Number((await query<{ n: number }>(`SELECT count(*) n ${OLD}`, [Math.trunc(days)])).rows[0]!.n);
 }

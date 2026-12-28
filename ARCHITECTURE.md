@@ -67,10 +67,10 @@ in this codebase, and no purchase event is ever emitted.
   rate limiting (raw IPs never stored), zod validation, PII excluded from logs/analytics/URLs; success is reported
   only after the database insert. Notification emails contain no personal data — staff read enquiries in the admin.
 - Media: magic-byte sniffing, size/dimension limits, decode validation, originals stored privately (0600), only
-  rights-approved assets are served, variants are EXIF-stripped AVIF/WebP/JPEG at 480/960/1600 px, slot
+  rights-approved assets are served, variants are EXIF-stripped AVIF/WebP/JPEG at 480/720/960/1280/1600 px, slot
   assignment enforces brand and eligible owner (no cross-brand or competitor imagery).
 - Headers: CSP `script-src 'self'` on the public sites (plus Google hosts when GA4 is set), nonce with `strict-dynamic` in the admin; no inline scripts, `frame-ancestors 'none'`, nosniff,
-  Referrer-Policy, Permissions-Policy, COOP, HSTS (production), `X-Robots-Tag: noindex` until indexing is approved.
+  Referrer-Policy, Permissions-Policy, COOP, HSTS (production, one day until raised by env), `X-Robots-Tag: noindex` until indexing is approved.
 
 ## Analytics & consent
 `packages/core/src/analytics.ts` defines an allow-list of non-personal events and a PII scrubber. GA4 loads only if

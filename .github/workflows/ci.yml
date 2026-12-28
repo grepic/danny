@@ -1,0 +1,41 @@
+# Runs every check of the project on each push. It deploys nothing and needs no secrets.
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      db:
+        image: mariadb:11.4
+        env: { MARIADB_ROOT_PASSWORD: ci-only, MARIADB_DATABASE: destin_test }
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=20
+    env:
+      TEST_DATABASE_URL: mysql://root:ci-only@127.0.0.1:3306/destin_test
+      E2E_DATABASE_URL: mysql://root:ci-only@127.0.0.1:3306/destin_e2e
+      PW_CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod --audit-level high
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: mysql -h127.0.0.1 -uroot -pci-only -e 'CREATE DATABASE destin_e2e CHARACTER SET utf8mb4'
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm test:e2e --trace off
+      - run: pnpm sbom
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: reports, path: "sbom.cdx.json\ntest-results/e2e-results.json", if-no-files-found: ignore }

@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { blockText, destinToday, labelGroup, getBookingHandoff, type PageContent } from '@destin/core';
 import type { SiteData } from '../site.ts';
-import { Media } from './Media.tsx';
+import { Media, SIZES } from './Media.tsx';
 import { ServiceCard } from './Blocks.tsx';
 import { Rich, Sections } from './Sections.tsx';
 import { Arrow } from './icons.tsx';
@@ -56,9 +56,9 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
             <a className="textlink" href="/fleet/">{l.all} <Arrow /></a>
           </div>
           <div className="duo">
-            <ServiceCard s={s} site={site} slot="aloha/index/02" />
+            <ServiceCard s={s} site={site} slot="aloha/index/02" sizes={SIZES.cardHalf} />
             <article className="card">
-              <Media slot="aloha/index/03" media={site.media} className="card__media" sizes="(min-width: 900px) 50vw, 100vw" />
+              <Media slot="aloha/index/03" media={site.media} className="card__media" sizes={SIZES.cardHalf} />
               <div className="card__body">
                 <p className="card__operator">{site.labels['card.guide']}</p>
                 <h3 className="card__title"><a className="card__link" href="/crab-island/">{t('crabTitle')}</a></h3>
@@ -72,7 +72,7 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
     dine: (
         <section className="section wrap" aria-labelledby="h-dine">
           <div className="feature">
-            <Media slot="aloha/index/04" media={site.media} className="feature__media" sizes="(min-width: 900px) 50vw, 100vw" />
+            <Media slot="aloha/index/04" media={site.media} className="feature__media" sizes={SIZES.feature} />
             <div className="feature__copy">
               <p className="eyebrow">{t('dineEyebrow')}</p>
               <h2 id="h-dine"><Rich text={t('dineHeading')} /></h2>
@@ -85,7 +85,7 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
     slow: (
         <section className="section wrap" aria-labelledby="h-slow">
           <div className="editorial">
-            <Media slot="aloha/index/05" media={site.media} className="editorial__media" sizes="(min-width: 900px) 40vw, 100vw" />
+            <Media slot="aloha/index/05" media={site.media} className="editorial__media" sizes={SIZES.editorial} />
             <div>
               <p className="eyebrow">{t('slowEyebrow')}</p>
               <h2 id="h-slow" className="display"><Rich text={t('slowHeading')} /></h2>
@@ -117,7 +117,7 @@ export function AlohaHome({ site, page }: { site: SiteData; page: PageContent })
           </div>
         </div>
         <div className="hero-a__visual">
-          <Media slot="aloha/index/01" media={site.media} priority className="hero-a__media" sizes="(min-width: 900px) 50vw, 100vw" />
+          <Media slot="aloha/index/01" media={site.media} priority className="hero-a__media" sizes={SIZES.heroAloha} />
           <div className="hero-a__label" aria-hidden="true"><small>{t('heroNoteSmall')}</small><b>{t('heroNote')}</b></div>
         </div>
       </section>
@@ -143,14 +143,14 @@ export function RentBoatsHome({ site, page }: { site: SiteData; page: PageConten
             <p className="section-head__intro"><Rich text={t('collectionIntro')} plain /></p>
           </div>
           <div className="bento">
-            {site.services.map((s) => <ServiceCard key={s.id} s={s} site={site} slot={cardSlots[s.id]!} />)}
+            {site.services.map((s, i) => <ServiceCard key={s.id} s={s} site={site} slot={cardSlots[s.id]!} sizes={i ? SIZES.cardSmall : SIZES.cardWide} />)}
           </div>
         </section>
     ),
     crab: (
         <section className="section wrap" aria-labelledby="h-crab">
           <div className="destination">
-            <Media slot="rent-boats/index/06" media={site.media} className="destination__media" sizes="(min-width: 900px) 50vw, 100vw" />
+            <Media slot="rent-boats/index/06" media={site.media} className="destination__media" sizes={SIZES.feature} />
             <div className="destination__copy">
               <p className="eyebrow">{t('crabEyebrow')}</p>
               <h2 id="h-crab" className="display"><Rich text={t('crabHeading')} /></h2>
@@ -222,7 +222,7 @@ export function RentBoatsHome({ site, page }: { site: SiteData; page: PageConten
             </div>
           </div>
           <div className="hero-m__art">
-            <Media slot="rent-boats/index/01" media={site.media} priority className="hero-m__media" sizes="(min-width: 900px) 50vw, 100vw" />
+            <Media slot="rent-boats/index/01" media={site.media} priority className="hero-m__media" sizes={SIZES.heroRent} />
             <span className="hero-m__coords" aria-hidden="true">30.39° N / 86.49° W</span>
           </div>
         </div>

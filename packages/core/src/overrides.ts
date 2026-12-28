@@ -47,7 +47,7 @@ function buildFields(brand: BrandId): EditableField[] {
   const fields: EditableField[] = [
     { key: `brand.${brand}.phone`, label: 'Public phone', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().regex(/^\+1-\d{3}-\d{3}-\d{4}$/, 'Format +1-850-555-0100')), help: 'E.164 style +1-850-555-0100.' },
     { key: `brand.${brand}.email`, label: 'Public email', group: 'Business profile', kind: 'fact-text', schema: factOf(z.email()) },
-    { key: `brand.${brand}.openingHours`, label: 'Opening hours (human-readable)', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().max(200)) },
+    { key: `brand.${brand}.openingHours`, label: 'Opening hours (human-readable)', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().max(200)), help: 'Write “Daily 8:00 AM – 6:00 PM” or “Mon–Fri 8 AM – 6 PM; Sat, Sun 9 AM – 5 PM” so that Google can read approved hours too.' },
     { key: `brand.${brand}.legalName`, label: 'Legal name / DBA', group: 'Business profile', kind: 'fact-text', schema: factOf(z.string().max(200)) },
     { key: `brand.${brand}.announcement`, label: 'Site notice (e.g. seasonal message)', group: 'Business profile', kind: 'text', schema: z.string().max(160) },
     { key: `menu.${brand}`, label: 'Menu and footer links', group: 'Site', kind: 'menu', schema: menuSchema(brand) },

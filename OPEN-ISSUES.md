@@ -29,3 +29,5 @@ both brands (brand column + RBAC), separate public deployments per domain; admin
 21. Deployment path on a real server (docker build, nginx, certbot, DNS) still unexecuted; follow `docs/NASAZENI-CZ.md` step 6 (private staging) first.
 22. Competitor analysis is partial: the build environment could not reach competitor domains (DNS ENOTFOUND). See `docs/KONKURENCE-CZ.md` §4.
 23. Indicative price table needs real prices and inclusions from the owner; nothing is displayed until approved and published.
+24. `INQUIRY_RETENTION_DAYS` is empty: enquiries are kept until the owner approves a period. Off-site backup target, backup passphrase and an outside uptime monitor also need the owner/host.
+25. Default share images (Open Graph) need approved photos and the approved palette. Field data (real-visitor speed) needs the launch and, for GA4, consented analytics.

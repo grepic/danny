@@ -50,3 +50,13 @@ export function breadcrumbTrail(brand: BrandId, page: PageContent): { name: stri
   trail.push({ name: page.breadcrumb, path: routePath(page.slug) });
   return trail;
 }
+
+/** Pages carry the day their content was last published in the admin (sitemap lastmod, dateModified). */
+export function withPublishedDates(brand: BrandId, pages: PageContent[], dates: Record<string, string>): PageContent[] {
+  const newest = (match: (key: string) => boolean) => Object.keys(dates).reduce((d, k) => (match(k) && dates[k]! > d ? dates[k]! : d), '');
+  return pages.map((p) => {
+    const own = [`page.${brand}.${p.slug || 'home'}.`, ...(p.kind === 'service' ? [`service.${brand}.${p.serviceId}.`] : []), ...(p.kind === 'rates' ? [`service.${brand}.`] : [])];
+    const d = newest((k) => k === `custom.${brand}.${p.slug}` || own.some((o) => k.startsWith(o)));
+    return d > p.reviewed ? { ...p, reviewed: d } : p;
+  });
+}

@@ -1,5 +1,12 @@
 # QA report — 2026-12-06 (local, production builds)
 
+## 1.5.0-rc.1 run (reliability, privacy, image sharpness) — 2026-12-28
+Lint 0, typecheck clean, build 3/3, Vitest 94/94 on MariaDB 10.11 and MySQL 8.0, `pnpm audit --prod` without known vulnerabilities. Playwright: full suite on MariaDB 186 passed / 1 skipped; admin + features (desktop) on MySQL 22 passed. Release gate: blocked as expected (exit 2).
+Photo size hints: 473 places at 11 window widths on both sites, 0 outside the limits (`scripts/check-image-sizes.mjs`, demo pictures).
+Run by hand on local production builds: database down with and without a saved copy (200 with the published phone / 503); maintenance on and off, also behind nginx 1.24 with its cache; password on pages, photos and API; old addresses in one redirect; www redirect with the installer's nginx configuration (HTTP only).
+Backup and restore, native mode, separate test database: encrypted backup, deleted photos and a dropped table restored, photos identical; refused when a photo is missing or the passphrase is wrong; copy with rsync to a local folder; nightly job deleted one 400-day-old test enquiry and kept the new one.
+Not tested: Docker mode of these scripts, the cron job on a real server, HTTPS/certbot, real hosting, the CI workflow, Safari and Firefox.
+
 ## 1.4.0-rc.1 run (public sites without a browser framework, caching) — 2026-12-25
 Lint 0, typecheck clean, build 3/3, Vitest 83/83 on MariaDB 10.11 and MySQL 8.0. Playwright: full suite on MariaDB 184 passed / 1 skipped; admin + features (desktop) on MySQL 22 passed.
 Lighthouse 12 (mobile, local server, placeholder or demo pictures): performance 99–100, accessibility 100, best practices 100 on both home pages, Aloha /pontoon/ and Rent Boats /plan/; LCP 1.7–1.9 s, CLS 0, 97–133 KiB in total (6 December: performance 91–96, 274–285 KiB). SEO 66–69 only because the sites are still `noindex` (release gate).

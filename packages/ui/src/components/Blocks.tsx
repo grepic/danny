@@ -1,7 +1,7 @@
 import { destinToday, fill, formatPhone, labelGroup, formatUsd, fromPrice, getBookingHandoff, isPriceTableVisible, getOperator, type PageContent, type Service, type ServiceKind } from '@destin/core';
 import { SaveButton, ShareButtons } from './Widgets.tsx';
 import type { SiteData } from '../site.ts';
-import { Media } from './Media.tsx';
+import { Media, SIZES } from './Media.tsx';
 import { Arrow } from './icons.tsx';
 import { serializeJsonLd } from '@destin/core';
 
@@ -25,7 +25,7 @@ export function PageHero({ page, site, aside }: { page: PageContent; site: SiteD
           </div>
         )}
       </div>
-      {aside ?? (hasMedia && <Media slot={page.heroSlot!} media={site.media} priority className="page-hero__media" sizes="(min-width: 900px) 45vw, 100vw" />)}
+      {aside ?? (hasMedia && <Media slot={page.heroSlot!} media={site.media} priority className="page-hero__media" sizes={SIZES.hero} />)}
     </header>
   );
 }
@@ -37,14 +37,14 @@ export function capacityText(s: Service): { value: string; note?: string } {
   return { value: `Up to ${c.value} guests*`, note: c.note };
 }
 
-export function ServiceCard({ s, site, slot, headingLevel = 3 }: { s: Service; site: SiteData; slot: string; headingLevel?: 2 | 3 }) {
+export function ServiceCard({ s, site, slot, headingLevel = 3, sizes = SIZES.card }: { s: Service; site: SiteData; slot: string; headingLevel?: 2 | 3; sizes?: string }) {
   const op = getOperator(s.operatorId);
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const cap = capacityText(s);
   const t = labelGroup(site.labels, 'card');
   return (
     <article className="card">
-      <Media slot={slot} media={site.media} sizes="(min-width: 900px) 33vw, 100vw" className="card__media" />
+      <Media slot={slot} media={site.media} sizes={sizes} className="card__media" />
       <div className="card__body">
         <p className="card__operator">{op.name}</p>
         <H className="card__title">

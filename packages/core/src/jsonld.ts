@@ -1,13 +1,14 @@
 import type { Brand, BrandId, PageContent } from './types.ts';
 import { getBrand } from './brands.ts';
 import { getOperator, getService, operators } from './catalog.ts';
+import { parseOpeningHours } from './hours.ts';
 import { absoluteUrl, breadcrumbTrail, routePath } from './routes.ts';
 
 type Node = Record<string, unknown>;
 
-/** Facts may only enter structured data when they have a published or approved source. */
+/** Facts may only enter structured data when they have a published or approved source; disputed ones wait for the owner. */
 function usable<T>(f: { value: T | null; status: string }): T | null {
-  return f.value !== null && (f.status === 'approved' || f.status === 'published-unverified' || f.status === 'conflict') ? f.value : null;
+  return f.value !== null && (f.status === 'approved' || f.status === 'published-unverified') ? f.value : null;
 }
 
 export function orgId(siteUrl: string): string {
@@ -23,14 +24,17 @@ function organizationNode(brand: Brand, siteUrl: string): Node {
     logo: { '@type': 'ImageObject', url: absoluteUrl(siteUrl, '/assets/brand/logo-horizontal-color.png') },
     description: brand.description,
   };
+  const legalName = usable(brand.legalName);
+  if (legalName) node.legalName = legalName;
   const phone = usable(brand.phone);
   if (phone) node.telephone = phone;
   const email = usable(brand.email);
   if (email) node.email = email;
-  // Address is shown on-page with identical text (NAP consistency). Status "conflict" is tracked by the release gate.
   const address = usable(brand.address);
   if (address) node.address = { '@type': 'PostalAddress', ...address };
   if (brand.schemaType === 'LocalBusiness') {
+    const hours = brand.openingHours.status === 'approved' && brand.openingHours.value ? parseOpeningHours(brand.openingHours.value) : null;
+    if (hours) node.openingHoursSpecification = hours.map((h) => ({ '@type': 'OpeningHoursSpecification', ...h }));
     node.areaServed = { '@type': 'City', name: 'Destin, Florida' };
     node.image = absoluteUrl(siteUrl, '/assets/social/google-business-cover.jpg');
   }
@@ -48,8 +52,8 @@ function operatorNode(id: keyof typeof operators): Node {
   return node;
 }
 
-export function buildJsonLd(brandId: BrandId, page: PageContent, siteUrl: string): Node {
-  const brand = getBrand(brandId);
+/** `brand` is the resolved brand of the site, so search engines read the same phone, e-mail and hours as visitors. */
+export function buildJsonLd(brandId: BrandId, page: PageContent, siteUrl: string, brand: Brand = getBrand(brandId)): Node {
   const pageUrl = absoluteUrl(siteUrl, routePath(page.slug));
   const graph: Node[] = [
     organizationNode(brand, siteUrl),

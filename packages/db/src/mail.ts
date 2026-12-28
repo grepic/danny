@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import nodemailer from 'nodemailer';
-import { query } from './client.ts';
+import type { BrandId } from '@destin/core';
+import { hasDatabase, query } from './client.ts';
 
 export type MailMode = 'smtp' | 'sink' | 'none';
 
@@ -9,6 +10,17 @@ export function mailMode(): MailMode {
   // The sink is never allowed in production: it would report success without delivery.
   if (process.env.MAIL_MODE === 'sink' && process.env.DEPLOY_ENV !== 'production') return 'sink';
   return 'none';
+}
+
+/** Inbox for new enquiries. Outside production a placeholder is enough, because the sink only stores the message. */
+export function inquiryRecipient(brand: BrandId): string | null {
+  const to = process.env[brand === 'aloha' ? 'INQUIRY_RECIPIENT_ALOHA' : 'INQUIRY_RECIPIENT_RENT_BOATS']?.trim();
+  return to || (process.env.DEPLOY_ENV === 'production' ? null : 'owner@localhost');
+}
+
+/** The form is offered only when someone will hear about the message. */
+export function canTakeInquiries(brand: BrandId): boolean {
+  return hasDatabase() && (process.env.DEPLOY_ENV !== 'production' || (mailMode() !== 'none' && inquiryRecipient(brand) !== null));
 }
 
 /**

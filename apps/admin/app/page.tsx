@@ -1,5 +1,5 @@
 import { evaluateReleaseGate, type BrandId } from '@destin/core';
-import { approvedMediaCounts, demoAssetCount, getPublishedOverrides, getSignoffs, listInquiries, mailMode, query } from '@destin/db';
+import { approvedMediaCounts, canTakeInquiries, demoAssetCount, getPublishedOverrides, getSignoffs, listInquiries, mailMode, query } from '@destin/db';
 import { requireUser, publicUrl } from '../lib/auth';
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
@@ -14,9 +14,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     <>
       <h1>Dashboard</h1>
       {denied && <p className="msg msg--err">Your role ({u.role}) does not allow that action.</p>}
+      {failed > 0 && <p className="msg msg--err" role="alert">{failed} enquiry notification{failed === 1 ? ' was' : 's were'} not delivered by e-mail. <a href="/inquiries">Read the enquiries here</a> and check SMTP_URL and the recipients on the server.</p>}
+      {process.env.DEPLOY_ENV === 'production' && !(canTakeInquiries('aloha') && canTakeInquiries('rent-boats')) && <p className="msg msg--err">The contact form is switched off on at least one site: SMTP_URL or its recipient (INQUIRY_RECIPIENT_…) is missing on the server.</p>}
       <div className="grid">
         <div className="card stat"><span className="muted">Release gate</span><b>{gate.releaseReady ? 'READY' : 'BLOCKED'}</b><span className="muted">{passed} / {gate.checks.length} checks pass</span></div>
-        <div className="card stat"><span className="muted">New inquiries</span><b>{newInq}</b>{failed > 0 && <span className="pill pill--bad">{failed} notification(s) failed</span>}</div>
+        <div className="card stat"><span className="muted">New inquiries</span><b>{newInq}</b></div>
         <div className="card stat"><span className="muted">Approved photos</span><b>{(media.aloha ?? 0) + (media['rent-boats'] ?? 0)}</b><span className="muted">Aloha {media.aloha ?? 0} · Rent Boats {media['rent-boats'] ?? 0}</span></div>
         <div className="card stat"><span className="muted">Email delivery</span><b>{mailMode().toUpperCase()}</b><span className="muted">{mailMode() === 'sink' ? 'Local test capture only' : mailMode() === 'none' ? 'Not configured' : 'SMTP'}</span></div>
       </div>

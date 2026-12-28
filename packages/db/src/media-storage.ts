@@ -9,7 +9,7 @@ export function storageRoot(): string {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const VARIANT = /^w(480|960|1600)\.(webp|avif|jpg)$/;
+const VARIANT = /^w(480|720|960|1280|1600)\.(webp|avif|jpg)$/;
 
 export interface Variant {
   file: string;

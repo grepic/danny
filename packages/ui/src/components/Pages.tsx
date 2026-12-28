@@ -3,11 +3,11 @@ import { CompareToggles, ContactForm, Filterable, Lightbox, Planner, type Lightb
 import type { SiteData } from '../site.ts';
 import type { PublicMedia } from '@destin/db';
 import { BookingPanel, PageHero, ServiceCard, ServiceFacts, capacityText } from './Blocks.tsx';
-import { Media, Picture } from './Media.tsx';
+import { Media, Picture, SIZES } from './Media.tsx';
 import { PriceTableView } from './PriceTableView.tsx';
 import { Rich, Sections } from './Sections.tsx';
 import { Arrow } from './icons.tsx';
-import { hasDatabase, mailMode } from '@destin/db';
+import { canTakeInquiries } from '@destin/db';
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 const sp = (p: SearchParams, k: string) => (typeof p[k] === 'string' ? (p[k] as string).slice(0, 200) : undefined);
@@ -24,7 +24,8 @@ export function FleetBody({ site, page }: { site: SiteData; page: PageContent })
   return (
     <>
       <PageHero page={page} site={site} />
-      <section className="section wrap" aria-label="Experiences">
+      <section className="section wrap" aria-labelledby="experience-list">
+        <h2 id="experience-list" className="sr-only">Experiences</h2>
         <Filterable kinds={kinds} t={labelGroup(site.labels, 'filter')}>
           {site.services.map((s, i) => (
             <li key={s.id} data-kind={s.kind} data-name={s.name} data-order={i} data-text={`${s.name} ${s.tagline} ${getOperator(s.operatorId).name} ${s.summary}`}>
@@ -34,7 +35,7 @@ export function FleetBody({ site, page }: { site: SiteData; page: PageContent })
           {b === 'aloha' && (
             <li data-kind="guide" data-name={blockText(page, 'crabTitle')} data-order={9} data-text="Crab Island sandbar destination guide tides family">
               <article className="card">
-                <Media slot="aloha/fleet/02" media={site.media} className="card__media" sizes="(min-width: 900px) 33vw, 100vw" />
+                <Media slot="aloha/fleet/02" media={site.media} className="card__media" sizes={SIZES.card} />
                 <div className="card__body">
                   <p className="card__operator">{site.labels['card.guide']}</p>
                   <h3 className="card__title"><a className="card__link" href="/crab-island/">{blockText(page, 'crabTitle')}</a></h3>
@@ -58,8 +59,8 @@ export function ServiceBody({ site, page }: { site: SiteData; page: PageContent 
   const items: LightboxItem[] = slots.map((slot, i) => ({
     key: slot,
     caption: site.media[slot]?.alt || `${s.name} — original photo ${i + 1} pending`,
-    thumb: <Media slot={slot} media={site.media} sizes="(min-width: 900px) 25vw, 50vw" showTag={false} />,
-    full: <Media slot={slot} media={site.media} sizes="100vw" />,
+    thumb: <Media slot={slot} media={site.media} sizes={i === 0 ? SIZES.galleryLarge : i === 3 ? SIZES.galleryLast : SIZES.gallerySmall} showTag={false} />,
+    full: <Media slot={slot} media={site.media} sizes={SIZES.full} />,
   }));
   return (
     <>
@@ -145,7 +146,7 @@ export function CompareBody({ site, page }: { site: SiteData; page: PageContent 
         <CompareToggles options={cols.map((c) => ({ id: c.id, label: c.label }))} t={labelGroup(site.labels, 'compare')}>
           {cols.map((c) => (
             <article className="compare__col" data-compare-col={c.id} key={c.id}>
-              <Media slot={c.slot} media={site.media} className="card__media" sizes="(min-width: 900px) 33vw, 100vw" />
+              <Media slot={c.slot} media={site.media} className="card__media" sizes={cols.length > 2 ? SIZES.compare3 : SIZES.compare2} />
               <p className="card__operator">{c.operator}</p>
               <h2 className="compare__title">{c.label}</h2>
               <dl>
@@ -203,7 +204,7 @@ export function GalleryBody({ site, page, photos }: { site: SiteData; page: Page
         {photos.length ? (
           <Lightbox
             label="Gallery"
-            items={photos.map((m) => ({ key: m.id, caption: `${m.alt} — Photo: ${m.credit}`, thumb: <Picture m={m} sizes="(min-width: 900px) 25vw, 50vw" />, full: <Picture m={m} sizes="100vw" /> }))}
+            items={photos.map((m, i) => ({ key: m.id, caption: `${m.alt} — Photo: ${m.credit}`, thumb: <Picture m={m} sizes={i === 0 ? SIZES.galleryLarge : i === 3 && photos.length === 4 ? SIZES.galleryLast : SIZES.gallerySmall} />, full: <Picture m={m} sizes={SIZES.full} /> }))}
           />
         ) : (
           <div className="empty empty--large">
@@ -222,7 +223,7 @@ export function ContactBody({ site, page, params }: { site: SiteData; page: Page
   const b = site.brand;
   const phone = b.phone.value ? formatPhone(b.phone.value) : null;
   const status = sp(params, 'status');
-  const formAvailable = hasDatabase() && (mailMode() !== 'none' || site.cfg.deployEnv !== 'production');
+  const formAvailable = canTakeInquiries(b.id);
   const svc = sp(params, 'service');
   return (
     <>

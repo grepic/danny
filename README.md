@@ -58,6 +58,6 @@ node --experimental-strip-types scripts/route-inventory.ts   # regenerates ROUTE
 ## Documentation
 `ARCHITECTURE.md` · `IMPLEMENTATION_PLAN.md` · `CHANGELOG.md` · `ROUTE-INVENTORY.csv` · `SEO-AUDIT.md` ·
 `QA-REPORT.md` · `OWNER-INPUTS.md` · `OPEN-ISSUES.md` · `RELEASE-CHECKLIST.md` · `RELEASE-GATE.json` ·
-`docs/OPERATIONS.md` (deployment, redirects, backup/restore, rollback, incidents) · `docs/ANALYTICS.md` (GA4/GSC/
+`docs/OPERATIONS.md` (deployment, redirects, backup/restore, maintenance, monitoring, rollback, incidents) · `docs/ANALYTICS.md` (GA4/GSC/
 FareHarbor/consent checklist) · `docs/LOCAL-SEO.md` (NAP audit, GBP/Bing/Apple checklist, review templates) ·
 `docs/INTEGRATIONS.md` (credentials checklist) · `docs/ZPRAVA-CZ.md` (souhrn v češtině) · `docs/screenshots/`.

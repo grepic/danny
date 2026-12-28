@@ -138,6 +138,11 @@ d('database integration (TEST_DATABASE_URL)', () => {
     expect(u.disabled).toBe(false);
     expect(Math.abs(u.created_at.getTime() - Date.now())).toBeLessThan(60_000);
     expect(await db.purgeOldInquiries(1)).toBe(0);
+    await db.query('UPDATE inquiries SET created_at = NOW(3) - INTERVAL 40 DAY WHERE id=$1', [id]);
+    expect(await db.countOldInquiries(41)).toBe(0);
+    expect(await db.purgeOldInquiries(39)).toBe(1);
+    expect((await db.listAudit(1))[0]).toMatchObject({ action: 'inquiry.purge', target: '1 older than 39 days' });
+    expect(await db.getPublishedDates('aloha')).toEqual(expect.any(Object));
   });
 
   it('is strict: over-long values fail instead of being silently cut', async () => {

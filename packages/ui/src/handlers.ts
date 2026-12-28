@@ -4,7 +4,9 @@ import { draftMode } from 'next/headers';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { MIN_FORM_FILL_MS, destinToday, flattenZodErrors, getRuntimeConfig, inquirySchema, INQUIRY_TOPIC_LABELS, robotsTxt, sitemapEntries, type BrandId } from '@destin/core';
 import { getSiteData } from './site.ts';
-import { createInquiry, deliverInternal, hasDatabase, isPublicAsset, keyedHash, mailMode, rateLimit, readVariant, setDeliveryStatus } from '@destin/db';
+import { inMaintenance, RETRY_AFTER } from './maintenance.ts';
+import { wasPublicAsset } from './snapshot.ts';
+import { createInquiry, deliverInternal, hasDatabase, isPublicAsset, canTakeInquiries, inquiryRecipient, keyedHash, mailMode, query, rateLimit, readVariant, setDeliveryStatus } from '@destin/db';
 
 const MAX_BODY = 24 * 1024;
 
@@ -37,8 +39,7 @@ export function createInquiryHandler(brand: BrandId) {
     const ctype = req.headers.get('content-type') ?? '';
     if (!/^(multipart\/form-data|application\/x-www-form-urlencoded)/.test(ctype)) return respond(415, { ok: false, message: 'Unsupported form encoding.' }, 'error');
     if (Number(req.headers.get('content-length') ?? 0) > MAX_BODY) return respond(413, { ok: false, message: 'Message too long.' }, 'error');
-    if (!hasDatabase()) return respond(503, { ok: false, message: 'Online enquiries are not available. Please call or email.' }, 'unavailable');
-    if (cfg.deployEnv === 'production' && mailMode() === 'none') return respond(503, { ok: false, message: 'Online enquiries are not available. Please call or email.' }, 'unavailable');
+    if (!canTakeInquiries(brand) || (await inMaintenance())) return respond(503, { ok: false, message: 'Online enquiries are not available. Please call or email.' }, 'unavailable');
 
     let raw: Record<string, string>;
     try {
@@ -70,8 +71,8 @@ export function createInquiryHandler(brand: BrandId) {
       console.error('[inquiry] store failed', (e as Error).message.split('\n')[0]);
       return respond(503, { ok: false, message: 'Your message could not be saved. Please call or email.' }, 'unavailable');
     }
-    const recipient = process.env[brand === 'aloha' ? 'INQUIRY_RECIPIENT_ALOHA' : 'INQUIRY_RECIPIENT_RENT_BOATS'] || 'owner@localhost';
-    if (mailMode() !== 'none') {
+    const recipient = inquiryRecipient(brand);
+    if (recipient && mailMode() !== 'none') {
       const subject = `New website enquiry (${brand}): ${INQUIRY_TOPIC_LABELS[data.topic]}`;
       // Notification contains no message body or contact details: staff read the enquiry in the authenticated admin.
       const body = `A new enquiry was received on ${cfg.siteUrl}.\nTopic: ${INQUIRY_TOPIC_LABELS[data.topic]}\nReference: ${id}\nOpen the admin Inquiries page to read and reply.`;
@@ -131,11 +132,11 @@ export function createMediaHandler(brand: BrandId) {
   return async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string; file: string }> }) {
     const { id, file } = await ctx.params;
     if (!hasDatabase()) return new NextResponse('Not found', { status: 404 });
-    if (!(await isPublicAsset(brand, id).catch(() => false))) return new NextResponse('Not found', { status: 404 });
+    if (!(await isPublicAsset(brand, id).catch(() => wasPublicAsset(brand, id)))) return new NextResponse('Not found', { status: 404 });
     const buf = await readVariant(brand, id, file);
     if (!buf) return new NextResponse('Not found', { status: 404 });
     return new NextResponse(new Uint8Array(buf), {
-      headers: { 'Content-Type': TYPES[file.split('.').pop()!]!, 'Cache-Control': 'public, max-age=2592000, s-maxage=86400, stale-while-revalidate=604800', 'X-Content-Type-Options': 'nosniff' },
+      headers: { 'Content-Type': TYPES[file.split('.').pop()!]!, 'Cache-Control': process.env.SITE_PASSWORD ? 'private, no-store' : 'public, max-age=2592000, s-maxage=86400, stale-while-revalidate=604800', 'X-Content-Type-Options': 'nosniff' },
     });
   };
 }
@@ -165,7 +166,9 @@ export function createSitemapHandler(brand: BrandId) {
     const cfg = getRuntimeConfig(brand);
     // Fail closed: no public sitemap until the release gate passes and indexing is approved.
     if (!cfg.indexingEnabled) return new NextResponse('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
-    const urls = sitemapEntries(brand, cfg, (await getSiteData(brand)).pages)
+    const site = await getSiteData(brand);
+    if (site.dataSource === 'seed-fallback' || (await inMaintenance())) return new NextResponse('Temporarily unavailable', { status: 503, headers: { 'Retry-After': RETRY_AFTER, 'Cache-Control': 'no-store' } });
+    const urls = sitemapEntries(brand, cfg, site.pages)
       .map((e) => `  <url><loc>${xmlEscape(e.url)}</loc><lastmod>${e.lastModified}</lastmod></url>`)
       .join('\n');
     return new NextResponse(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, {
@@ -193,4 +196,12 @@ export function createManifestHandler(brand: BrandId) {
       { headers: { 'Content-Type': 'application/manifest+json' } },
     );
   };
+}
+
+/* ---------------- Health check ---------------- */
+
+/** For uptime monitoring and containers: 503 while the database is unreachable (the site then runs on its last published copy). */
+export async function healthHandler() {
+  const database = !hasDatabase() ? 'off' : await query('SELECT 1').then(() => 'up', () => 'down');
+  return NextResponse.json({ ok: database !== 'down', database, maintenance: await inMaintenance() }, { status: database === 'down' ? 503 : 200, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }

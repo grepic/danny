@@ -49,6 +49,8 @@ export function getPool(): mysql.Pool {
       connectionLimit: max,
       maxIdle: max,
       idleTimeout: 10_000,
+      // An unreachable database must not keep visitors waiting; pages then come from the last published copy.
+      connectTimeout: 4_000,
       ssl: process.env.DATABASE_SSL === 'require' ? { rejectUnauthorized: true } : undefined,
       allowPublicKeyRetrieval: mayFetchServerKey(uri),
       charset: 'utf8mb4_bin',

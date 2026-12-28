@@ -17,6 +17,12 @@ export async function getPublishedOverrides(brand: BrandId): Promise<Record<stri
   return Object.fromEntries(r.rows.map((x) => [x.key, x.published]));
 }
 
+/** Day (UTC) each value was last published or withdrawn. */
+export async function getPublishedDates(brand: BrandId): Promise<Record<string, string>> {
+  const r = await query<{ key: string; published_at: Date }>('SELECT `key`, published_at FROM content_overrides WHERE brand=$1 AND published_at IS NOT NULL', [brand]);
+  return Object.fromEntries(r.rows.map((x) => [x.key, x.published_at.toISOString().slice(0, 10)]));
+}
+
 /** Draft view: published values overlaid with pending drafts (used for authenticated preview). */
 export async function getDraftOverrides(brand: BrandId): Promise<Record<string, unknown>> {
   const r = await query<{ key: string; published: unknown; draft: unknown }>('SELECT `key`, published, draft FROM content_overrides WHERE brand=$1', [brand]);

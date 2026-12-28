@@ -250,7 +250,7 @@ export const rentBoatsPages: PageContent[] = [
     slug: 'rates',
     kind: 'rates',
     title: 'Destin Boat Rental & Charter Rates | Rent Boats Destin',
-    description: 'Compare full operator quotes for pontoons, slide boats and fishing charters, including duration, equipment and additional fees. Live prices come from each operator.',
+    description: 'Compare full operator quotes for pontoons, slide boats and fishing charters, including duration, equipment and extra fees. Live prices come from each operator.',
     h1: 'Rates & availability',
     eyebrow: 'Plan your day',
     lead: 'Each operator publishes live rates in its own booking system. Compare complete quotes — inclusions and terms differ by provider.',

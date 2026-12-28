@@ -17,7 +17,7 @@ export interface CustomPage {
   text: PageText;
 }
 
-const RESERVED = new Set(['home', 'new', 'api', 'media', 'assets', 'admin', 'login', 'index', 'sitemap', 'robots', 'manifest', 'favicon', '404', '500']);
+const RESERVED = new Set(['home', 'healthz', 'new', 'api', 'media', 'assets', 'admin', 'login', 'index', 'sitemap', 'robots', 'manifest', 'favicon', '404', '500']);
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Null when the address can be used for a new page. */

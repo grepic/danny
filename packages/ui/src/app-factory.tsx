@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ReactElement, ReactNode } from 'react';
 import { buildJsonLd, buildSeo, getPage, isRoutePublic, labelGroup, routePath, type BrandId, type PageContent, type SeoMeta } from '@destin/core';
-import { getGallery, getSiteData, type SiteData } from './site.ts';
+import { inMaintenance, RETRY_AFTER } from './maintenance.ts';
+import { getSiteData, type SiteData } from './site.ts';
 import { Breadcrumbs, Footer, Header, PreviewBar, SkipLink, StickyCta } from './components/Chrome.tsx';
 import { JsonLd } from './components/Blocks.tsx';
 import { AlohaHome, RentBoatsHome } from './components/Home.tsx';
@@ -120,7 +121,18 @@ function NotFound({ site }: { site: SiteData }) {
   );
 }
 
-async function Body(site: SiteData, page: PageContent, sp: SearchParams): Promise<ReactElement> {
+/** Sent with status 503, so search engines keep the pages they know. */
+function Maintenance({ site }: { site: SiteData }) {
+  const t = labelGroup(site.labels, 'pause');
+  return (
+    <main id="main" tabIndex={-1} className="notfound wrap" data-page="maintenance">
+      <h1>{t.heading}</h1>
+      <p className="lead">{t.lead}</p>
+    </main>
+  );
+}
+
+function Body(site: SiteData, page: PageContent, sp: SearchParams): ReactElement {
   switch (page.kind) {
     case 'home': return site.brand.id === 'aloha' ? <AlohaHome site={site} page={page} /> : <RentBoatsHome site={site} page={page} />;
     case 'fleet': return <FleetBody site={site} page={page} />;
@@ -128,7 +140,7 @@ async function Body(site: SiteData, page: PageContent, sp: SearchParams): Promis
     case 'rates': return <RatesBody site={site} page={page} />;
     case 'compare': return <CompareBody site={site} page={page} />;
     case 'plan': return <PlanBody site={site} page={page} params={sp} />;
-    case 'gallery': return <GalleryBody site={site} page={page} photos={await getGallery(site.brand.id)} />;
+    case 'gallery': return <GalleryBody site={site} page={page} photos={site.gallery} />;
     case 'contact': return <ContactBody site={site} page={page} params={sp} />;
     case 'search': return <SearchBody site={site} page={page} params={sp} />;
     case 'legal': return <LegalBody site={site} page={page} />;
@@ -138,17 +150,18 @@ async function Body(site: SiteData, page: PageContent, sp: SearchParams): Promis
 }
 
 export function createSite(brand: BrandId) {
-  async function render(site: SiteData, page: PageContent | undefined, sp: SearchParams): Promise<string> {
+  async function render(site: SiteData, page: PageContent | undefined, sp: SearchParams, paused: boolean): Promise<string> {
     const { renderToStaticMarkup } = await import('react-dom/server');
+    if (paused) return renderToStaticMarkup(<Document site={site} title={site.labels['pause.heading']!} seo={null} path=""><Maintenance site={site} /></Document>);
     if (!page) return renderToStaticMarkup(<Document site={site} title="Page not found" seo={null} path=""><NotFound site={site} /></Document>);
     const seo = buildSeo(brand, page, site.cfg);
     const sticky = page.kind === 'home' || page.kind === 'service' || page.kind === 'fleet' || page.kind === 'rates';
     return renderToStaticMarkup(
       <Document site={site} title={seo.title} seo={seo} path={routePath(page.slug)}>
-        <JsonLd data={buildJsonLd(brand, page, site.cfg.siteUrl)} />
+        <JsonLd data={buildJsonLd(brand, page, site.cfg.siteUrl, site.brand)} />
         <Breadcrumbs brand={brand} page={page} />
         <main id="main" tabIndex={-1} data-page={page.slug || 'home'} data-kind={page.kind} className={sticky ? 'has-sticky' : undefined}>
-          {await Body(site, page, sp)}
+          {Body(site, page, sp)}
         </main>
         {sticky && <StickyCta site={site} serviceId={page.kind === 'service' ? page.serviceId : undefined} />}
       </Document>,
@@ -161,15 +174,19 @@ export function createSite(brand: BrandId) {
     const found = slug === null ? undefined : site.pages.find((p) => p.slug === slug);
     const page = found && isRoutePublic(found, site.cfg) ? found : undefined;
     const query = new URL(req.url).searchParams;
-    const html = `<!DOCTYPE html>${await render(site, page, Object.fromEntries(query))}`;
+    const paused = !site.preview && (await inMaintenance());
+    const html = `<!DOCTYPE html>${await render(site, page, Object.fromEntries(query), paused)}`;
 
-    const cacheable = page && !site.preview && site.dataSource !== 'seed-fallback' && !(QUERY_KINDS.has(page.kind) && query.size > 0);
+    // Without the published content (or during maintenance) the answer is temporary: 503 tells caches and search engines so.
+    const temporary = paused || site.dataSource === 'seed-fallback';
+    const cacheable = page && !temporary && !site.preview && site.dataSource !== 'snapshot' && !process.env.SITE_PASSWORD && !(QUERY_KINDS.has(page.kind) && query.size > 0);
     const headers: Record<string, string> = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': cacheable ? PAGE_CACHE : NO_CACHE, 'Speculation-Rules': '"/api/speculation/"' };
     if (cacheable) {
       // Weak: the same content may be sent with a different compression.
       headers.ETag = `W/"${createHash('sha256').update(html).digest('base64url').slice(0, 22)}"`;
       if (req.headers.get('if-none-match')?.split(/\s*,\s*/).includes(headers.ETag)) return new Response(null, { status: 304, headers });
     }
-    return new Response(html, { status: page ? 200 : 404, headers });
+    if (temporary) headers['Retry-After'] = RETRY_AFTER;
+    return new Response(html, { status: temporary ? 503 : page ? 200 : 404, headers });
   };
 }

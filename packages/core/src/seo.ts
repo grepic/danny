@@ -47,5 +47,6 @@ export function robotsTxt(cfg: RuntimeConfig): string {
   if (!cfg.indexingEnabled) {
     return ['# Indexing is disabled until the release gate passes and the owner approves launch.', 'User-agent: *', 'Disallow: /', ''].join('\n');
   }
-  return ['User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /search/', 'Disallow: /plan/', '', `Sitemap: ${cfg.siteUrl}/sitemap.xml`, ''].join('\n');
+  // Pages that must stay out of the index say so themselves (noindex); blocking them here would hide that from crawlers.
+  return ['User-agent: *', 'Allow: /', 'Disallow: /api/', '', `Sitemap: ${cfg.siteUrl}/sitemap.xml`, ''].join('\n');
 }

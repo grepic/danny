@@ -111,6 +111,7 @@ SMTP_URL=
 MAIL_FROM=
 INQUIRY_RECIPIENT_ALOHA=
 INQUIRY_RECIPIENT_RENT_BOATS=
+INQUIRY_RETENTION_DAYS=
 NEXT_PUBLIC_GA4_ID=
 EOF
   mkdir -p "$ROOT/.media-storage"
@@ -118,12 +119,18 @@ EOF
   log "wrote .env (chmod 600). Edit SMTP_URL / recipients later to enable the contact form."
 }
 
+# Without domains the sites are reachable at the server's address, so they always get a password (also with an older .env).
+protect_preview() {
+  [ -z "$DOM_ALOHA" ] && [ "$(envval DEPLOY_ENV)" != "production" ] && [ -z "$(envval SITE_PASSWORD)" ] || return 0
+  set_env SITE_PASSWORD "$(openssl rand -hex 8)"
+}
+
 set_env() { # set_env KEY VALUE  (replace or append in .env)
   local k="$1" v="$2"
   if grep -q "^$k=" .env; then local tmp; tmp="$(mktemp)"; awk -v k="$k" -v v="$v" 'BEGIN{FS=OFS="="} $1==k{print k"="v; next} {print}' .env > "$tmp" && cat "$tmp" > .env && rm -f "$tmp"; else echo "$k=$v" >> .env; fi
 }
 db_root() { local bin=mysql; have mariadb && bin=mariadb; $SUDO "$bin" --batch --skip-column-names; } # SQL on stdin, as the server's root (unix socket)
-envval() { grep -m1 "^$1=" .env | cut -d= -f2-; }
+envval() { { grep -m1 "^$1=" .env || true; } | cut -d= -f2-; }
 
 create_owner() {
   [ -n "$OWNER_EMAIL" ] || { log "Skipping owner creation (pass --owner-email to create it, or run: pnpm admin:create-owner -- --email you@example.com)"; return; }
@@ -146,14 +153,15 @@ write_nginx() {
 proxy_cache_path /var/cache/nginx/destin levels=1:2 keys_zone=destin:10m max_size=1g inactive=7d use_temp_path=off;
 EOF
   for pair in "$DOM_ALOHA:3001" "$DOM_RENT:3002"; do d="${pair%%:*}"; p="${pair##*:}"; cat <<EOF
+server { listen 80; server_name www.$d; return 301 \$scheme://$d\$request_uri; }
 server {
-  listen 80; server_name $d www.$d; client_max_body_size 64k;
+  listen 80; server_name $d; client_max_body_size 64k;
   gzip on; gzip_vary on; gzip_types text/css application/javascript text/javascript application/json image/svg+xml application/xml;
   location / {
     proxy_pass http://127.0.0.1:$p; proxy_http_version 1.1;
     proxy_set_header Host \$host; proxy_set_header X-Forwarded-Host \$host; proxy_set_header X-Forwarded-Proto \$scheme; proxy_set_header X-Forwarded-For \$remote_addr;
     proxy_cache destin; proxy_cache_key \$scheme\$host\$request_uri; proxy_cache_lock on; proxy_cache_background_update on;
-    proxy_cache_use_stale updating error timeout http_502 http_503 http_504;
+    proxy_cache_use_stale updating error timeout http_502 http_504;   # not 503: that is the maintenance page
     proxy_cache_bypass \$cookie___prerender_bypass; proxy_no_cache \$cookie___prerender_bypass;   # draft previews
     add_header X-Cache \$upstream_cache_status;
   }
@@ -176,6 +184,7 @@ EOF
 cmd_docker() {
   have docker && docker compose version >/dev/null 2>&1 || die "Docker with the compose plugin is required (see ./install.sh check)"
   write_env
+  protect_preview
   [ -n "$DOM_ALOHA" ] && set_env BIND_ADDR 127.0.0.1 || set_env BIND_ADDR 0.0.0.0
   log "building images (several minutes the first time)"
   $SUDO docker compose build
@@ -184,6 +193,7 @@ cmd_docker() {
   create_owner
   $SUDO docker compose up -d aloha rent-boats admin
   write_nginx
+  install_daily
   summary
 }
 
@@ -192,6 +202,7 @@ cmd_native() {
   have corepack && corepack enable >/dev/null 2>&1 || true
   have pnpm || die "pnpm not found (corepack enable, or npm i -g pnpm@10)"
   write_env
+  protect_preview
   if [ $NO_DB -eq 1 ]; then
     set_env DATABASE_URL ""
     log "database-free mode: public pages from built-in content; admin and contact form are off"
@@ -225,6 +236,7 @@ SQL
   if [ $NO_DB -eq 0 ]; then ( set -a; . ./.env; set +a; pnpm db:migrate ); create_owner; fi
   if [ $NO_SYSTEMD -eq 0 ] && have systemctl && [ -d /run/systemd/system ]; then install_systemd; else log "start manually: set -a; . ./.env; set +a; pnpm start"; fi
   write_nginx
+  install_daily
   summary
 }
 
@@ -260,11 +272,24 @@ EOF
   $SUDO systemctl enable --now destin-aloha destin-rent-boats destin-admin
 }
 
+# Nightly backup, retention and health check. Output goes to the log; cron mails nothing by itself.
+install_daily() {
+  if [ $NO_DB -eq 1 ] || [ $NO_SYSTEMD -eq 1 ]; then return 0; fi
+  if [ ! -d /etc/cron.d ]; then warn "cron not found: run deploy/daily.sh every night yourself (backup, retention)"; return 0; fi
+  log "installing the nightly job /etc/cron.d/destin"
+  $SUDO tee /etc/cron.d/destin >/dev/null <<EOF
+PATH=$(dirname "$(command -v node || echo /usr/bin/node)"):/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+15 3 * * * root cd '$ROOT' && ./deploy/daily.sh >> /var/log/destin-daily.log 2>&1
+EOF
+}
+
 summary() {
   echo
   log "Done."
   echo "  Aloha:       $(envval ALOHA_PUBLIC_URL)"
   echo "  Rent Boats:  $(envval RENT_BOATS_PUBLIC_URL)"
+  if [ -n "$(envval SITE_PASSWORD)" ]; then echo "  Password:    $(envval SITE_PASSWORD)   (both sites ask for it; any user name. SITE_PASSWORD in .env)"; fi
+  echo "  Backups:     /var/backups/destin every night; copy them to another place too — docs/OPERATIONS.md"
   echo "  Admin:       http://127.0.0.1:3010 on the server (SSH tunnel: ssh -L 3010:127.0.0.1:3010 user@server)"
   echo "  Indexing:    OFF (INDEXING_APPROVED=false) — sites carry noindex until 'pnpm release:gate' passes and the owner approves."
   echo "  Next steps:  OWNER-INPUTS.md (photos, facts, SMTP, FareHarbor) · docs/NASAZENI-CZ.md"

@@ -12,6 +12,7 @@ try {
 
 const config: NextConfig = {
   trailingSlash: true,
+  skipTrailingSlashRedirect: true, // done in proxy.ts, after the redirects below
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['@destin/core', '@destin/ui', '@destin/db'],

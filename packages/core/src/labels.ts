@@ -28,6 +28,7 @@ export const LABEL_GROUPS: Record<string, string> = {
   search: 'Search page',
   tools: 'Calculator, checklist and map',
   lost: 'Page not found (404)',
+  pause: 'Maintenance page',
 };
 
 type Row = [key: string, label: string, text: string];
@@ -160,6 +161,8 @@ const COMMON: Row[] = [
   ['lost.home', 'Button 1', 'Return home'],
   ['lost.fleet', 'Button 2', 'Explore experiences'],
   ['lost.search', 'Button 3', 'Search the site'],
+  ['pause.heading', 'Heading', 'We’ll be right back.'],
+  ['pause.lead', 'Text', 'The website is being updated. Please try again in a little while.'],
 ];
 const OWN: Record<BrandId, Row[]> = {
   aloha: [
