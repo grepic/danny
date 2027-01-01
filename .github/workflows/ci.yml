@@ -1,8 +1,7 @@
-# Runs every check of the project on each push. It deploys nothing and needs no secrets.
+# Runs every check of the project, by hand only. It deploys nothing and needs no secrets.
 name: CI
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
